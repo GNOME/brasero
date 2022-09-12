@@ -27,8 +27,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <glib/gi18n-lib.h>
-#include <gdk/gdkx.h>
-#include <gtk/gtk.h>
 
 #include <nautilus-extension.h>
 
@@ -39,28 +37,13 @@
 
 #include "brasero-burn-lib.h"
 #include "brasero-track.h"
-#include "brasero-track-data-cfg.h"
 #include "brasero-track-image-cfg.h"
 #include "brasero-track-disc.h"
-#include "brasero-session.h"
-#include "brasero-session-cfg.h"
-
-#include "brasero-tool-dialog.h"
-#include "brasero-blank-dialog.h"
-#include "brasero-sum-dialog.h"
-
-#include "brasero-burn-options.h"
-#include "brasero-burn-dialog.h"
-
-#include "nautilus-burn-bar.h"
-
-#include "brasero-misc.h"
 
 #include "brasero-media-private.h"
 #include "burn-debug.h"
 
 #define BURN_URI        "burn:///"
-#define WINDOW_KEY      "NautilusWindow"
 
 #define NAUTILUS_TYPE_DISC_BURN  (nautilus_disc_burn_get_type ())
 #define NAUTILUS_DISC_BURN(o)    (G_TYPE_CHECK_INSTANCE_CAST ((o), NAUTILUS_TYPE_DISC_BURN, NautilusDiscBurn))
@@ -82,20 +65,13 @@ struct _NautilusDiscBurnPrivate {
 
   guint start_monitor_id;
   guint empty_update_id;
-
-  GSList *widget_list;
-
-  gchar *title;
-  gchar *icon;
 };
 
 static GType nautilus_disc_burn_get_type (void);
 static void  nautilus_disc_burn_register_type (GTypeModule *module);
 
 static void
-nautilus_disc_burn_menu_provider_iface_init (NautilusMenuProviderIface *iface);
-static void
-nautilus_disc_burn_location_widget_provider_iface_init (NautilusLocationWidgetProviderIface *iface);
+nautilus_disc_burn_menu_provider_iface_init (NautilusMenuProviderInterface *iface);
 
 /*#define DEBUG_PRINT(format_MACRO,...)           g_print (format_MACRO, ##__VA_ARGS__); */
 #define DEBUG_PRINT(format_MACRO, ...)
@@ -109,9 +85,7 @@ G_DEFINE_DYNAMIC_TYPE_EXTENDED (NautilusDiscBurn,
                                 0,
                                 G_ADD_PRIVATE_DYNAMIC (NautilusDiscBurn)
                                 G_IMPLEMENT_INTERFACE_DYNAMIC (NAUTILUS_TYPE_MENU_PROVIDER,
-                                                               nautilus_disc_burn_menu_provider_iface_init)
-                                G_IMPLEMENT_INTERFACE_DYNAMIC (NAUTILUS_TYPE_LOCATION_WIDGET_PROVIDER,
-                                                               nautilus_disc_burn_location_widget_provider_iface_init));
+                                                               nautilus_disc_burn_menu_provider_iface_init));
 
 /* do not call brasero_*_start() at nautilus startup, they are very expensive;
  * lazily initialize those instead */
@@ -138,65 +112,8 @@ ensure_initialized (void)
   }
 }
 
-static void
-launch_brasero_on_window_session (BraseroSessionCfg *session,
-                                  const gchar       *dialog_title,
-                                  GtkWidget         *options,
-                                  GtkWindow         *window)
-{
-  GtkResponseType result;
-  const gchar *icon_name;
-  GtkWidget *dialog;
-
-  /* Get the icon for the window */
-  if (window)
-    icon_name = gtk_window_get_icon_name (window);
-  else
-    icon_name = "brasero";
-
-  /* run option dialog */
-  dialog = brasero_burn_options_new (session);
-  gtk_window_set_icon_name (GTK_WINDOW (dialog), icon_name);
-
-  if (dialog_title)
-    gtk_window_set_title (GTK_WINDOW (dialog), dialog_title);
-
-  if (options)
-    brasero_burn_options_add_options (BRASERO_BURN_OPTIONS (dialog), options);
-
-  gtk_widget_show (GTK_WIDGET (dialog));
-  result = gtk_dialog_run (GTK_DIALOG (dialog));
-  gtk_widget_destroy (dialog);
-
-  if (result != GTK_RESPONSE_OK
-      && result != GTK_RESPONSE_ACCEPT)
-    return;
-
-  /* now run burn dialog */
-  dialog = brasero_burn_dialog_new ();
-
-  gtk_window_set_icon_name (GTK_WINDOW (dialog), icon_name);
-
-  if (dialog_title)
-    gtk_window_set_title (GTK_WINDOW (dialog), dialog_title);
-
-  brasero_session_cfg_disable (session);
-
-  gtk_widget_show (dialog);
-  gtk_window_present (GTK_WINDOW (dialog));
-
-  if (result == GTK_RESPONSE_OK)
-    brasero_burn_dialog_run (BRASERO_BURN_DIALOG (dialog),
-                             BRASERO_BURN_SESSION (session));
-  else
-    brasero_burn_dialog_run_multi (BRASERO_BURN_DIALOG (dialog),
-                                   BRASERO_BURN_SESSION (session));
-
-  gtk_widget_destroy (dialog);
-}
-
 static gboolean
-nautilus_disc_burn_is_empty (GtkWindow *toplevel)
+nautilus_disc_burn_is_empty (void)
 {
   GFileEnumerator *enumerator;
   GFileInfo *info = NULL;
@@ -210,23 +127,9 @@ nautilus_disc_burn_is_empty (GtkWindow *toplevel)
                                           NULL,
                                           &error);
   if (!enumerator) {
-    gchar *string;
-
     DEBUG_PRINT ("Could not open burn uri %s: %s\n",
                  uri,
                  error->message);
-
-    if (!toplevel) {
-      g_error_free (error);
-      return TRUE;
-    }
-
-    string = g_strdup_printf ("%s.", _("An internal error occurred"));
-    brasero_utils_message_dialog (GTK_WIDGET (toplevel),
-                                  string,
-                                  error ? error->message:NULL,
-                                  GTK_MESSAGE_ERROR);
-    g_free (string);
 
     g_object_unref (file);
     g_error_free (error);
@@ -238,13 +141,6 @@ nautilus_disc_burn_is_empty (GtkWindow *toplevel)
   g_object_unref (file);
 
   if (!info) {
-    if (!toplevel)
-      return TRUE;
-
-    brasero_utils_message_dialog (GTK_WIDGET (toplevel),
-                                  _("Please add files."),
-                                  _("There are no files to write to disc"),
-                                  GTK_MESSAGE_ERROR);
     return TRUE;
   }
 
@@ -253,194 +149,76 @@ nautilus_disc_burn_is_empty (GtkWindow *toplevel)
 }
 
 static void
-write_activate (NautilusDiscBurn *burn,
-                GtkWindow        *toplevel)
+write_disc_activate_cb (NautilusMenuItem *item,
+                        gpointer          user_data)
 {
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (burn);
-  BraseroTrackDataCfg *track;
-  BraseroSessionCfg *session;
+  g_autoptr (GAppInfo) app_info = NULL;
+  gchar *cmd_line = "brasero --ncb --immediately";
 
-  if (nautilus_disc_burn_is_empty (toplevel))
-    return;
-
-  ensure_initialized ();
-
-  track = brasero_track_data_cfg_new ();
-  brasero_track_data_cfg_add (track, BURN_URI, NULL);
-
-  if (priv->icon)
-    brasero_track_data_cfg_set_icon (BRASERO_TRACK_DATA_CFG (track),
-                                     priv->icon,
-                                     NULL);
-
-  session = brasero_session_cfg_new ();
-  brasero_burn_session_add_track (BRASERO_BURN_SESSION (session),
-                                  BRASERO_TRACK (track),
-                                  NULL);
-  g_object_unref (track);
-
-  if (priv->title)
-    brasero_burn_session_set_label (BRASERO_BURN_SESSION (session),
-                                    priv->title);
-
-  /* NOTE: set the disc we're handling */
-  launch_brasero_on_window_session (session,
-                                    _("CD/DVD Creator"),
-                                    NULL,
-                                    toplevel);
-
-  /* cleanup */
-  g_object_unref (session);
-}
-
-static void
-write_activate_cb (NautilusMenuItem *item,
-                   gpointer          user_data)
-{
-  write_activate (NAUTILUS_DISC_BURN (user_data),
-                  GTK_WINDOW (g_object_get_data (G_OBJECT (item), WINDOW_KEY)));
-}
-
-static void
-launch_brasero_on_window_track (BraseroTrack *track,
-                                const gchar  *dialog_title,
-                                GtkWidget    *options,
-                                GtkWindow    *window)
-{
-  BraseroSessionCfg *session;
-
-  /* create a session and add track */
-  session = brasero_session_cfg_new ();
-  brasero_burn_session_add_track (BRASERO_BURN_SESSION (session),
-                                  BRASERO_TRACK (track),
-                                  NULL);
-
-  launch_brasero_on_window_session (session,
-                                    dialog_title,
-                                    options,
-                                    window);
-  g_object_unref (session);
-}
-
-static void
-brasero_nautilus_track_changed_cb (BraseroTrack *track,
-                                   gpointer      user_data)
-{
-  launch_brasero_on_window_track (track,
-                                  _("Write to Disc"),
-                                  NULL,
-                                  GTK_WINDOW (user_data));
-  g_object_unref (track);
+  app_info = g_app_info_create_from_commandline (cmd_line, NULL, 0, NULL);
+  g_app_info_launch (app_info, NULL, NULL, NULL);
 }
 
 static void
 write_iso_activate_cb (NautilusMenuItem *item,
                        gpointer          user_data)
 {
-  BraseroTrackImageCfg *track;
+  g_autoptr (GAppInfo) app_info = NULL;
+  g_autofree gchar *cmd_line = NULL;
   NautilusFileInfo *file_info;
-  char *uri;
-
-  ensure_initialized ();
+  g_autofree gchar *uri = NULL;
 
   file_info = g_object_get_data (G_OBJECT (item), "file_info");
   uri = nautilus_file_info_get_uri (file_info);
 
-  track = brasero_track_image_cfg_new ();
-  brasero_track_image_cfg_set_source (track, uri);
-
-  g_signal_connect (track, "changed",
-                    G_CALLBACK (brasero_nautilus_track_changed_cb), user_data);
+  cmd_line = g_strconcat ("brasero --image=", uri, NULL);
+  app_info = g_app_info_create_from_commandline (cmd_line, NULL, 0, NULL);
+  g_app_info_launch (app_info, NULL, NULL, NULL);
 }
 
 static void
 copy_disc_activate_cb (NautilusMenuItem *item,
                        gpointer          user_data)
 {
-  char *device_path;
-  BraseroMediumMonitor *monitor;
-  BraseroTrackDisc *track;
-  BraseroDrive *drive;
-
-  ensure_initialized ();
+  g_autofree gchar *device_path = NULL;
+  g_autoptr (GAppInfo) app_info = NULL;
+  g_autofree gchar *cmd_line = NULL;
 
   device_path = g_object_get_data (G_OBJECT (item), "drive_device_path");
-  monitor = brasero_medium_monitor_get_default ();
-  drive = brasero_medium_monitor_get_drive (monitor, device_path);
-  g_object_unref (monitor);
 
-  track = brasero_track_disc_new ();
-  brasero_track_disc_set_drive (track, drive);
-  g_object_unref (drive);
-
-  launch_brasero_on_window_track (BRASERO_TRACK (track),
-                                  _("Copy Disc"),
-                                  NULL,
-                                  GTK_WINDOW (user_data));
-  g_object_unref (track);
-}
-
-static void
-tool_dialog_run (BraseroToolDialog *dialog,
-                 GtkWindow         *toplevel,
-                 NautilusMenuItem  *item)
-{
-  char *device_path;
-  BraseroDrive *drive;
-  BraseroMediumMonitor *monitor;
-
-  device_path = g_object_get_data (G_OBJECT (item), "drive_device_path");
-  if (!device_path) {
-    g_warning ("Drive device path not specified");
-    return;
-  }
-
-  monitor = brasero_medium_monitor_get_default ();
-  drive = brasero_medium_monitor_get_drive (monitor, device_path);
-  g_object_unref (monitor);
-
-  if (drive) {
-    brasero_tool_dialog_set_medium (BRASERO_TOOL_DIALOG (dialog),
-                                    brasero_drive_get_medium (drive));
-    g_object_unref (drive);
-  }
-
-  /* Get the icon for the window */
-  if (toplevel)
-    gtk_window_set_icon_name (GTK_WINDOW (dialog), gtk_window_get_icon_name (toplevel));
-  else
-    gtk_window_set_icon_name (GTK_WINDOW (dialog), "brasero");
-
-  gtk_dialog_run (GTK_DIALOG (dialog));
-  gtk_widget_destroy (GTK_WIDGET (dialog));
+  cmd_line = g_strconcat ("brasero --copy=", device_path, NULL);
+  app_info = g_app_info_create_from_commandline (cmd_line, NULL, 0, NULL);
+  g_app_info_launch (app_info, NULL, NULL, NULL);
 }
 
 static void
 blank_disc_activate_cb (NautilusMenuItem *item,
                         gpointer          user_data)
 {
-  BraseroBlankDialog *dialog;
+  g_autoptr (GAppInfo) app_info = NULL;
+  g_autofree gchar *cmd_line = NULL;
+  g_autofree gchar *device_path = NULL;
 
-  ensure_initialized ();
+  device_path = g_object_get_data (G_OBJECT (item), "drive_device_path");
 
-  dialog = brasero_blank_dialog_new ();
-  tool_dialog_run (BRASERO_TOOL_DIALOG (dialog),
-                   GTK_WINDOW (user_data),
-                   item);
+  cmd_line = g_strconcat ("brasero --blank=", device_path, NULL);
+  app_info = g_app_info_create_from_commandline (cmd_line, NULL, 0, NULL);
+  g_app_info_launch (app_info, NULL, NULL, NULL);
 }
 
 static void
 check_disc_activate_cb (NautilusMenuItem *item,
                         gpointer          user_data)
 {
-  BraseroSumDialog *dialog;
+  g_autoptr (GAppInfo) app_info = NULL;
+  g_autofree gchar *cmd_line = NULL;
+  g_autofree gchar *device_path = NULL;
 
-  ensure_initialized ();
+  device_path = g_object_get_data (G_OBJECT (item), "drive_device_path");
 
-  dialog = brasero_sum_dialog_new ();
-  tool_dialog_run (BRASERO_TOOL_DIALOG (dialog),
-                   GTK_WINDOW (user_data),
-                   item);
+  cmd_line = g_strconcat ("brasero --check=", device_path, NULL);
+  app_info = g_app_info_create_from_commandline (cmd_line, NULL, 0, NULL);
+  g_app_info_launch (app_info, NULL, NULL, NULL);
 }
 
 static gboolean
@@ -527,7 +305,6 @@ drive_is_cd_device (GDrive *gdrive)
 
 static GList *
 nautilus_disc_burn_get_file_items (NautilusMenuProvider *provider,
-                                   GtkWidget            *window,
                                    GList                *selection)
 {
   GList *items = NULL;
@@ -580,9 +357,8 @@ nautilus_disc_burn_get_file_items (NautilusMenuProvider *provider,
                                    _("Write disc image to a CD or DVD"),
                                    "media-optical-data-new");
     g_object_set_data (G_OBJECT (item), "file_info", file_info);
-    g_object_set_data (G_OBJECT (item), "window", window);
     g_signal_connect (item, "activate",
-                      G_CALLBACK (write_iso_activate_cb), window);
+                      G_CALLBACK (write_iso_activate_cb), NULL);
     items = g_list_append (items, item);
   }
 
@@ -654,9 +430,8 @@ nautilus_disc_burn_get_file_items (NautilusMenuProvider *provider,
                                      _("Create a copy of this CD or DVD"),
                                      "media-optical-copy");
       g_object_set_data (G_OBJECT (item), "file_info", file_info);
-      g_object_set_data (G_OBJECT (item), "window", window);
       g_object_set_data_full (G_OBJECT (item), "drive_device_path", g_strdup (device_path), g_free);
-      g_signal_connect (item, "activate", G_CALLBACK (copy_disc_activate_cb), window);
+      g_signal_connect (item, "activate", G_CALLBACK (copy_disc_activate_cb), NULL);
       items = g_list_append (items, item);
     }
     brasero_track_type_free (type);
@@ -668,10 +443,9 @@ nautilus_disc_burn_get_file_items (NautilusMenuProvider *provider,
                                      _("Blank this CD or DVD"),
                                      "media-optical-blank");
       g_object_set_data (G_OBJECT (item), "file_info", file_info);
-      g_object_set_data (G_OBJECT (item), "window", window);
       g_object_set_data_full (G_OBJECT (item), "drive_device_path", g_strdup (device_path), g_free);
       g_signal_connect (item, "activate",
-                        G_CALLBACK (blank_disc_activate_cb), window);
+                        G_CALLBACK (blank_disc_activate_cb), NULL);
       items = g_list_append (items, item);
     }
 
@@ -685,11 +459,10 @@ nautilus_disc_burn_get_file_items (NautilusMenuProvider *provider,
                                      _("Check the data integrity on this CD or DVD"),
                                      NULL);
       g_object_set_data (G_OBJECT (item), "file_info", file_info);
-      g_object_set_data (G_OBJECT (item), "window", window);
       g_object_set_data_full (G_OBJECT (item), "drive_device_path", g_strdup (device_path), g_free);
       g_signal_connect (item, "activate",
                         G_CALLBACK (check_disc_activate_cb),
-                        window);
+                        NULL);
       items = g_list_append (items, item);
     }
 
@@ -713,7 +486,6 @@ nautilus_disc_burn_get_file_items (NautilusMenuProvider *provider,
 
 static GList *
 nautilus_disc_burn_get_background_items (NautilusMenuProvider *provider,
-                                         GtkWidget            *window,
                                          NautilusFileInfo     *current_folder)
 {
   NautilusDiscBurn *self = NAUTILUS_DISC_BURN (provider);
@@ -734,10 +506,9 @@ nautilus_disc_burn_get_background_items (NautilusMenuProvider *provider,
                                    _("_Write to Disc…"),
                                    _("Write contents to a CD or DVD"),
                                    "brasero");
-    g_object_set_data (G_OBJECT (item), WINDOW_KEY, window);
-    g_signal_connect (item, "activate",
-                      G_CALLBACK (write_activate_cb),
-                      self);
+    g_signal_connect_swapped (item, "activate",
+                              G_CALLBACK (write_disc_activate_cb),
+                              NULL);
     items = g_list_append (items, item);
 
     g_object_set (item, "sensitive", !priv->empty, NULL);
@@ -749,116 +520,10 @@ nautilus_disc_burn_get_background_items (NautilusMenuProvider *provider,
 }
 
 static void
-nautilus_disc_burn_menu_provider_iface_init (NautilusMenuProviderIface *iface)
+nautilus_disc_burn_menu_provider_iface_init (NautilusMenuProviderInterface *iface)
 {
   iface->get_file_items = nautilus_disc_burn_get_file_items;
   iface->get_background_items = nautilus_disc_burn_get_background_items;
-}
-
-static void
-bar_activated_cb (NautilusDiscBurnBar *bar,
-                  gpointer             user_data)
-{
-  write_activate (NAUTILUS_DISC_BURN (user_data),
-                  GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (bar))));
-}
-
-static void
-title_changed_cb (NautilusDiscBurnBar *bar,
-                  NautilusDiscBurn    *burn)
-{
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (burn);
-
-  if (priv->title)
-    g_free (priv->title);
-  priv->title = g_strdup (nautilus_disc_burn_bar_get_title (bar));
-}
-
-static void
-icon_changed_cb (NautilusDiscBurnBar *bar,
-                 NautilusDiscBurn    *burn)
-{
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (burn);
-
-  if (priv->icon)
-    g_free (priv->icon);
-  priv->icon = g_strdup (nautilus_disc_burn_bar_get_icon (bar));
-}
-
-static void
-destroyed_callback (GtkWidget        *widget,
-                    NautilusDiscBurn *burn)
-{
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (burn);
-
-  priv->widget_list = g_slist_remove (priv->widget_list, widget);
-}
-
-static void
-sense_widget (NautilusDiscBurn *burn,
-              GtkWidget        *widget)
-{
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (burn);
-
-  gtk_widget_set_sensitive (widget, !priv->empty);
-
-  priv->widget_list = g_slist_prepend (priv->widget_list, widget);
-
-  g_signal_connect (widget, "destroy",
-                    G_CALLBACK (destroyed_callback),
-                    burn);
-}
-
-static GtkWidget *
-nautilus_disc_burn_get_location_widget (NautilusLocationWidgetProvider *iface,
-                                        const char                     *uri,
-                                        GtkWidget                      *window)
-{
-  if (g_str_has_prefix (uri, "burn:")) {
-    GtkWidget *bar;
-    NautilusDiscBurn *burn = NAUTILUS_DISC_BURN (iface);
-    NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (burn);
-
-    DEBUG_PRINT ("Get location widget for burn\n");
-
-    bar = nautilus_disc_burn_bar_new ();
-    nautilus_disc_burn_bar_set_title (NAUTILUS_DISC_BURN_BAR (bar),
-                                      priv->title);
-    nautilus_disc_burn_bar_set_icon (NAUTILUS_DISC_BURN_BAR (bar),
-                                     priv->icon);
-    sense_widget (burn, nautilus_disc_burn_bar_get_button (NAUTILUS_DISC_BURN_BAR (bar)));
-
-    g_signal_connect (bar, "activate",
-                      G_CALLBACK (bar_activated_cb),
-                      burn);
-    g_signal_connect (bar, "title-changed",
-                      G_CALLBACK (title_changed_cb),
-                      burn);
-    g_signal_connect (bar, "icon-changed",
-                      G_CALLBACK (icon_changed_cb),
-                      burn);
-
-    gtk_widget_show (bar);
-
-    return bar;
-  }
-
-  return NULL;
-}
-
-static void
-nautilus_disc_burn_location_widget_provider_iface_init (NautilusLocationWidgetProviderIface *iface)
-{
-  iface->get_widget = nautilus_disc_burn_get_location_widget;
-}
-
-static void
-update_widget_sensitivity (GtkWidget        *widget,
-                           NautilusDiscBurn *burn)
-{
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (burn);
-
-  gtk_widget_set_sensitive (widget, !priv->empty);
 }
 
 static gboolean
@@ -869,14 +534,12 @@ update_empty_idle (NautilusDiscBurn *burn)
 
   priv->empty_update_id = 0;
 
-  is_empty = nautilus_disc_burn_is_empty (NULL);
+  is_empty = nautilus_disc_burn_is_empty ();
 
   DEBUG_PRINT ("Dir is %s\n", is_empty ? "empty" : "not empty");
 
   if (priv->empty != is_empty) {
     priv->empty = is_empty;
-    /* update bar */
-    g_slist_foreach (priv->widget_list, (GFunc)update_widget_sensitivity, burn);
 
     /* Trigger update for menu items */
     nautilus_menu_provider_emit_items_updated_signal (NAUTILUS_MENU_PROVIDER (burn));
@@ -946,7 +609,7 @@ start_monitor (NautilusDiscBurn *burn)
                     G_CALLBACK (burn_monitor_cb),
                     burn);
 
-  priv->empty = nautilus_disc_burn_is_empty (NULL);
+  priv->empty = nautilus_disc_burn_is_empty ();
 
   DEBUG_PRINT ("Init burn extension, empty: %d\n", priv->empty);
 
@@ -976,16 +639,6 @@ nautilus_disc_burn_finalize (GObject *object)
 
   DEBUG_PRINT ("Finalizing burn extension\n");
 
-  if (priv->icon) {
-    g_free (priv->icon);
-    priv->icon = NULL;
-  }
-
-  if (priv->title) {
-    g_free (priv->title);
-    priv->title = NULL;
-  }
-
   if (priv->empty_update_id > 0) {
     g_source_remove (priv->empty_update_id);
   }
@@ -996,10 +649,6 @@ nautilus_disc_burn_finalize (GObject *object)
 
   if (priv->burn_monitor != NULL) {
     g_file_monitor_cancel (priv->burn_monitor);
-  }
-
-  if (priv->widget_list != NULL) {
-    g_slist_free (priv->widget_list);
   }
 
   G_OBJECT_CLASS (nautilus_disc_burn_parent_class)->finalize (object);
