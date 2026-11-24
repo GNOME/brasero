@@ -1313,25 +1313,27 @@ on_window_state_changed_cb (GtkWidget           *widget,
   return FALSE;
 }
 
-static gboolean
-on_configure_event_cb (GtkWidget         *widget,
-                       GdkEventConfigure *event,
-                       BraseroApp        *app)
+static void
+on_size_allocate_cb (GtkWidget     *widget,
+                     GtkAllocation *allocation,
+                     BraseroApp    *app)
 {
   BraseroAppPrivate *priv;
+  gint width;
+  gint height;
 
   priv = brasero_app_get_instance_private (app);
 
   if (!priv->is_maximized) {
+    gtk_window_get_size (GTK_WINDOW (widget), &width, &height);
+
     brasero_setting_set_value (brasero_setting_get_default (),
                                BRASERO_SETTING_WIN_WIDTH,
-                               GINT_TO_POINTER (event->width));
+                               GINT_TO_POINTER (width));
     brasero_setting_set_value (brasero_setting_get_default (),
                                BRASERO_SETTING_WIN_HEIGHT,
-                               GINT_TO_POINTER (event->height));
+                               GINT_TO_POINTER (height));
   }
-
-  return FALSE;
 }
 
 gboolean
@@ -2069,11 +2071,6 @@ brasero_app_create_mainwin (BraseroApp *app)
                     "window-state-event",
                     G_CALLBACK (on_window_state_changed_cb),
                     app);
-  g_signal_connect (priv->mainwin,
-                    "configure-event",
-                    G_CALLBACK (on_configure_event_cb),
-                    app);
-
   gtk_widget_realize (GTK_WIDGET (priv->mainwin));
 
   if (priv->parent) {
@@ -2082,6 +2079,11 @@ brasero_app_create_mainwin (BraseroApp *app)
   }
 
   brasero_app_load_window_state (app);
+
+  g_signal_connect (priv->mainwin,
+                    "size-allocate",
+                    G_CALLBACK (on_size_allocate_cb),
+                    app);
 }
 
 gboolean
