@@ -1042,8 +1042,8 @@ brasero_split_dialog_init (BraseroSplitDialog *object)
   gtk_window_set_title (GTK_WINDOW (object), _("Split Track"));
   gtk_window_set_default_size (GTK_WINDOW (object), 500, 600);
 
-  gtk_dialog_add_button (GTK_DIALOG (object), GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL);
-  gtk_dialog_add_button (GTK_DIALOG (object), GTK_STOCK_OK, GTK_RESPONSE_OK);
+  gtk_dialog_add_button (GTK_DIALOG (object), _("_Cancel"), GTK_RESPONSE_CANCEL);
+  gtk_dialog_add_button (GTK_DIALOG (object), _("_OK"), GTK_RESPONSE_OK);
 
   vbox = gtk_dialog_get_content_area (GTK_DIALOG (object));
   gtk_box_set_spacing (GTK_BOX (vbox), 0);

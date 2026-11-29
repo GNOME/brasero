@@ -419,8 +419,8 @@ brasero_src_image_clicked (GtkButton *button)
   priv->file = gtk_file_chooser_dialog_new (_("Select Disc Image"),
                                             GTK_WINDOW (toplevel),
                                             GTK_FILE_CHOOSER_ACTION_OPEN,
-                                            GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                                            GTK_STOCK_OPEN, GTK_RESPONSE_OK,
+                                            _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                            _("_Open"), GTK_RESPONSE_OK,
                                             NULL);
 
   gtk_file_chooser_set_local_only (GTK_FILE_CHOOSER (priv->file), FALSE);

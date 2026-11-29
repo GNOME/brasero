@@ -1497,7 +1497,7 @@ brasero_project_drive_properties (BraseroProject *project)
                                         NULL,
                                         GTK_DIALOG_MODAL |
                                         GTK_DIALOG_DESTROY_WITH_PARENT,
-                                        GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                                        _("_Cancel"), GTK_RESPONSE_CANCEL,
                                         NULL);
   g_free (header);
 
@@ -2193,7 +2193,7 @@ brasero_project_add_uris_cb (GtkAction      *action,
   priv->chooser = gtk_file_chooser_dialog_new (_("Select Files"),
                                                GTK_WINDOW (toplevel),
                                                GTK_FILE_CHOOSER_ACTION_OPEN,
-                                               GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                                               _("_Cancel"), GTK_RESPONSE_CANCEL,
                                                NULL);
   gtk_file_chooser_set_select_multiple (GTK_FILE_CHOOSER (priv->chooser), TRUE);
   gtk_file_chooser_set_local_only (GTK_FILE_CHOOSER (priv->chooser), FALSE);
@@ -2663,13 +2663,13 @@ brasero_project_save_project_dialog (BraseroProject *project,
   if (show_cancel)
     gtk_dialog_add_buttons (GTK_DIALOG (dialog),
                             _("Cl_ose Without Saving"), GTK_RESPONSE_NO,
-                            GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                            GTK_STOCK_SAVE, GTK_RESPONSE_YES,
+                            _("_Cancel"), GTK_RESPONSE_CANCEL,
+                            _("_Save"), GTK_RESPONSE_YES,
                             NULL);
   else
     gtk_dialog_add_buttons (GTK_DIALOG (dialog),
                             _("Cl_ose Without Saving"), GTK_RESPONSE_NO,
-                            GTK_STOCK_SAVE, GTK_RESPONSE_YES,
+                            _("_Save"), GTK_RESPONSE_YES,
                             NULL);
 
   result = gtk_dialog_run (GTK_DIALOG (dialog));
@@ -2752,8 +2752,8 @@ brasero_project_save_project_ask_for_path (BraseroProject     *project,
   chooser = gtk_file_chooser_dialog_new (_("Save Current Project"),
                                          GTK_WINDOW (toplevel),
                                          GTK_FILE_CHOOSER_ACTION_SAVE,
-                                         GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                                         GTK_STOCK_SAVE, GTK_RESPONSE_OK,
+                                         _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                         _("_Save"), GTK_RESPONSE_OK,
                                          NULL);
 
   gtk_file_chooser_set_local_only (GTK_FILE_CHOOSER (chooser), TRUE);
@@ -2952,7 +2952,7 @@ brasero_project_save_session (BraseroProject  *project,
 
     gtk_dialog_add_buttons (GTK_DIALOG (dialog),
                             _("Cl_ose Without Saving"), GTK_RESPONSE_NO,
-                            GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                            _("_Cancel"), GTK_RESPONSE_CANCEL,
                             NULL);
 
     response = gtk_dialog_run (GTK_DIALOG (dialog));

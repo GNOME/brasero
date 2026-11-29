@@ -294,7 +294,7 @@ brasero_plugin_option_init (BraseroPluginOption *object)
                       0);
 
   gtk_dialog_add_button (GTK_DIALOG (object),
-                         GTK_STOCK_CLOSE, GTK_RESPONSE_OK);
+                         _("_Close"), GTK_RESPONSE_OK);
 
   priv->settings = g_settings_new (BRASERO_SCHEMA_CONFIG);
 }

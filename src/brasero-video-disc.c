@@ -373,7 +373,7 @@ brasero_video_disc_directory_dialog (BraseroVideoDisc *self)
                                             _("Directories cannot be added to video or audio discs"));
 
   gtk_dialog_add_buttons (GTK_DIALOG (dialog),
-                          GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                          _("_Cancel"), GTK_RESPONSE_CANCEL,
                           _("_Search Directory"), GTK_RESPONSE_OK,
                           NULL);
 

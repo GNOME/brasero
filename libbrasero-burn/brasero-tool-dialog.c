@@ -411,7 +411,7 @@ brasero_tool_dialog_cancel_dialog (GtkWidget *toplevel)
   gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (message),
                                             _("Interrupting the process may make disc unusable."));
   gtk_dialog_add_buttons (GTK_DIALOG (message),
-                          GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                          _("_Cancel"), GTK_RESPONSE_CANCEL,
                           NULL);
 
   button = brasero_utils_make_button (_("_Continue"),

@@ -353,7 +353,7 @@ brasero_jacket_background_init (BraseroJacketBackground *object)
                     0, 0);
 
   gtk_dialog_add_button (GTK_DIALOG (object),
-                         GTK_STOCK_CLOSE, GTK_RESPONSE_CLOSE);
+                         _("_Close"), GTK_RESPONSE_CLOSE);
 
   brasero_jacket_background_add_filters (object);
   gtk_window_set_default_size (GTK_WINDOW (object), 400, 240);

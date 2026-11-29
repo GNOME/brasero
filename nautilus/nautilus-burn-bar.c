@@ -241,8 +241,8 @@ nautilus_disc_burn_bar_icon_button_clicked (GtkEntry             *entry,
   chooser = gtk_file_chooser_dialog_new (_("Medium Icon"),
                                          GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (bar))),
                                          GTK_FILE_CHOOSER_ACTION_OPEN,
-                                         GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                                         GTK_STOCK_OK, GTK_RESPONSE_OK,
+                                         _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                         _("_OK"), GTK_RESPONSE_OK,
                                          NULL);
 
   filter = gtk_file_filter_new ();

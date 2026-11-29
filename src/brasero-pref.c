@@ -45,7 +45,7 @@ brasero_pref_init (BraseroPref *object)
   GtkWidget *notebook;
   GtkWidget *plugins;
 
-  gtk_dialog_add_button (GTK_DIALOG (object), GTK_STOCK_CLOSE, GTK_RESPONSE_CLOSE);
+  gtk_dialog_add_button (GTK_DIALOG (object), _("_Close"), GTK_RESPONSE_CLOSE);
 
   gtk_window_set_default_size (GTK_WINDOW (object), 600, 400);
   gtk_window_set_title (GTK_WINDOW (object), _("Brasero Plugins"));

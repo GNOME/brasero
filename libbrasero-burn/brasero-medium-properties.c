@@ -96,7 +96,7 @@ brasero_medium_properties_drive_properties (BraseroMediumProperties *self)
                                         GTK_WINDOW (toplevel),
                                         GTK_DIALOG_MODAL |
                                         GTK_DIALOG_DESTROY_WITH_PARENT,
-                                        GTK_STOCK_CLOSE, GTK_RESPONSE_CLOSE,
+                                        _("_Close"), GTK_RESPONSE_CLOSE,
                                         NULL);
   g_free (header);
 
@@ -165,8 +165,8 @@ brasero_medium_properties_image_properties (BraseroMediumProperties *self)
                                         BRASERO_SESSION_CFG (priv->session));
 
   gtk_dialog_add_buttons (GTK_DIALOG (priv->medium_prop),
-                          GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                          GTK_STOCK_SAVE, GTK_RESPONSE_OK,
+                          _("_Cancel"), GTK_RESPONSE_CANCEL,
+                          _("_Save"), GTK_RESPONSE_OK,
                           NULL);
 
   toplevel = GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (self)));

@@ -674,7 +674,7 @@ brasero_burn_dialog_image_error (BraseroBurn       *burn,
 
   gtk_dialog_add_buttons (GTK_DIALOG (message),
                           _("_Keep Current Location"), GTK_RESPONSE_OK,
-                          GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                          _("_Cancel"), GTK_RESPONSE_CANCEL,
                           _("_Change Location"), GTK_RESPONSE_ACCEPT,
                           NULL);
 
@@ -700,15 +700,15 @@ brasero_burn_dialog_image_error (BraseroBurn       *burn,
     message = gtk_file_chooser_dialog_new (_("Location for Image File"),
                                            GTK_WINDOW (dialog),
                                            GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER,
-                                           GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                                           GTK_STOCK_SAVE, GTK_RESPONSE_OK,
+                                           _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                           _("_Save"), GTK_RESPONSE_OK,
                                            NULL);
   } else
     message = gtk_file_chooser_dialog_new (_("Location for Temporary Files"),
                                            GTK_WINDOW (dialog),
                                            GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER,
-                                           GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                                           GTK_STOCK_SAVE, GTK_RESPONSE_OK,
+                                           _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                           _("_Save"), GTK_RESPONSE_OK,
                                            NULL);
 
   gtk_file_chooser_set_local_only (GTK_FILE_CHOOSER (message), TRUE);
@@ -818,7 +818,7 @@ brasero_burn_dialog_loss_warnings_cb (BraseroBurnDialog *dialog,
                                                   GTK_ICON_SIZE_BUTTON));
 
   gtk_dialog_add_button (GTK_DIALOG (message),
-                         GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL);
+                         _("_Cancel"), GTK_RESPONSE_CANCEL);
 
   button = gtk_dialog_add_button (GTK_DIALOG (message),
                                   button_text,
@@ -971,7 +971,7 @@ brasero_burn_dialog_eject_failure_cb (BraseroBurn       *burn,
                                             _("The disc could not be ejected though it needs to be removed for the current operation to continue."));
 
   gtk_dialog_add_button (GTK_DIALOG (message),
-                         GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL);
+                         _("_Cancel"), GTK_RESPONSE_CANCEL);
 
   /* connect to signals to be warned when media is removed */
   removal_id = g_signal_connect_after (drive,
@@ -1626,8 +1626,8 @@ brasero_burn_dialog_save_log (BraseroBurnDialog *dialog)
   chooser = gtk_file_chooser_dialog_new (_("Save Current Session"),
                                          GTK_WINDOW (dialog),
                                          GTK_FILE_CHOOSER_ACTION_SAVE,
-                                         GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                                         GTK_STOCK_SAVE, GTK_RESPONSE_OK,
+                                         _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                         _("_Save"), GTK_RESPONSE_OK,
                                          NULL);
   gtk_window_set_icon_name (GTK_WINDOW (chooser), gtk_window_get_icon_name (GTK_WINDOW (dialog)));
 

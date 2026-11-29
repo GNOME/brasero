@@ -133,7 +133,7 @@ brasero_file_filtered_option_pressed_cb (GtkButton           *button,
                                         GTK_WINDOW (toplevel),
                                         GTK_DIALOG_DESTROY_WITH_PARENT |
                                         GTK_DIALOG_MODAL,
-                                        GTK_STOCK_CLOSE, GTK_RESPONSE_CLOSE,
+                                        _("_Close"), GTK_RESPONSE_CLOSE,
                                         NULL);
   option = brasero_filter_option_new ();
   gtk_widget_show (option);

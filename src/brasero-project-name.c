@@ -152,8 +152,8 @@ brasero_project_name_icon_button_clicked (BraseroProjectName   *project,
   chooser = gtk_file_chooser_dialog_new (_("Medium Icon"),
                                          GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (project))),
                                          GTK_FILE_CHOOSER_ACTION_OPEN,
-                                         GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                                         GTK_STOCK_OK, GTK_RESPONSE_OK,
+                                         _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                         _("_OK"), GTK_RESPONSE_OK,
                                          NULL);
 
   filter = gtk_file_filter_new ();

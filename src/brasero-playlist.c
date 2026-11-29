@@ -608,8 +608,8 @@ brasero_playlist_add_cb (GtkButton       *button,
   dialog = gtk_file_chooser_dialog_new (_("Select Playlist"),
                                         GTK_WINDOW (toplevel),
                                         GTK_FILE_CHOOSER_ACTION_OPEN,
-                                        GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                                        GTK_STOCK_OK, GTK_RESPONSE_ACCEPT,
+                                        _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                        _("_OK"), GTK_RESPONSE_ACCEPT,
                                         NULL);
 
   gtk_dialog_set_default_response (GTK_DIALOG (dialog),

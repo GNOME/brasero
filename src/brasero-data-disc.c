@@ -1911,7 +1911,7 @@ brasero_data_disc_rename_activated (BraseroDataDisc *disc)
     dialog = gtk_dialog_new_with_buttons (_("File Renaming"),
                                           GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (disc))),
                                           GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
-                                          GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                                          _("_Cancel"), GTK_RESPONSE_CANCEL,
                                           _("_Rename"), GTK_RESPONSE_APPLY,
                                           NULL);
     rename = brasero_rename_new ();

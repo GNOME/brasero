@@ -363,8 +363,8 @@ brasero_drive_properties_tmpdir_clicked (GtkButton              *button,
   chooser = gtk_file_chooser_dialog_new (_("Location for Temporary Files"),
                                          GTK_WINDOW (parent),
                                          GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER,
-                                         GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                                         GTK_STOCK_OK, GTK_RESPONSE_OK,
+                                         _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                         _("_OK"), GTK_RESPONSE_OK,
                                          NULL);
 
   path = brasero_burn_session_get_tmpdir (BRASERO_BURN_SESSION (priv->session));

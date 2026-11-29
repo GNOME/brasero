@@ -335,8 +335,8 @@ brasero_multi_song_props_init (BraseroMultiSongProps *object)
 
   /* buttons */
   gtk_dialog_add_buttons (GTK_DIALOG (object),
-                          GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                          GTK_STOCK_APPLY, GTK_RESPONSE_ACCEPT,
+                          _("_Cancel"), GTK_RESPONSE_CANCEL,
+                          _("_Apply"), GTK_RESPONSE_ACCEPT,
                           NULL);
 
   gtk_window_set_title (GTK_WINDOW (object), _("Song Information"));
