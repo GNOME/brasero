@@ -30,8 +30,6 @@
 
 #include <nautilus-extension.h>
 
-#define BURN_URI        "burn:///"
-
 #define NAUTILUS_TYPE_DISC_BURN  (nautilus_disc_burn_get_type ())
 #define NAUTILUS_DISC_BURN(o)    (G_TYPE_CHECK_INSTANCE_CAST ((o), NAUTILUS_TYPE_DISC_BURN, NautilusDiscBurn))
 #define NAUTILUS_IS_DISC_BURN(o) (G_TYPE_CHECK_INSTANCE_TYPE ((o), NAUTILUS_TYPE_DISC_BURN))
@@ -43,16 +41,6 @@ typedef struct {
 typedef struct {
   GObjectClass parent_class;
 } NautilusDiscBurnClass;
-
-typedef struct _NautilusDiscBurnPrivate NautilusDiscBurnPrivate;
-
-struct _NautilusDiscBurnPrivate {
-  GFileMonitor *burn_monitor;
-  guint empty : 1;
-
-  guint start_monitor_id;
-  guint empty_update_id;
-};
 
 static GType nautilus_disc_burn_get_type (void);
 static void  nautilus_disc_burn_register_type (GTypeModule *module);
@@ -67,7 +55,6 @@ G_DEFINE_DYNAMIC_TYPE_EXTENDED (NautilusDiscBurn,
                                 nautilus_disc_burn,
                                 G_TYPE_OBJECT,
                                 0,
-                                G_ADD_PRIVATE_DYNAMIC (NautilusDiscBurn)
                                 G_IMPLEMENT_INTERFACE_DYNAMIC (NAUTILUS_TYPE_MENU_PROVIDER,
                                                                nautilus_disc_burn_menu_provider_iface_init));
 
@@ -172,53 +159,6 @@ get_optical_drive_info (const gchar      *device_path,
   g_variant_dict_clear (&dict);
 
   return TRUE;
-}
-
-static gboolean
-nautilus_disc_burn_is_empty (void)
-{
-  GFileEnumerator *enumerator;
-  GFileInfo *info = NULL;
-  GError *error = NULL;
-  GFile *file;
-
-  file = g_file_new_for_uri (BURN_URI);
-  enumerator = g_file_enumerate_children (file,
-                                          G_FILE_ATTRIBUTE_STANDARD_NAME,
-                                          G_FILE_QUERY_INFO_NONE,
-                                          NULL,
-                                          &error);
-  if (!enumerator) {
-    DEBUG_PRINT ("Could not open burn uri %s: %s\n",
-                 uri,
-                 error->message);
-
-    g_object_unref (file);
-    g_error_free (error);
-    return TRUE;
-  }
-
-  info = g_file_enumerator_next_file (enumerator, NULL, NULL);
-  g_object_unref (enumerator);
-  g_object_unref (file);
-
-  if (!info) {
-    return TRUE;
-  }
-
-  g_object_unref (info);
-  return FALSE;
-}
-
-static void
-write_disc_activate_cb (NautilusMenuItem *item,
-                        gpointer          user_data)
-{
-  g_autoptr (GAppInfo) app_info = NULL;
-  gchar *cmd_line = "brasero --ncb --immediately";
-
-  app_info = g_app_info_create_from_commandline (cmd_line, NULL, 0, NULL);
-  g_app_info_launch (app_info, NULL, NULL, NULL);
 }
 
 static void
@@ -461,182 +401,20 @@ nautilus_disc_burn_get_file_items (NautilusMenuProvider *provider,
   return items;
 }
 
-static GList *
-nautilus_disc_burn_get_background_items (NautilusMenuProvider *provider,
-                                         NautilusFileInfo     *current_folder)
-{
-  NautilusDiscBurn *self = NAUTILUS_DISC_BURN (provider);
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (self);
-  GList *items;
-  char *scheme;
-
-  items = NULL;
-
-  scheme = nautilus_file_info_get_uri_scheme (current_folder);
-  if (!scheme)
-    return NULL;
-
-  if (strcmp (scheme, "burn") == 0) {
-    NautilusMenuItem *item;
-
-    item = nautilus_menu_item_new ("NautilusDiscBurn::write_menu",
-                                   _("_Write to Disc…"),
-                                   _("Write contents to a CD or DVD"),
-                                   "brasero");
-    g_signal_connect_swapped (item, "activate",
-                              G_CALLBACK (write_disc_activate_cb),
-                              NULL);
-    items = g_list_append (items, item);
-
-    g_object_set (item, "sensitive", !priv->empty, NULL);
-  }
-
-  g_free (scheme);
-
-  return items;
-}
-
 static void
 nautilus_disc_burn_menu_provider_iface_init (NautilusMenuProviderInterface *iface)
 {
   iface->get_file_items = nautilus_disc_burn_get_file_items;
-  iface->get_background_items = nautilus_disc_burn_get_background_items;
-}
-
-static gboolean
-update_empty_idle (NautilusDiscBurn *burn)
-{
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (burn);
-  gboolean is_empty;
-
-  priv->empty_update_id = 0;
-
-  is_empty = nautilus_disc_burn_is_empty ();
-
-  DEBUG_PRINT ("Dir is %s\n", is_empty ? "empty" : "not empty");
-
-  if (priv->empty != is_empty) {
-    priv->empty = is_empty;
-
-    /* Trigger update for menu items */
-    nautilus_menu_provider_emit_items_updated_signal (NAUTILUS_MENU_PROVIDER (burn));
-  }
-
-  return FALSE;
-}
-
-static void
-queue_update_empty (NautilusDiscBurn *burn)
-{
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (burn);
-
-  if (priv->empty_update_id != 0) {
-    g_source_remove (priv->empty_update_id);
-  }
-
-  priv->empty_update_id = g_idle_add ((GSourceFunc)update_empty_idle, burn);
-}
-
-static void
-burn_monitor_cb (GFileMonitor      *monitor,
-                 GFile             *file,
-                 GFile             *other_file,
-                 GFileMonitorEvent  event_type,
-                 NautilusDiscBurn  *burn)
-{
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (burn);
-
-  DEBUG_PRINT ("Monitor callback type %d\n", event_type);
-
-  /* only queue the action if it has a chance of changing the state */
-  if (event_type == G_FILE_MONITOR_EVENT_CREATED) {
-    if (priv->empty) {
-      queue_update_empty (burn);
-    }
-  } else if (event_type == G_FILE_MONITOR_EVENT_DELETED) {
-    if (!priv->empty) {
-      queue_update_empty (burn);
-    }
-  }
-}
-
-static gboolean
-start_monitor (NautilusDiscBurn *burn)
-{
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (burn);
-  GFile *file;
-  GError *error;
-
-  file = g_file_new_for_uri (BURN_URI);
-
-  error = NULL;
-  priv->burn_monitor = g_file_monitor_directory (file,
-                                                 G_FILE_MONITOR_NONE,
-                                                 NULL,
-                                                 &error);
-  if (priv->burn_monitor == NULL) {
-    DEBUG_PRINT ("Unable to add monitor: %s", error->message);
-    g_error_free (error);
-    goto out;
-  }
-
-  DEBUG_PRINT ("Starting monitor for %s\n", BURN_URI);
-  g_signal_connect (priv->burn_monitor,
-                    "changed",
-                    G_CALLBACK (burn_monitor_cb),
-                    burn);
-
-  priv->empty = nautilus_disc_burn_is_empty ();
-
-  DEBUG_PRINT ("Init burn extension, empty: %d\n", priv->empty);
-
-out:
-  g_object_unref (file);
-
-  priv->start_monitor_id = 0;
-
-  return FALSE;
 }
 
 static void
 nautilus_disc_burn_init (NautilusDiscBurn *burn)
 {
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (burn);
-
-  priv->start_monitor_id = g_timeout_add_seconds (1,
-                                                  (GSourceFunc)start_monitor,
-                                                  burn);
-}
-
-static void
-nautilus_disc_burn_finalize (GObject *object)
-{
-  NautilusDiscBurn *self = NAUTILUS_DISC_BURN (object);
-  NautilusDiscBurnPrivate *priv = nautilus_disc_burn_get_instance_private (self);
-
-  DEBUG_PRINT ("Finalizing burn extension\n");
-
-  if (priv->empty_update_id > 0) {
-    g_source_remove (priv->empty_update_id);
-  }
-
-  if (priv->start_monitor_id > 0) {
-    g_source_remove (priv->start_monitor_id);
-  }
-
-  if (priv->burn_monitor != NULL) {
-    g_file_monitor_cancel (priv->burn_monitor);
-  }
-
-  G_OBJECT_CLASS (nautilus_disc_burn_parent_class)->finalize (object);
 }
 
 static void
 nautilus_disc_burn_class_init (NautilusDiscBurnClass *klass)
 {
-  GObjectClass *object_class = G_OBJECT_CLASS (klass);
-
-  object_class->finalize = nautilus_disc_burn_finalize;
 }
 
 static void
