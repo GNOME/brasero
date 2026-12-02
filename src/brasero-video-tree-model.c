@@ -190,7 +190,7 @@ brasero_video_tree_model_get_value (GtkTreeModel *model,
         break;
       case BRASERO_VIDEO_TREE_MODEL_ICON_NAME:
         g_value_init (value, G_TYPE_STRING);
-        g_value_set_string (value, GTK_STOCK_MEDIA_PAUSE);
+        g_value_set_string (value, "media-playback-pause");
         break;
       case BRASERO_VIDEO_TREE_MODEL_EDITABLE:
       case BRASERO_VIDEO_TREE_MODEL_SELECTABLE:

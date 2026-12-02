@@ -290,16 +290,16 @@ brasero_bacon_button_release (BraseroPlayerBacon *bacon,
 
   if (priv->state == BACON_STATE_READY) {
     /* This will probably never happen as we display a play button */
-    gtk_image_set_from_stock (GTK_IMAGE (priv->play_image), GTK_STOCK_MEDIA_PLAY, GTK_ICON_SIZE_DIALOG);
+    gtk_image_set_from_icon_name (GTK_IMAGE (priv->play_image), "media-playback-start", GTK_ICON_SIZE_DIALOG);
     gtk_notebook_set_current_page (GTK_NOTEBOOK (priv->notebook), 1);
     brasero_player_bacon_set_uri (BRASERO_PLAYER_BACON (priv->bacon), priv->uri);
     brasero_player_bacon_play (BRASERO_PLAYER_BACON (priv->bacon));
   } else if (priv->state == BACON_STATE_PAUSED) {
-    gtk_image_set_from_stock (GTK_IMAGE (priv->play_image), GTK_STOCK_MEDIA_PLAY, GTK_ICON_SIZE_DIALOG);
+    gtk_image_set_from_icon_name (GTK_IMAGE (priv->play_image), "media-playback-start", GTK_ICON_SIZE_DIALOG);
     gtk_notebook_set_current_page (GTK_NOTEBOOK (priv->notebook), 1);
     brasero_player_bacon_play (BRASERO_PLAYER_BACON (priv->bacon));
   } else if (priv->state == BACON_STATE_PLAYING) {
-    gtk_image_set_from_stock (GTK_IMAGE (priv->play_image), GTK_STOCK_MEDIA_PAUSE, GTK_ICON_SIZE_DIALOG);
+    gtk_image_set_from_icon_name (GTK_IMAGE (priv->play_image), "media-playback-pause", GTK_ICON_SIZE_DIALOG);
     gtk_notebook_set_current_page (GTK_NOTEBOOK (priv->notebook), 4);
     brasero_player_bacon_stop (BRASERO_PLAYER_BACON (priv->bacon));
   }
@@ -319,20 +319,20 @@ brasero_player_button_release (GtkWidget      *widget,
 
   if (gtk_notebook_get_current_page (GTK_NOTEBOOK (priv->notebook)) == 4) {
     if (priv->state == BACON_STATE_READY) {
-      gtk_image_set_from_stock (GTK_IMAGE (priv->play_image), GTK_STOCK_MEDIA_PAUSE, GTK_ICON_SIZE_DIALOG);
+      gtk_image_set_from_icon_name (GTK_IMAGE (priv->play_image), "media-playback-pause", GTK_ICON_SIZE_DIALOG);
       if (priv->is_video)
         gtk_notebook_set_current_page (GTK_NOTEBOOK (priv->notebook), 1);
 
       brasero_player_bacon_set_uri (BRASERO_PLAYER_BACON (priv->bacon), priv->uri);
       brasero_player_bacon_play (BRASERO_PLAYER_BACON (priv->bacon));
     } else if (priv->state == BACON_STATE_PAUSED) {
-      gtk_image_set_from_stock (GTK_IMAGE (priv->play_image), GTK_STOCK_MEDIA_PAUSE, GTK_ICON_SIZE_DIALOG);
+      gtk_image_set_from_icon_name (GTK_IMAGE (priv->play_image), "media-playback-pause", GTK_ICON_SIZE_DIALOG);
       if (priv->is_video)
         gtk_notebook_set_current_page (GTK_NOTEBOOK (priv->notebook), 1);
 
       brasero_player_bacon_play (BRASERO_PLAYER_BACON (priv->bacon));
     } else if (priv->state == BACON_STATE_PLAYING) {
-      gtk_image_set_from_stock (GTK_IMAGE (priv->play_image), GTK_STOCK_MEDIA_PLAY, GTK_ICON_SIZE_DIALOG);
+      gtk_image_set_from_icon_name (GTK_IMAGE (priv->play_image), "media-playback-start", GTK_ICON_SIZE_DIALOG);
       brasero_player_bacon_stop (BRASERO_PLAYER_BACON (priv->bacon));
     }
   }
@@ -502,7 +502,7 @@ brasero_player_metadata_completed (GObject     *obj,
 
     /* video: display play button first */
     priv->is_video = TRUE;
-    gtk_image_set_from_stock (GTK_IMAGE (priv->play_image), GTK_STOCK_MEDIA_PLAY, GTK_ICON_SIZE_DIALOG);
+    gtk_image_set_from_icon_name (GTK_IMAGE (priv->play_image), "media-playback-start", GTK_ICON_SIZE_DIALOG);
     gtk_notebook_set_current_page (GTK_NOTEBOOK (priv->notebook), 4);
 
     brasero_player_update_tooltip (player, info);
@@ -517,7 +517,7 @@ brasero_player_metadata_completed (GObject     *obj,
 
     /* Audio */
     priv->is_video = FALSE;
-    gtk_image_set_from_stock (GTK_IMAGE (priv->play_image), GTK_STOCK_MEDIA_PLAY, GTK_ICON_SIZE_DIALOG);
+    gtk_image_set_from_icon_name (GTK_IMAGE (priv->play_image), "media-playback-start", GTK_ICON_SIZE_DIALOG);
     gtk_notebook_set_current_page (GTK_NOTEBOOK (priv->notebook), 4);
 
     brasero_player_update_tooltip (player, info);
@@ -675,7 +675,7 @@ brasero_player_eof_cb (BraseroPlayerBacon *bacon,
   brasero_player_bacon_stop (BRASERO_PLAYER_BACON (priv->bacon));
   brasero_player_bacon_set_pos (BRASERO_PLAYER_BACON (priv->bacon), priv->start);
   priv->state = BACON_STATE_PAUSED;
-  gtk_image_set_from_stock (GTK_IMAGE (priv->play_image), GTK_STOCK_MEDIA_PLAY, GTK_ICON_SIZE_DIALOG);
+  gtk_image_set_from_icon_name (GTK_IMAGE (priv->play_image), "media-playback-start", GTK_ICON_SIZE_DIALOG);
 }
 
 static void
