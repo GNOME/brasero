@@ -875,7 +875,7 @@ brasero_player_init (BraseroPlayer *obj)
                             NULL);
 
   /* Music */
-  image = gtk_image_new_from_stock (GTK_STOCK_MEDIA_PLAY, GTK_ICON_SIZE_DIALOG);
+  image = gtk_image_new_from_icon_name ("media-playback-start", GTK_ICON_SIZE_DIALOG);
   gtk_widget_show (image);
   gtk_notebook_append_page (GTK_NOTEBOOK (priv->notebook),
                             image,
@@ -928,7 +928,7 @@ brasero_player_init (BraseroPlayer *obj)
   gtk_widget_show (hbox);
   gtk_box_pack_start (GTK_BOX (vbox), hbox, FALSE, FALSE, 0);
 
-  image = gtk_image_new_from_stock (GTK_STOCK_ZOOM_OUT, GTK_ICON_SIZE_BUTTON);
+  image = gtk_image_new_from_icon_name ("zoom-out", GTK_ICON_SIZE_BUTTON);
   zoom = gtk_button_new ();
   gtk_widget_show (zoom);
   gtk_widget_show (image);
@@ -946,7 +946,7 @@ brasero_player_init (BraseroPlayer *obj)
                       0);
   priv->zoom_out = zoom;
 
-  image = gtk_image_new_from_stock (GTK_STOCK_ZOOM_IN, GTK_ICON_SIZE_BUTTON);
+  image = gtk_image_new_from_icon_name ("zoom-in", GTK_ICON_SIZE_BUTTON);
   zoom = gtk_button_new ();
   gtk_widget_show (zoom);
   gtk_widget_show (image);

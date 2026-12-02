@@ -1194,7 +1194,7 @@ brasero_layout_init (BraseroLayout *obj)
 
 
   button = gtk_button_new ();
-  gtk_button_set_image (GTK_BUTTON (button), gtk_image_new_from_stock (GTK_STOCK_CLOSE, GTK_ICON_SIZE_BUTTON));
+  gtk_button_set_image (GTK_BUTTON (button), gtk_image_new_from_icon_name ("window-close", GTK_ICON_SIZE_BUTTON));
   gtk_button_set_relief (GTK_BUTTON (button), GTK_RELIEF_NONE);
   gtk_widget_set_tooltip_text (button, _("Click to close the side pane"));
   gtk_widget_show (button);

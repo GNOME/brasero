@@ -561,7 +561,7 @@ brasero_song_control_init (BraseroSongControl *object)
                       FALSE,
                       0);
 
-  image = gtk_image_new_from_stock (GTK_STOCK_MEDIA_PLAY, GTK_ICON_SIZE_BUTTON);
+  image = gtk_image_new_from_icon_name ("media-playback-start", GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (image);
   gtk_container_add (GTK_CONTAINER (priv->button), image);
   g_signal_connect (G_OBJECT (priv->button), "clicked",
