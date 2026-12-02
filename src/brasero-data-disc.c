@@ -632,8 +632,6 @@ brasero_data_disc_image_uri_cb (BraseroTrackDataCfg *vfs,
   gtk_dialog_add_button (GTK_DIALOG (dialog), _("Burn as _Data"), GTK_RESPONSE_NO);
 
   button = brasero_utils_make_button (_("Burn as _Image"),
-                                      NULL,
-                                      "media-optical-burn",
                                       GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (button);
   gtk_dialog_add_action_widget (GTK_DIALOG (dialog),

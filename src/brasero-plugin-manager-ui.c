@@ -949,14 +949,10 @@ brasero_plugin_manager_ui_init (BraseroPluginManagerUI *pm)
   gtk_box_set_spacing (GTK_BOX (vbuttonbox), 8);
 
   priv->about_button = brasero_utils_make_button (_("_About"),
-                                                  NULL,
-                                                  GTK_STOCK_ABOUT,
                                                   GTK_ICON_SIZE_BUTTON);
   gtk_container_add (GTK_CONTAINER (vbuttonbox), priv->about_button);
 
   priv->configure_button = brasero_utils_make_button (_("C_onfigure"),
-                                                      NULL,
-                                                      GTK_STOCK_PREFERENCES,
                                                       GTK_ICON_SIZE_BUTTON);
   gtk_container_add (GTK_CONTAINER (vbuttonbox), priv->configure_button);
 

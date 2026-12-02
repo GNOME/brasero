@@ -220,8 +220,6 @@ brasero_blank_dialog_activate (BraseroToolDialog *dialog,
                               gtk_window_get_icon_name (GTK_WINDOW (self)));
 
     button = brasero_utils_make_button (_("Blank _Again"),
-                                        NULL,
-                                        "media-optical-blank",
                                         GTK_ICON_SIZE_BUTTON);
     gtk_widget_show (button);
     gtk_dialog_add_action_widget (GTK_DIALOG (message),
@@ -263,8 +261,6 @@ brasero_blank_dialog_activate (BraseroToolDialog *dialog,
                                               _("The disc is ready for use."));
 
     button = brasero_utils_make_button (_("Blank _Again"),
-                                        NULL,
-                                        "media-optical-blank",
                                         GTK_ICON_SIZE_BUTTON);
     gtk_widget_show (button);
     gtk_dialog_add_action_widget (GTK_DIALOG (message),
@@ -351,9 +347,7 @@ brasero_blank_dialog_init (BraseroBlankDialog *obj)
 
   brasero_tool_dialog_set_button (BRASERO_TOOL_DIALOG (obj),
                                   /* Translators: This is a verb, an action */
-                                  _("_Blank"),
-                                  NULL,
-                                  "media-optical-blank");
+                                  _("_Blank"));
 
   /* only media that can be rewritten with or without data */
   brasero_tool_dialog_set_medium_type_shown (BRASERO_TOOL_DIALOG (obj),

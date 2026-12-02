@@ -396,26 +396,15 @@ brasero_utils_pack_properties (const gchar *title,
 
 GtkWidget *
 brasero_utils_make_button (const gchar *text,
-                           const gchar *stock,
-                           const gchar *theme,
                            GtkIconSize  size)
 {
-  GtkWidget *image = NULL;
   GtkWidget *button;
-
-  if (theme)
-    image = gtk_image_new_from_icon_name (theme, size);
-
-  if (!image && stock)
-    image = gtk_image_new_from_stock (stock, size);
 
   button = gtk_button_new ();
 
-  if (image)
-    gtk_button_set_image (GTK_BUTTON (button), image);
-
   gtk_button_set_label (GTK_BUTTON (button), text);
   gtk_button_set_use_underline (GTK_BUTTON (button), TRUE);
+
   return button;
 }
 

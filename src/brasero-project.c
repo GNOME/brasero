@@ -1073,8 +1073,6 @@ brasero_project_init (BraseroProject *obj)
   size_group = gtk_size_group_new (GTK_SIZE_GROUP_BOTH);
 
   priv->burn = brasero_utils_make_button (_("_Burn…"),
-                                          NULL,
-                                          "media-optical-burn",
                                           GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (priv->burn);
   gtk_widget_set_sensitive (priv->burn, FALSE);
@@ -1512,8 +1510,6 @@ brasero_project_drive_properties (BraseroProject *project)
                          GTK_RESPONSE_ACCEPT);
 
   button = brasero_utils_make_button (_("_Burn"),
-                                      NULL,
-                                      "media-optical-burn",
                                       GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (button);
   gtk_dialog_add_action_widget (GTK_DIALOG (dialog),

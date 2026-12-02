@@ -1075,8 +1075,6 @@ brasero_split_dialog_init (BraseroSplitDialog *object)
                     object);
 
   button = brasero_utils_make_button (_("_Slice"),
-                                      NULL,
-                                      "transform-crop-and-resize",
                                       GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (button);
   gtk_size_group_add_widget (size_group, button);
@@ -1228,8 +1226,6 @@ brasero_split_dialog_init (BraseroSplitDialog *object)
   gtk_box_pack_start (GTK_BOX (hbox), vbox2, FALSE, TRUE, 0);
 
   button = brasero_utils_make_button (_("Mer_ge"),
-                                      NULL,
-                                      NULL,
                                       GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (button);
   gtk_size_group_add_widget (size_group, button);
@@ -1242,8 +1238,6 @@ brasero_split_dialog_init (BraseroSplitDialog *object)
   priv->merge_button = button;
 
   button = brasero_utils_make_button (_("_Remove"),
-                                      GTK_STOCK_REMOVE,
-                                      NULL,
                                       GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (button);
   gtk_size_group_add_widget (size_group, button);
@@ -1256,8 +1250,6 @@ brasero_split_dialog_init (BraseroSplitDialog *object)
   priv->remove_button = button;
 
   button = brasero_utils_make_button (_("Re_move All"),
-                                      NULL,
-                                      NULL,
                                       GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (button);
   gtk_size_group_add_widget (size_group, button);

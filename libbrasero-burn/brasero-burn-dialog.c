@@ -772,12 +772,9 @@ brasero_burn_dialog_loss_warnings_cb (BraseroBurnDialog *dialog,
                                       const gchar       *main_message,
                                       const gchar       *secondary_message,
                                       const gchar       *button_text,
-                                      const gchar       *button_icon,
-                                      const gchar       *second_button_text,
-                                      const gchar       *second_button_icon)
+                                      const gchar       *second_button_text)
 {
   gint result;
-  GtkWidget *button;
   GtkWidget *message;
   gboolean hide = FALSE;
   BraseroBurnDialogPrivate *priv;
@@ -800,32 +797,21 @@ brasero_burn_dialog_loss_warnings_cb (BraseroBurnDialog *dialog,
                                             "%s", secondary_message);
 
   if (second_button_text) {
-    button = gtk_dialog_add_button (GTK_DIALOG (message),
-                                    second_button_text,
-                                    GTK_RESPONSE_YES);
-
-    if (second_button_icon)
-      gtk_button_set_image (GTK_BUTTON (button),
-                            gtk_image_new_from_icon_name (second_button_icon,
-                                                          GTK_ICON_SIZE_BUTTON));
+    gtk_dialog_add_button (GTK_DIALOG (message),
+                           second_button_text,
+                           GTK_RESPONSE_YES);
   }
 
-  button = gtk_dialog_add_button (GTK_DIALOG (message),
-                                  _("_Replace Disc"),
-                                  GTK_RESPONSE_ACCEPT);
-  gtk_button_set_image (GTK_BUTTON (button),
-                        gtk_image_new_from_stock (GTK_STOCK_REFRESH,
-                                                  GTK_ICON_SIZE_BUTTON));
+  gtk_dialog_add_button (GTK_DIALOG (message),
+                         _("_Replace Disc"),
+                         GTK_RESPONSE_ACCEPT);
 
   gtk_dialog_add_button (GTK_DIALOG (message),
                          _("_Cancel"), GTK_RESPONSE_CANCEL);
 
-  button = gtk_dialog_add_button (GTK_DIALOG (message),
-                                  button_text,
-                                  GTK_RESPONSE_OK);
-  gtk_button_set_image (GTK_BUTTON (button),
-                        gtk_image_new_from_icon_name (button_icon,
-                                                      GTK_ICON_SIZE_BUTTON));
+  gtk_dialog_add_button (GTK_DIALOG (message),
+                         button_text,
+                         GTK_RESPONSE_OK);
 
   result = gtk_dialog_run (GTK_DIALOG (message));
   gtk_widget_destroy (message);
@@ -856,8 +842,6 @@ brasero_burn_dialog_data_loss_cb (BraseroBurn       *burn,
                                                _("The disc in the drive holds data."),
                                                /* Translators: Blank is a verb here */
                                                _("_Blank Disc"),
-                                               "media-optical-blank",
-                                               NULL,
                                                NULL);
 }
 
@@ -875,8 +859,8 @@ brasero_burn_dialog_previous_session_loss_cb (BraseroBurn       *burn,
   result = brasero_burn_dialog_loss_warnings_cb (dialog,
                                                  _("There are files already burned on this disc. Would you like to import them?"),
                                                  secondary,
-                                                 _("_Import"), NULL,
-                                                 _("Only _Append"), NULL);
+                                                 _("_Import"),
+                                                 _("Only _Append"));
   g_free (secondary);
   return result;
 }
@@ -896,8 +880,6 @@ brasero_burn_dialog_audio_to_appendable_cb (BraseroBurn       *burn,
                                                  _("Appending audio tracks to a CD is not advised."),
                                                  secondary,
                                                  _("_Continue"),
-                                                 "media-optical-burn",
-                                                 NULL,
                                                  NULL);
   g_free (secondary);
   return result;
@@ -918,8 +900,6 @@ brasero_burn_dialog_rewritable_cb (BraseroBurn       *burn,
                                                  _("Recording audio tracks on a rewritable disc is not advised."),
                                                  secondary,
                                                  _("_Continue"),
-                                                 "media-optical-burn",
-                                                 NULL,
                                                  NULL);
   g_free (secondary);
   return result;
@@ -1002,7 +982,6 @@ brasero_burn_dialog_continue_question (BraseroBurnDialog *dialog,
                                        const gchar       *button_message)
 {
   gint result;
-  GtkWidget *button;
   GtkWidget *message;
   gboolean hide = FALSE;
   BraseroBurnDialogPrivate *priv;
@@ -1026,15 +1005,12 @@ brasero_burn_dialog_continue_question (BraseroBurnDialog *dialog,
                                             secondary_message);
 
   gtk_dialog_add_button (GTK_DIALOG (message),
-                         GTK_STOCK_CANCEL,
+                         _("_Cancel"),
                          GTK_RESPONSE_CANCEL);
 
-  button = gtk_dialog_add_button (GTK_DIALOG (message),
-                                  button_message,
-                                  GTK_RESPONSE_OK);
-  gtk_button_set_image (GTK_BUTTON (button),
-                        gtk_image_new_from_stock (GTK_STOCK_OK,
-                                                  GTK_ICON_SIZE_BUTTON));
+  gtk_dialog_add_button (GTK_DIALOG (message),
+                         button_message,
+                         GTK_RESPONSE_OK);
 
   result = gtk_dialog_run (GTK_DIALOG (message));
   gtk_widget_destroy (message);
@@ -1401,8 +1377,7 @@ brasero_burn_dialog_activity_start (BraseroBurnDialog *dialog)
     g_object_unref (cursor);
   }
 
-  gtk_button_set_use_stock (GTK_BUTTON (priv->cancel), TRUE);
-  gtk_button_set_label (GTK_BUTTON (priv->cancel), GTK_STOCK_CANCEL);
+  gtk_button_set_label (GTK_BUTTON (priv->cancel), _("_Cancel"));
   gtk_window_set_urgency_hint (GTK_WINDOW (dialog), FALSE);
 
   g_signal_connect (priv->cancel,
@@ -1440,8 +1415,7 @@ brasero_burn_dialog_activity_stop (BraseroBurnDialog *dialog,
   gtk_label_set_use_markup (GTK_LABEL (priv->header), TRUE);
   g_free (markup);
 
-  gtk_button_set_use_stock (GTK_BUTTON (priv->cancel), TRUE);
-  gtk_button_set_label (GTK_BUTTON (priv->cancel), GTK_STOCK_CLOSE);
+  gtk_button_set_label (GTK_BUTTON (priv->cancel), _("_Close"));
 
   g_signal_handlers_disconnect_by_func (priv->cancel,
                                         brasero_burn_dialog_cancel_clicked_cb,
@@ -1678,7 +1652,6 @@ brasero_burn_dialog_notify_error (BraseroBurnDialog *dialog,
                                   GError            *error)
 {
   gchar *secondary;
-  GtkWidget *button;
   GtkWidget *message;
   GtkResponseType response;
   BraseroBurnDialogPrivate *priv;
@@ -1714,15 +1687,12 @@ brasero_burn_dialog_notify_error (BraseroBurnDialog *dialog,
                                             secondary);
   g_free (secondary);
 
-  button = gtk_dialog_add_button (GTK_DIALOG (message),
-                                  _("_Save Log"),
-                                  GTK_RESPONSE_OK);
-  gtk_button_set_image (GTK_BUTTON (button),
-                        gtk_image_new_from_stock (GTK_STOCK_SAVE_AS,
-                                                  GTK_ICON_SIZE_BUTTON));
+  gtk_dialog_add_button (GTK_DIALOG (message),
+                         _("_Save Log"),
+                         GTK_RESPONSE_OK);
 
   gtk_dialog_add_button (GTK_DIALOG (message),
-                         GTK_STOCK_CLOSE,
+                         _("_Close"),
                          GTK_RESPONSE_CLOSE);
 
   send_notification (_("Error while burning."));
@@ -2407,7 +2377,6 @@ static gboolean
 brasero_burn_dialog_cancel_dialog (BraseroBurnDialog *toplevel)
 {
   gint result;
-  GtkWidget *button;
   GtkWidget *message;
 
   message = brasero_burn_dialog_create_message (toplevel,
@@ -2419,19 +2388,13 @@ brasero_burn_dialog_cancel_dialog (BraseroBurnDialog *toplevel)
                                               (message),
                                             _("Interrupting the process may make disc unusable."));
 
-  button = gtk_dialog_add_button (GTK_DIALOG (message),
-                                  _("C_ontinue Burning"),
-                                  GTK_RESPONSE_OK);
-  gtk_button_set_image (GTK_BUTTON (button),
-                        gtk_image_new_from_stock (GTK_STOCK_OK,
-                                                  GTK_ICON_SIZE_BUTTON));
+  gtk_dialog_add_button (GTK_DIALOG (message),
+                         _("C_ontinue Burning"),
+                         GTK_RESPONSE_OK);
 
-  button = gtk_dialog_add_button (GTK_DIALOG (message),
-                                  _("_Cancel Burning"),
-                                  GTK_RESPONSE_CANCEL);
-  gtk_button_set_image (GTK_BUTTON (button),
-                        gtk_image_new_from_stock (GTK_STOCK_CANCEL,
-                                                  GTK_ICON_SIZE_BUTTON));
+  gtk_dialog_add_button (GTK_DIALOG (message),
+                         _("_Cancel Burning"),
+                         GTK_RESPONSE_CANCEL);
 
   result = gtk_dialog_run (GTK_DIALOG (message));
   gtk_widget_destroy (message);
@@ -2533,7 +2496,7 @@ brasero_burn_dialog_init (BraseroBurnDialog *obj)
 
   /* buttons */
   priv->cancel = gtk_dialog_add_button (GTK_DIALOG (obj),
-                                        GTK_STOCK_CANCEL,
+                                        _("_Cancel"),
                                         GTK_RESPONSE_CANCEL);
 }
 

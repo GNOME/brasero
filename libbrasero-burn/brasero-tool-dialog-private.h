@@ -41,9 +41,8 @@ brasero_tool_dialog_pack_options (BraseroToolDialog *dialog, ...);
 
 void
 brasero_tool_dialog_set_button (BraseroToolDialog *dialog,
-				const gchar *text,
-				const gchar *image,
-				const gchar *theme);
+				const gchar *text);
+
 void
 brasero_tool_dialog_set_valid (BraseroToolDialog *dialog,
 			       gboolean valid);

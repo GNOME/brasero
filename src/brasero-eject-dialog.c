@@ -189,8 +189,6 @@ brasero_eject_dialog_init (BraseroEjectDialog *obj)
                     obj);
 
   button = brasero_utils_make_button (_("_Eject"),
-                                      NULL,
-                                      "media-eject",
                                       GTK_ICON_SIZE_BUTTON);
   gtk_dialog_add_action_widget (GTK_DIALOG (obj),
                                 button,

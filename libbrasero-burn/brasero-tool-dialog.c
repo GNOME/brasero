@@ -292,9 +292,7 @@ brasero_tool_dialog_pack_options (BraseroToolDialog *self,
 
 void
 brasero_tool_dialog_set_button (BraseroToolDialog *self,
-                                const gchar       *text,
-                                const gchar       *image,
-                                const gchar       *theme)
+                                const gchar       *text)
 {
   GtkWidget *button;
   BraseroToolDialogPrivate *priv;
@@ -305,8 +303,6 @@ brasero_tool_dialog_set_button (BraseroToolDialog *self,
     g_object_unref (priv->button);
 
   button = brasero_utils_make_button (text,
-                                      image,
-                                      theme,
                                       GTK_ICON_SIZE_BUTTON);
   gtk_widget_show_all (button);
   gtk_dialog_add_action_widget (GTK_DIALOG (self),
@@ -415,8 +411,6 @@ brasero_tool_dialog_cancel_dialog (GtkWidget *toplevel)
                           NULL);
 
   button = brasero_utils_make_button (_("_Continue"),
-                                      GTK_STOCK_OK,
-                                      NULL,
                                       GTK_ICON_SIZE_BUTTON);
   gtk_widget_show_all (button);
   gtk_dialog_add_action_widget (GTK_DIALOG (message),

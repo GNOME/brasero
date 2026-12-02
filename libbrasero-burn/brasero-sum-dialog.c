@@ -131,8 +131,6 @@ brasero_sum_dialog_message (BraseroSumDialog *self,
                                             secondary_message);
 
   button = brasero_utils_make_button (_("Check _Again"),
-                                      GTK_STOCK_FIND,
-                                      NULL,
                                       GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (button);
   gtk_dialog_add_action_widget (GTK_DIALOG (message),
@@ -212,8 +210,6 @@ brasero_sum_dialog_corruption_warning (BraseroSumDialog  *self,
   gtk_widget_set_size_request (GTK_WIDGET (message), 440, 300);
 
   button = brasero_utils_make_button (_("Check _Again"),
-                                      GTK_STOCK_FIND,
-                                      NULL,
                                       GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (button);
   gtk_dialog_add_action_widget (GTK_DIALOG (message),
@@ -714,9 +710,7 @@ brasero_sum_dialog_init (BraseroSumDialog *obj)
                                     NULL);
 
   brasero_tool_dialog_set_button (BRASERO_TOOL_DIALOG (obj),
-                                  _("_Check"),
-                                  GTK_STOCK_FIND,
-                                  NULL);
+                                  _("_Check"));
 
   /* only media with data, no blank medium */
   brasero_tool_dialog_set_medium_type_shown (BRASERO_TOOL_DIALOG (obj),
