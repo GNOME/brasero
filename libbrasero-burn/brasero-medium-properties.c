@@ -340,8 +340,8 @@ brasero_medium_properties_new (BraseroSessionCfg *session)
 {
   return g_object_new (BRASERO_TYPE_MEDIUM_PROPERTIES,
                        "session", session,
-                       "use-stock", TRUE,
-                       "label", GTK_STOCK_PROPERTIES,
+                       "label", _("_Properties"),
+                       "use-underline", TRUE,
                        "focus-on-click", FALSE,
                        NULL);
 }
