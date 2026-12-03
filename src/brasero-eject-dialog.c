@@ -181,7 +181,7 @@ brasero_eject_dialog_init (BraseroEjectDialog *obj)
                                      BRASERO_DRIVE_TYPE_ALL_BUT_FILE);
 
   button = gtk_dialog_add_button (GTK_DIALOG (obj),
-                                  GTK_STOCK_CANCEL,
+                                  _("_Cancel"),
                                   GTK_RESPONSE_CANCEL);
   g_signal_connect (button,
                     "clicked",

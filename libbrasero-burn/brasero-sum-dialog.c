@@ -138,7 +138,7 @@ brasero_sum_dialog_message (BraseroSumDialog *self,
                                 GTK_RESPONSE_OK);
 
   gtk_dialog_add_button (GTK_DIALOG (message),
-                         GTK_STOCK_CLOSE,
+                         _("_Close"),
                          GTK_RESPONSE_CLOSE);
 
   answer = gtk_dialog_run (GTK_DIALOG (message));
@@ -217,7 +217,7 @@ brasero_sum_dialog_corruption_warning (BraseroSumDialog  *self,
                                 GTK_RESPONSE_OK);
 
   gtk_dialog_add_button (GTK_DIALOG (message),
-                         GTK_STOCK_CLOSE,
+                         _("_Close"),
                          GTK_RESPONSE_CLOSE);
 
   /* build a list */

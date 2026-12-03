@@ -172,7 +172,7 @@ brasero_split_dialog_size_error (BraseroSplitDialog *self)
                                             _("If you split the track, the size of the new track will be shorter than 6 seconds and will be padded."));
 
   gtk_dialog_add_button (GTK_DIALOG (message),
-                         GTK_STOCK_CANCEL,
+                         _("_Cancel"),
                          GTK_RESPONSE_CANCEL);
   gtk_dialog_add_button (GTK_DIALOG (message),
                          _("_Split"),
@@ -954,7 +954,7 @@ brasero_split_dialog_reset_clicked_cb (GtkButton          *button,
   priv = brasero_split_dialog_get_instance_private (self);
   if (!brasero_split_dialog_clear_confirm_dialog (self,
                                                   _("Do you really want to empty the slices preview?"),
-                                                  GTK_STOCK_CANCEL,
+                                                  _("_Cancel"),
                                                   _("Re_move All")))
     return;
 

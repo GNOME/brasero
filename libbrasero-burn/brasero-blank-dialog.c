@@ -268,7 +268,7 @@ brasero_blank_dialog_activate (BraseroToolDialog *dialog,
                                   GTK_RESPONSE_OK);
 
     gtk_dialog_add_button (GTK_DIALOG (message),
-                           GTK_STOCK_CLOSE,
+                           _("_Close"),
                            GTK_RESPONSE_CLOSE);
 
     gtk_widget_show (GTK_WIDGET (message));

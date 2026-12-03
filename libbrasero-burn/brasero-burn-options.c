@@ -597,7 +597,7 @@ brasero_burn_options_build_contents (BraseroBurnOptions *object)
 
   /* Create a cancel button */
   gtk_dialog_add_button (GTK_DIALOG (object),
-                         GTK_STOCK_CANCEL,
+                         _("_Cancel"),
                          GTK_RESPONSE_CANCEL);
 
   /* Create an upper box for sources */

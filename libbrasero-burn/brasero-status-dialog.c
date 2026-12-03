@@ -420,7 +420,7 @@ brasero_status_dialog_init (BraseroStatusDialog *object)
   priv = brasero_status_dialog_get_instance_private (object);
 
   gtk_dialog_add_button (GTK_DIALOG (object),
-                         GTK_STOCK_CANCEL,
+                         _("_Cancel"),
                          GTK_RESPONSE_CANCEL);
 
   box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 4);

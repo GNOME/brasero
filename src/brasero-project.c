@@ -1575,7 +1575,7 @@ brasero_project_image_properties (BraseroProject *project)
   gtk_window_set_position (GTK_WINDOW (dialog), GTK_WIN_POS_CENTER_ON_PARENT);
 
   gtk_dialog_add_button (GTK_DIALOG (dialog),
-                         GTK_STOCK_CANCEL,
+                         _("_Cancel"),
                          GTK_RESPONSE_CANCEL);
 
   button = gtk_dialog_add_button (GTK_DIALOG (dialog),
@@ -2204,7 +2204,7 @@ brasero_project_add_uris_cb (GtkAction      *action,
    * *_APPLY and so on (usually to open directories, not add them). So we
    * have to define on custom here. */
   gtk_dialog_add_button (GTK_DIALOG (priv->chooser),
-                         GTK_STOCK_ADD,
+                         _("_Add"),
                          BRASERO_RESPONSE_ADD);
   gtk_dialog_set_default_response (GTK_DIALOG (priv->chooser),
                                    BRASERO_RESPONSE_ADD);

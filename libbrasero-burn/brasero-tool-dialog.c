@@ -213,7 +213,7 @@ brasero_tool_dialog_run (BraseroToolDialog *self)
   gdk_window_set_cursor (window, cursor);
   g_object_unref (cursor);
 
-  gtk_button_set_label (GTK_BUTTON (priv->cancel), GTK_STOCK_CANCEL);
+  gtk_button_set_label (GTK_BUTTON (priv->cancel), _("_Cancel"));
 
   /* check the contents of the drive */
   media = brasero_medium_get_status (medium);
@@ -249,7 +249,7 @@ brasero_tool_dialog_run (BraseroToolDialog *self)
 end:
 
   gdk_window_set_cursor (window, NULL);
-  gtk_button_set_label (GTK_BUTTON (priv->cancel), GTK_STOCK_CLOSE);
+  gtk_button_set_label (GTK_BUTTON (priv->cancel), _("_Close"));
 
   gtk_widget_set_sensitive (priv->upper_box, TRUE);
   gtk_widget_set_sensitive (priv->lower_box, FALSE);
