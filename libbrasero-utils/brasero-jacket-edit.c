@@ -523,8 +523,10 @@ brasero_jacket_edit_init (BraseroJacketEdit *object)
   gtk_widget_show (toolbar);
   gtk_box_pack_start (GTK_BOX (object), toolbar, FALSE, TRUE, 0);
 
-  /* Items */
-  item = GTK_WIDGET (gtk_tool_button_new_from_stock (GTK_STOCK_PRINT));
+  /* Print */
+  item = GTK_WIDGET (gtk_tool_button_new (NULL, _("_Print")));
+  gtk_tool_button_set_icon_name (GTK_TOOL_BUTTON (item), "document-print-symbolic");
+  gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (item), TRUE);
   gtk_widget_set_tooltip_text (item, _("Print"));
   gtk_widget_show (item);
   g_signal_connect (item,
@@ -537,8 +539,9 @@ brasero_jacket_edit_init (BraseroJacketEdit *object)
   gtk_widget_show (item);
   gtk_toolbar_insert (GTK_TOOLBAR (toolbar), GTK_TOOL_ITEM (item), 0);
 
+  /* Background properties */
   item = GTK_WIDGET (gtk_tool_button_new (NULL, _("Bac_kground Properties")));
-  gtk_tool_button_set_icon_name (GTK_TOOL_BUTTON (item), "preferences-desktop-wallpaper");
+  gtk_tool_button_set_icon_name (GTK_TOOL_BUTTON (item), "preferences-desktop-wallpaper-symbolic");
   gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (item), TRUE);
   gtk_widget_set_tooltip_text (item, _("Background properties"));
   gtk_widget_show (item);
@@ -554,7 +557,12 @@ brasero_jacket_edit_init (BraseroJacketEdit *object)
   gtk_widget_show (item);
   gtk_toolbar_insert (GTK_TOOLBAR (toolbar), GTK_TOOL_ITEM (item), 0);
 
-  item = GTK_WIDGET (gtk_radio_tool_button_new_from_stock (NULL, GTK_STOCK_JUSTIFY_RIGHT));
+  /* Right Align text */
+  item = GTK_WIDGET (gtk_radio_tool_button_new (NULL));
+  gtk_tool_button_set_icon_name (GTK_TOOL_BUTTON (item),
+                                 "format-justify-right-symbolic");
+  gtk_tool_button_set_label (GTK_TOOL_BUTTON (item), _("_Right"));
+  gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (item), TRUE);
   gtk_widget_set_tooltip_text (item, _("Align right"));
   gtk_widget_show (item);
   g_signal_connect (item,
@@ -564,7 +572,12 @@ brasero_jacket_edit_init (BraseroJacketEdit *object)
   gtk_toolbar_insert (GTK_TOOLBAR (toolbar), GTK_TOOL_ITEM (item), 0);
   priv->right = item;
 
-  item = GTK_WIDGET (gtk_radio_tool_button_new_from_stock (gtk_radio_tool_button_get_group (GTK_RADIO_TOOL_BUTTON (priv->right)), GTK_STOCK_JUSTIFY_CENTER));
+  /* Center Align text */
+  item = GTK_WIDGET (gtk_radio_tool_button_new_from_widget (GTK_RADIO_TOOL_BUTTON (priv->right)));
+  gtk_tool_button_set_icon_name (GTK_TOOL_BUTTON (item),
+                                 "format-justify-center-symbolic");
+  gtk_tool_button_set_label (GTK_TOOL_BUTTON (item), _("_Center"));
+  gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (item), TRUE);
   gtk_widget_set_tooltip_text (item, _("Center"));
   gtk_widget_show (item);
   g_signal_connect (item,
@@ -574,7 +587,12 @@ brasero_jacket_edit_init (BraseroJacketEdit *object)
   gtk_toolbar_insert (GTK_TOOLBAR (toolbar), GTK_TOOL_ITEM (item), 0);
   priv->center = item;
 
-  item = GTK_WIDGET (gtk_radio_tool_button_new_from_stock (gtk_radio_tool_button_get_group (GTK_RADIO_TOOL_BUTTON (priv->right)), GTK_STOCK_JUSTIFY_LEFT));
+  /* Left Align text */
+  item = GTK_WIDGET (gtk_radio_tool_button_new_from_widget (GTK_RADIO_TOOL_BUTTON (priv->right)));
+  gtk_tool_button_set_icon_name (GTK_TOOL_BUTTON (item),
+                                 "format-justify-left-symbolic");
+  gtk_tool_button_set_label (GTK_TOOL_BUTTON (item), _("_Left"));
+  gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (item), TRUE);
   gtk_widget_set_tooltip_text (item, _("Align left"));
   gtk_widget_show (item);
   g_signal_connect (item,
@@ -584,11 +602,16 @@ brasero_jacket_edit_init (BraseroJacketEdit *object)
   gtk_toolbar_insert (GTK_TOOLBAR (toolbar), GTK_TOOL_ITEM (item), 0);
   priv->left = item;
 
+  /* Underline text */
   item = GTK_WIDGET (gtk_separator_tool_item_new ());
   gtk_widget_show (item);
   gtk_toolbar_insert (GTK_TOOLBAR (toolbar), GTK_TOOL_ITEM (item), 0);
 
-  item = GTK_WIDGET (gtk_toggle_tool_button_new_from_stock (GTK_STOCK_UNDERLINE));
+  item = GTK_WIDGET (gtk_toggle_tool_button_new ());
+  gtk_tool_button_set_icon_name (GTK_TOOL_BUTTON (item),
+                                 "format-text-underline-symbolic");
+  gtk_tool_button_set_label (GTK_TOOL_BUTTON (item), _("_Underline"));
+  gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (item), TRUE);
   gtk_widget_set_tooltip_text (item, _("Underline"));
   gtk_widget_show (item);
   g_signal_connect (item,
@@ -598,7 +621,12 @@ brasero_jacket_edit_init (BraseroJacketEdit *object)
   gtk_toolbar_insert (GTK_TOOLBAR (toolbar), GTK_TOOL_ITEM (item), 0);
   priv->underline = item;
 
-  item = GTK_WIDGET (gtk_toggle_tool_button_new_from_stock (GTK_STOCK_ITALIC));
+  /* Italic text */
+  item = GTK_WIDGET (gtk_toggle_tool_button_new ());
+  gtk_tool_button_set_icon_name (GTK_TOOL_BUTTON (item),
+                                 "format-text-italic-symbolic");
+  gtk_tool_button_set_label (GTK_TOOL_BUTTON (item), _("_Italic"));
+  gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (item), TRUE);
   gtk_widget_set_tooltip_text (item, _("Italic"));
   gtk_widget_show (item);
   g_signal_connect (item,
@@ -608,7 +636,12 @@ brasero_jacket_edit_init (BraseroJacketEdit *object)
   gtk_toolbar_insert (GTK_TOOLBAR (toolbar), GTK_TOOL_ITEM (item), 0);
   priv->italic = item;
 
-  item = GTK_WIDGET (gtk_toggle_tool_button_new_from_stock (GTK_STOCK_BOLD));
+  /* Bold text */
+  item = GTK_WIDGET (gtk_toggle_tool_button_new ());
+  gtk_tool_button_set_icon_name (GTK_TOOL_BUTTON (item),
+                                 "format-text-bold-symbolic");
+  gtk_tool_button_set_label (GTK_TOOL_BUTTON (item), _("_Bold"));
+  gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (item), TRUE);
   gtk_widget_set_tooltip_text (item, _("Bold"));
   gtk_widget_show (item);
   g_signal_connect (item,
@@ -622,6 +655,7 @@ brasero_jacket_edit_init (BraseroJacketEdit *object)
   gtk_widget_show (item);
   gtk_toolbar_insert (GTK_TOOLBAR (toolbar), GTK_TOOL_ITEM (item), 0);
 
+  /* Fonts */
   priv->fonts = brasero_jacket_font_new ();
   gtk_widget_show (priv->fonts);
   g_signal_connect (priv->fonts,
@@ -640,6 +674,7 @@ brasero_jacket_edit_init (BraseroJacketEdit *object)
   gtk_tool_item_set_expand (GTK_TOOL_ITEM (item), FALSE);
   gtk_toolbar_insert (GTK_TOOLBAR (toolbar), GTK_TOOL_ITEM (item), 0);
 
+  /* Text color */
   priv->colours = brasero_tool_color_picker_new ();
   brasero_tool_color_picker_set_text (BRASERO_TOOL_COLOR_PICKER (priv->colours),
                                       _("_Text Color"));

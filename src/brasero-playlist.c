@@ -726,7 +726,7 @@ brasero_playlist_init (BraseroPlaylist *obj)
   hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 8);
   gtk_widget_show (hbox);
 
-  priv->button_add = gtk_button_new_from_stock (GTK_STOCK_ADD);
+  priv->button_add = gtk_button_new_with_mnemonic (_("_Add"));
   gtk_widget_show (priv->button_add);
   gtk_box_pack_end (GTK_BOX (hbox),
                     priv->button_add,
@@ -738,7 +738,7 @@ brasero_playlist_init (BraseroPlaylist *obj)
                     G_CALLBACK (brasero_playlist_add_cb),
                     obj);
 
-  priv->button_remove = gtk_button_new_from_stock (GTK_STOCK_REMOVE);
+  priv->button_remove = gtk_button_new_with_mnemonic (_("_Remove"));
   gtk_widget_show (priv->button_remove);
   gtk_box_pack_end (GTK_BOX (hbox),
                     priv->button_remove,

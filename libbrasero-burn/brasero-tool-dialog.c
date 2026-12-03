@@ -594,7 +594,7 @@ brasero_tool_dialog_init (BraseroToolDialog *obj)
                       0);
 
   /* buttons */
-  priv->cancel = gtk_button_new_from_stock (GTK_STOCK_CLOSE);
+  priv->cancel = gtk_button_new_with_mnemonic (_("_Close"));
   gtk_widget_show (priv->cancel);
   gtk_dialog_add_action_widget (GTK_DIALOG (obj),
                                 priv->cancel,
