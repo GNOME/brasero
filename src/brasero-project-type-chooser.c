@@ -475,16 +475,14 @@ brasero_project_type_chooser_init (BraseroProjectTypeChooser *obj)
   GtkWidget *recent_box;
   GtkWidget *separator;
   GtkWidget *widget;
-  GtkWidget *table;
+  GtkWidget *items_vbox;
   GtkWidget *label;
   GtkWidget *vbox;
   GtkWidget *clear_btn;
   GtkWidget *clear_img;
   GtkWidget *action_bar;
-  int nb_rows = 1;
   gchar *string;
   int nb_items;
-  int rows;
   int i;
 
   /* Project box */
@@ -502,33 +500,21 @@ brasero_project_type_chooser_init (BraseroProjectTypeChooser *obj)
   gtk_misc_set_padding (GTK_MISC (label), 6.0, 0.0);
   gtk_box_pack_start (GTK_BOX (project_box), label, FALSE, TRUE, 0);
 
-  /* get the number of rows */
   nb_items = sizeof (items) / sizeof (ItemDescription);
-  rows = nb_items / nb_rows;
-  if (nb_items % nb_rows)
-    rows++;
 
-  table = gtk_table_new (rows, nb_rows, TRUE);
-  gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-  gtk_box_pack_start (GTK_BOX (project_box), table, FALSE, TRUE, 0);
-
-  gtk_table_set_col_spacings (GTK_TABLE (table), 4);
-  gtk_table_set_row_spacings (GTK_TABLE (table), 4);
+  items_vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 4);
+  gtk_container_set_border_width (GTK_CONTAINER (items_vbox), 6);
+  gtk_box_pack_start (GTK_BOX (project_box), items_vbox, FALSE, TRUE, 0);
 
   for (i = 0; i < nb_items; i++) {
     widget = brasero_project_type_chooser_new_item (obj, items + i);
-    gtk_table_attach (GTK_TABLE (table),
-                      widget,
-                      i % nb_rows,
-                      i % nb_rows + 1,
-                      i / nb_rows,
-                      i / nb_rows + 1,
-                      GTK_EXPAND | GTK_FILL,
-                      GTK_FILL,
-                      0,
-                      0);
+    gtk_box_pack_start (GTK_BOX (items_vbox),
+                        widget,
+                        FALSE,
+                        FALSE,
+                        0);
   }
-  gtk_widget_show_all (table);
+  gtk_widget_show_all (items_vbox);
 
   separator = gtk_separator_new (GTK_ORIENTATION_VERTICAL);
   gtk_widget_show (separator);
