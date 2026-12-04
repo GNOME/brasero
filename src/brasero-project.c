@@ -1033,7 +1033,7 @@ brasero_project_init (BraseroProject *obj)
   GtkSizeGroup *size_group;
   GtkWidget *alignment;
   GtkWidget *selector;
-  GtkWidget *table;
+  GtkWidget *grid;
 
   gtk_orientable_set_orientation (GTK_ORIENTABLE (obj), GTK_ORIENTATION_VERTICAL);
 
@@ -1047,12 +1047,12 @@ brasero_project_init (BraseroProject *obj)
   gtk_widget_show (priv->message);
 
   /* bottom */
-  table = gtk_table_new (3, 2, FALSE);
-  gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-  gtk_table_set_col_spacings (GTK_TABLE (table), 6);
-  gtk_table_set_row_spacings (GTK_TABLE (table), 6);
-  gtk_widget_show (table);
-  gtk_box_pack_end (GTK_BOX (obj), table, FALSE, TRUE, 0);
+  grid = gtk_grid_new ();
+  gtk_container_set_border_width (GTK_CONTAINER (grid), 6);
+  gtk_grid_set_row_spacing (GTK_GRID (grid), 6);
+  gtk_grid_set_column_spacing (GTK_GRID (grid), 6);
+  gtk_widget_show (grid);
+  gtk_box_pack_end (GTK_BOX (obj), grid, FALSE, TRUE, 0);
 
   /* Media selection widget */
   name_size_group = gtk_size_group_new (GTK_SIZE_GROUP_VERTICAL);
@@ -1063,12 +1063,9 @@ brasero_project_init (BraseroProject *obj)
   gtk_widget_show (selector);
   priv->selection = selector;
 
-  gtk_table_attach (GTK_TABLE (table), selector,
-                    0, 2,
-                    1, 2,
-                    GTK_FILL | GTK_EXPAND,
-                    GTK_FILL | GTK_EXPAND,
-                    0, 0);
+  gtk_widget_set_hexpand (selector, TRUE);
+  gtk_grid_attach (GTK_GRID (grid), selector,
+                   0, 1, 1, 1);
 
   size_group = gtk_size_group_new (GTK_SIZE_GROUP_BOTH);
 
@@ -1088,23 +1085,15 @@ brasero_project_init (BraseroProject *obj)
   alignment = gtk_alignment_new (1.0, 0.5, 0.0, 0.0);
   gtk_widget_show (alignment);
   gtk_container_add (GTK_CONTAINER (alignment), priv->burn);
-  gtk_table_attach (GTK_TABLE (table), alignment,
-                    2, 3,
-                    1, 2,
-                    GTK_FILL,
-                    GTK_EXPAND,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid), alignment,
+                   1, 1, 1, 1);
 
   /* Name widget */
   priv->name_display = brasero_project_name_new (BRASERO_BURN_SESSION (priv->session));
   gtk_size_group_add_widget (GTK_SIZE_GROUP (name_size_group), priv->name_display);
   gtk_widget_show (priv->name_display);
-  gtk_table_attach (GTK_TABLE (table), priv->name_display,
-                    0, 2,
-                    0, 1,
-                    GTK_EXPAND | GTK_FILL,
-                    GTK_EXPAND | GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid), priv->name_display,
+                   0, 0, 1, 1);
   priv->empty = 1;
 
   g_signal_connect (priv->name_display,
