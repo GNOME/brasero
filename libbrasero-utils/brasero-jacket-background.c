@@ -209,7 +209,7 @@ static void
 brasero_jacket_background_init (BraseroJacketBackground *object)
 {
   BraseroJacketBackgroundPrivate *priv;
-  GtkWidget *table;
+  GtkWidget *grid;
   GtkWidget *combo;
   GtkWidget *radio;
   GtkWidget *hbox2;
@@ -296,46 +296,35 @@ brasero_jacket_background_init (BraseroJacketBackground *object)
   gtk_widget_show (label);
   gtk_box_pack_start (GTK_BOX (hbox), label, FALSE, FALSE, 0);
 
-  table = gtk_table_new (2, 2, FALSE);
-  gtk_table_set_row_spacings (GTK_TABLE (table), 6);
-  gtk_table_set_col_spacings (GTK_TABLE (table), 6);
-  gtk_widget_show (table);
-  gtk_box_pack_start (GTK_BOX (hbox), table, TRUE, TRUE, 0);
+  grid = gtk_grid_new ();
+  gtk_grid_set_row_spacing (GTK_GRID (grid), 6);
+  gtk_grid_set_column_spacing (GTK_GRID (grid), 6);
+  gtk_widget_show (grid);
+  gtk_box_pack_start (GTK_BOX (hbox), grid, TRUE, TRUE, 0);
 
   /* Translators: This is an image, a picture, not a "Disc Image" */
   label = gtk_label_new (_("Image path:"));
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
   gtk_widget_show (label);
-  gtk_table_attach (GTK_TABLE (table),
-                    label,
-                    0, 1,
-                    0, 1,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   label,
+                   0, 0, 1, 1);
 
   /* Translators: This is an image, a picture, not a "Disc Image" */
   priv->image = gtk_file_chooser_button_new (_("Choose an image"), GTK_FILE_CHOOSER_ACTION_OPEN);
+  gtk_widget_set_hexpand (priv->image, TRUE);
   gtk_widget_show (priv->image);
-  gtk_table_attach (GTK_TABLE (table),
-                    priv->image,
-                    1, 2,
-                    0, 1,
-                    GTK_FILL | GTK_EXPAND,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   priv->image,
+                   1, 0, 1, 1);
 
   /* Translators: This is an image, a picture, not a "Disc Image" */
   label = gtk_label_new (_("Image style:"));
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
   gtk_widget_show (label);
-  gtk_table_attach (GTK_TABLE (table),
-                    label,
-                    0, 1,
-                    1, 2,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   label,
+                   0, 1, 1, 1);
 
   combo = gtk_combo_box_text_new ();
   priv->image_style = combo;
@@ -344,13 +333,9 @@ brasero_jacket_background_init (BraseroJacketBackground *object)
   gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (combo), _("Tiled"));
   gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (combo), _("Scaled"));
   gtk_combo_box_set_active (GTK_COMBO_BOX (combo), 0);
-  gtk_table_attach (GTK_TABLE (table),
-                    priv->image_style,
-                    1, 2,
-                    1, 2,
-                    GTK_FILL | GTK_EXPAND,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   priv->image_style,
+                   1, 1, 1, 1);
 
   gtk_dialog_add_button (GTK_DIALOG (object),
                          _("_Close"), GTK_RESPONSE_CLOSE);
