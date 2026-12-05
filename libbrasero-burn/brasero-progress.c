@@ -65,7 +65,7 @@ struct _BraseroBurnProgressPrivate {
   GtkWidget *action;
   GtkWidget *speed;
   GtkWidget *speed_label;
-  GtkWidget *speed_table;
+  GtkWidget *speed_hbox;
   GtkWidget *bytes_written;
 
   BraseroBurnAction current;
@@ -101,45 +101,30 @@ brasero_burn_progress_create_info (BraseroBurnProgress *self)
 {
   BraseroBurnProgressPrivate *priv = brasero_burn_progress_get_instance_private (self);
   GtkWidget *label;
-  GtkWidget *table;
+  GtkWidget *hbox;
 
-  if (priv->speed_table) {
-    gtk_widget_destroy (priv->speed_table);
-    priv->speed_table = NULL;
+  if (priv->speed_hbox) {
+    gtk_widget_destroy (priv->speed_hbox);
+    priv->speed_hbox = NULL;
     priv->speed_label = NULL;
     priv->speed = NULL;
   }
 
-  table = gtk_table_new (1, 2, FALSE);
-  priv->speed_table = table;
-  gtk_container_set_border_width (GTK_CONTAINER (table), 0);
+  hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+  priv->speed_hbox = hbox;
+  gtk_container_set_border_width (GTK_CONTAINER (hbox), 0);
 
   label = gtk_label_new ("");
   priv->speed_label = label;
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 1.0);
-  gtk_table_attach (GTK_TABLE (table), label,
-                    0,
-                    1,
-                    0,
-                    1,
-                    GTK_EXPAND | GTK_FILL,
-                    GTK_EXPAND | GTK_FILL,
-                    0,
-                    0);
+  gtk_box_pack_start (GTK_BOX (hbox), label, TRUE, TRUE, 0);
 
   priv->speed = gtk_label_new (" ");
   gtk_misc_set_alignment (GTK_MISC (priv->speed), 1.0, 0.0);
-  gtk_table_attach (GTK_TABLE (table), priv->speed,
-                    1,
-                    2,
-                    0,
-                    1,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0,
-                    0);
-  gtk_box_pack_start (GTK_BOX (self), table, FALSE, TRUE, 12);
-  gtk_widget_show_all (table);
+  gtk_box_pack_start (GTK_BOX (hbox), priv->speed, FALSE, FALSE, 0);
+
+  gtk_box_pack_start (GTK_BOX (self), hbox, FALSE, TRUE, 12);
+  gtk_widget_show_all (hbox);
 }
 
 void
@@ -156,9 +141,9 @@ brasero_burn_progress_display_session_info (BraseroBurnProgress *obj,
   gchar *markup;
   gchar *text;
 
-  if (priv->speed_table) {
-    gtk_widget_destroy (priv->speed_table);
-    priv->speed_table = NULL;
+  if (priv->speed_hbox) {
+    gtk_widget_destroy (priv->speed_hbox);
+    priv->speed_hbox = NULL;
     priv->speed_label = NULL;
     priv->speed = NULL;
   }
@@ -175,23 +160,15 @@ brasero_burn_progress_display_session_info (BraseroBurnProgress *obj,
   g_free (text);
 
   if (rate > 0) {
-    GtkWidget *table;
+    GtkWidget *hbox;
 
-    table = gtk_table_new (1, 2, FALSE);
-    priv->speed_table = table;
-    gtk_container_set_border_width (GTK_CONTAINER (table), 0);
+    hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+    priv->speed_hbox = hbox;
+    gtk_container_set_border_width (GTK_CONTAINER (hbox), 0);
 
     label = gtk_label_new (_("Average drive speed:"));
     gtk_misc_set_alignment (GTK_MISC (label), 0.0, 1.0);
-    gtk_table_attach (GTK_TABLE (table), label,
-                      0,
-                      1,
-                      0,
-                      1,
-                      GTK_EXPAND | GTK_FILL,
-                      GTK_EXPAND | GTK_FILL,
-                      0,
-                      0);
+    gtk_box_pack_start (GTK_BOX (hbox), label, TRUE, TRUE, 0);
 
     if (media & BRASERO_MEDIUM_DVD)
       speed = (gfloat)BRASERO_RATE_TO_SPEED_DVD (rate);
@@ -205,18 +182,10 @@ brasero_burn_progress_display_session_info (BraseroBurnProgress *obj,
     g_free (text);
 
     gtk_misc_set_alignment (GTK_MISC (priv->speed), 1.0, 0.0);
-    gtk_table_attach (GTK_TABLE (table), priv->speed,
-                      1,
-                      2,
-                      0,
-                      1,
-                      GTK_FILL,
-                      GTK_FILL,
-                      0,
-                      0);
+    gtk_box_pack_start (GTK_BOX (hbox), priv->speed, FALSE, FALSE, 0);
 
-    gtk_box_pack_start (GTK_BOX (obj), table, FALSE, TRUE, 12);
-    gtk_widget_show_all (table);
+    gtk_box_pack_start (GTK_BOX (obj), hbox, FALSE, TRUE, 12);
+    gtk_widget_show_all (hbox);
   }
 
   text = g_format_size (written);
@@ -240,13 +209,13 @@ brasero_burn_progress_set_property (GObject      *object,
   switch (property_id) {
     case PROP_SHOW_INFO:
       if (!g_value_get_boolean (value)) {
-        if (priv->speed_table) {
-          gtk_widget_destroy (priv->speed_table);
-          priv->speed_table = NULL;
+        if (priv->speed_hbox) {
+          gtk_widget_destroy (priv->speed_hbox);
+          priv->speed_hbox = NULL;
           priv->speed_label = NULL;
           priv->speed = NULL;
         }
-      } else if (priv->speed_table)
+      } else if (priv->speed_hbox)
         brasero_burn_progress_create_info (progress);
       break;
 
@@ -266,7 +235,7 @@ brasero_burn_progress_get_property (GObject    *object,
 
   switch (property_id) {
     case PROP_SHOW_INFO:
-      g_value_set_boolean (value, (priv->speed_table != NULL));
+      g_value_set_boolean (value, (priv->speed_hbox != NULL));
       break;
 
     default:
