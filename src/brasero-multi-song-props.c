@@ -191,7 +191,7 @@ brasero_multi_song_props_init (BraseroMultiSongProps *object)
   gchar *title;
   GtkWidget *box;
   GtkWidget *label;
-  GtkWidget *table;
+  GtkWidget *grid;
   GtkWidget *frame;
   GtkWidget *content_area;
   BraseroMultiSongPropsPrivate *priv;
@@ -219,13 +219,13 @@ brasero_multi_song_props_init (BraseroMultiSongProps *object)
                       FALSE,
                       0);
 
-  table = gtk_table_new (3, 2, FALSE);
-  gtk_widget_show (table);
-  gtk_table_set_row_spacings (GTK_TABLE (table), 4);
-  gtk_table_set_col_spacings (GTK_TABLE (table), 6);
+  grid = gtk_grid_new ();
+  gtk_widget_show (grid);
+  gtk_grid_set_row_spacing (GTK_GRID (grid), 4);
+  gtk_grid_set_column_spacing (GTK_GRID (grid), 6);
 
   title = g_strdup_printf ("<b>%s</b>", _("Additional song information"));
-  frame = brasero_utils_pack_properties (title, table, NULL);
+  frame = brasero_utils_pack_properties (title, grid, NULL);
   g_free (title);
 
   gtk_widget_show (frame);
@@ -239,12 +239,13 @@ brasero_multi_song_props_init (BraseroMultiSongProps *object)
   label = gtk_label_new (_("Artist:"));
   gtk_widget_show (label);
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
-  gtk_table_attach (GTK_TABLE (table), label, 0, 1, 1, 2, GTK_FILL, GTK_FILL, 0, 0);
+  gtk_grid_attach (GTK_GRID (grid), label, 0, 1, 1, 1);
 
   priv->artist = gtk_entry_new ();
   gtk_widget_show (priv->artist);
   gtk_entry_set_text (GTK_ENTRY (priv->artist), _("<Keep current values>"));
-  gtk_table_attach_defaults (GTK_TABLE (table), priv->artist, 1, 2, 1, 2);
+  gtk_grid_attach (GTK_GRID (grid), priv->artist, 1, 1, 1, 1);
+  gtk_widget_set_hexpand (priv->artist, TRUE);
   gtk_widget_set_tooltip_text (priv->artist,
                                _("This information will be written to the disc using CD-Text technology. It can be read and displayed by some audio CD players."));
   g_signal_connect (priv->artist,
@@ -260,12 +261,12 @@ brasero_multi_song_props_init (BraseroMultiSongProps *object)
   label = gtk_label_new (_("Composer:"));
   gtk_widget_show (label);
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
-  gtk_table_attach (GTK_TABLE (table), label, 0, 1, 2, 3, GTK_FILL, GTK_FILL, 0, 0);
+  gtk_grid_attach (GTK_GRID (grid), label, 0, 2, 1, 1);
 
   priv->composer = gtk_entry_new ();
   gtk_widget_show (priv->composer);
   gtk_entry_set_text (GTK_ENTRY (priv->composer), _("<Keep current values>"));
-  gtk_table_attach_defaults (GTK_TABLE (table), priv->composer, 1, 2, 2, 3);
+  gtk_grid_attach (GTK_GRID (grid), priv->composer, 1, 2, 1, 1);
   gtk_widget_set_tooltip_text (priv->composer,
                                _("This information will be written to the disc using CD-Text technology. It can be read and displayed by some audio CD players."));
   g_signal_connect (priv->composer,
@@ -281,12 +282,12 @@ brasero_multi_song_props_init (BraseroMultiSongProps *object)
   label = gtk_label_new ("ISRC:");
   gtk_widget_show (label);
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
-  gtk_table_attach (GTK_TABLE (table), label, 0, 1, 3, 4, GTK_FILL, GTK_FILL, 0, 0);
+  gtk_grid_attach (GTK_GRID (grid), label, 0, 3, 1, 1);
 
   priv->isrc = gtk_entry_new ();
   gtk_widget_show (priv->isrc);
   gtk_entry_set_text (GTK_ENTRY (priv->isrc), _("<Keep current values>"));
-  gtk_table_attach_defaults (GTK_TABLE (table), priv->isrc, 1, 2, 3, 4);
+  gtk_grid_attach (GTK_GRID (grid), priv->isrc, 1, 3, 1, 1);
 
   g_signal_connect (priv->isrc,
                     "focus-in-event",
