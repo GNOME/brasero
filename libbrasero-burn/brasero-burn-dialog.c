@@ -859,8 +859,8 @@ brasero_burn_dialog_previous_session_loss_cb (BraseroBurn       *burn,
   result = brasero_burn_dialog_loss_warnings_cb (dialog,
                                                  _("There are files already burned on this disc. Would you like to import them?"),
                                                  secondary,
-                                                 _("_Import"),
-                                                 _("Only _Append"));
+                                                 _("Only _Append"),
+                                                 _("_Import"));
   g_free (secondary);
   return result;
 }
