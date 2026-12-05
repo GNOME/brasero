@@ -157,7 +157,7 @@ brasero_song_props_init (BraseroSongProps *obj)
   BraseroSongPropsPrivate *priv = brasero_song_props_get_instance_private (obj);
   gchar *title_str;
   GtkWidget *label;
-  GtkWidget *table;
+  GtkWidget *grid;
   GtkWidget *frame;
   GtkWidget *alignment;
   GtkWidget *content_area;
@@ -165,11 +165,11 @@ brasero_song_props_init (BraseroSongProps *obj)
   gtk_box_set_spacing (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (obj))), 0);
   gtk_window_set_default_size (GTK_WINDOW (obj), 400, 300);
 
-  table = gtk_table_new (4, 2, FALSE);
-  gtk_table_set_row_spacings (GTK_TABLE (table), 4);
-  gtk_table_set_col_spacings (GTK_TABLE (table), 6);
+  grid = gtk_grid_new ();
+  gtk_grid_set_row_spacing (GTK_GRID (grid), 4);
+  gtk_grid_set_column_spacing (GTK_GRID (grid), 6);
 
-  frame = brasero_utils_pack_properties ("", table, NULL);
+  frame = brasero_utils_pack_properties ("", grid, NULL);
   gtk_container_set_border_width (GTK_CONTAINER (frame), 6);
   content_area = gtk_dialog_get_content_area (GTK_DIALOG (obj));
   gtk_box_pack_start (GTK_BOX (content_area),
@@ -190,8 +190,9 @@ brasero_song_props_init (BraseroSongProps *obj)
                     "changed",
                     G_CALLBACK (brasero_song_props_title_set),
                     obj);
-  gtk_table_attach (GTK_TABLE (table), label, 0, 1, 0, 1, GTK_FILL, GTK_FILL, 0, 0);
-  gtk_table_attach_defaults (GTK_TABLE (table), priv->title, 1, 2, 0, 1);
+  gtk_grid_attach (GTK_GRID (grid), label, 0, 0, 1, 1);
+  gtk_grid_attach (GTK_GRID (grid), priv->title, 1, 0, 1, 1);
+  gtk_widget_set_hexpand (priv->title, TRUE);
   gtk_widget_set_tooltip_text (priv->title,
                                _("This information will be written to the disc using CD-Text technology. It can be read and displayed by some audio CD players."));
 
@@ -202,8 +203,8 @@ brasero_song_props_init (BraseroSongProps *obj)
                     "changed",
                     G_CALLBACK (brasero_song_props_artist_set),
                     obj);
-  gtk_table_attach (GTK_TABLE (table), label, 0, 1, 1, 2, GTK_FILL, GTK_FILL, 0, 0);
-  gtk_table_attach_defaults (GTK_TABLE (table), priv->artist, 1, 2, 1, 2);
+  gtk_grid_attach (GTK_GRID (grid), label, 0, 1, 1, 1);
+  gtk_grid_attach (GTK_GRID (grid), priv->artist, 1, 1, 1, 1);
   gtk_widget_set_tooltip_text (priv->artist,
                                _("This information will be written to the disc using CD-Text technology. It can be read and displayed by some audio CD players."));
 
@@ -214,27 +215,27 @@ brasero_song_props_init (BraseroSongProps *obj)
                     "changed",
                     G_CALLBACK (brasero_song_props_composer_set),
                     obj);
-  gtk_table_attach (GTK_TABLE (table), label, 0, 1, 2, 3, GTK_FILL, GTK_FILL, 0, 0);
-  gtk_table_attach_defaults (GTK_TABLE (table), priv->composer, 1, 2, 2, 3);
+  gtk_grid_attach (GTK_GRID (grid), label, 0, 2, 1, 1);
+  gtk_grid_attach (GTK_GRID (grid), priv->composer, 1, 2, 1, 1);
   gtk_widget_set_tooltip_text (priv->composer,
                                _("This information will be written to the disc using CD-Text technology. It can be read and displayed by some audio CD players."));
 
   label = gtk_label_new ("ISRC:");
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
   priv->isrc = gtk_entry_new ();
-  gtk_table_attach (GTK_TABLE (table), label, 0, 1, 3, 4, GTK_FILL, GTK_FILL, 0, 0);
-  gtk_table_attach_defaults (GTK_TABLE (table), priv->isrc, 1, 2, 3, 4);
+  gtk_grid_attach (GTK_GRID (grid), label, 0, 3, 1, 1);
+  gtk_grid_attach (GTK_GRID (grid), priv->isrc, 1, 3, 1, 1);
 
   gtk_widget_show_all (frame);
 
   /* second part of the dialog */
-  table = gtk_table_new (2, 4, FALSE);
-  gtk_table_set_row_spacings (GTK_TABLE (table), 6);
-  gtk_table_set_col_spacings (GTK_TABLE (table), 6);
+  grid = gtk_grid_new ();
+  gtk_grid_set_row_spacing (GTK_GRID (grid), 6);
+  gtk_grid_set_column_spacing (GTK_GRID (grid), 6);
 
   title_str = g_strdup_printf ("<b>%s</b>", _("Options"));
   frame = brasero_utils_pack_properties (title_str,
-                                         table,
+                                         grid,
                                          NULL);
   g_free (title_str);
 
@@ -244,14 +245,14 @@ brasero_song_props_init (BraseroSongProps *obj)
   label = gtk_label_new (_("Song start:"));
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
   priv->start = brasero_time_button_new ();
-  gtk_table_attach (GTK_TABLE (table), label, 0, 1, 0, 1, GTK_FILL, GTK_FILL, 0, 0);
-  gtk_table_attach (GTK_TABLE (table), priv->start, 1, 2, 0, 1, 0, 0, 0, 0);
+  gtk_grid_attach (GTK_GRID (grid), label, 0, 0, 1, 1);
+  gtk_grid_attach (GTK_GRID (grid), priv->start, 1, 0, 1, 1);
 
   label = gtk_label_new (_("Song end:"));
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
   priv->end = brasero_time_button_new ();
-  gtk_table_attach (GTK_TABLE (table), label, 0, 1, 1, 2, GTK_FILL, GTK_FILL, 0, 0);
-  gtk_table_attach (GTK_TABLE (table), priv->end, 1, 2, 1, 2, 0, 0, 0, 0);
+  gtk_grid_attach (GTK_GRID (grid), label, 0, 1, 1, 1);
+  gtk_grid_attach (GTK_GRID (grid), priv->end, 1, 1, 1, 1);
 
   label = gtk_label_new (_("Pause length:"));
   priv->gap_label = label;
@@ -259,17 +260,17 @@ brasero_song_props_init (BraseroSongProps *obj)
   priv->gap = gtk_spin_button_new_with_range (0.0, 100.0, 1.0);
   alignment = gtk_alignment_new (0.0, 0.5, 0.0, 0.0);
   gtk_container_add (GTK_CONTAINER (alignment), priv->gap);
-  gtk_table_attach (GTK_TABLE (table), label, 0, 1, 2, 3, GTK_FILL, GTK_FILL, 0, 0);
-  gtk_table_attach (GTK_TABLE (table), alignment, 1, 2, 2, 3, GTK_FILL, GTK_FILL, 0, 0);
+  gtk_grid_attach (GTK_GRID (grid), label, 0, 2, 1, 1);
+  gtk_grid_attach (GTK_GRID (grid), alignment, 1, 2, 1, 1);
   gtk_widget_set_tooltip_text (priv->gap,
                                _("Gives the length of the pause that should follow the track"));
 
   label = gtk_label_new (_("Track length:"));
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
-  gtk_table_attach (GTK_TABLE (table), label, 0, 1, 3, 4, GTK_FILL, GTK_FILL, 0, 0);
+  gtk_grid_attach (GTK_GRID (grid), label, 0, 3, 1, 1);
   priv->length = gtk_label_new (NULL);
   gtk_misc_set_alignment (GTK_MISC (priv->length), 0.0, 0.5);
-  gtk_table_attach (GTK_TABLE (table), priv->length, 1, 2, 3, 4, GTK_FILL, GTK_FILL, 0, 0);
+  gtk_grid_attach (GTK_GRID (grid), priv->length, 1, 3, 1, 1);
 
   gtk_widget_show_all (frame);
 
