@@ -1632,6 +1632,11 @@ brasero_project_burn (BraseroProject *project)
     return;
   }
 
+  /* Unbind drive settings before burning so mid-burn track/output changes
+   * (such as pushing a temporary ISO image) do not rebind GSettings and
+   * overwrite the user's selected flags (e.g. DUMMY or MULTI). */
+  g_object_unref (settings);
+
   priv->is_burning = 1;
 
   /* This is to avoid having the settings being wrongly reflected or changed */
@@ -1649,8 +1654,6 @@ brasero_project_burn (BraseroProject *project)
   priv->burnt = brasero_app_burn (brasero_app_get_default (),
                                   BRASERO_BURN_SESSION (priv->session),
                                   res == BRASERO_BURN_RETRY);
-
-  g_object_unref (settings);
 
   /* empty the stack of temporary tracks */
   while (brasero_burn_session_pop_tracks (BRASERO_BURN_SESSION (priv->session)) == BRASERO_BURN_RETRY) ;

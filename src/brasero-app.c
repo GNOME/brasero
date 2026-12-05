@@ -655,6 +655,10 @@ brasero_app_session_burn (BraseroApp        *app,
       return;
     }
 
+    /* Unbind drive settings before burning so mid-burn track/output changes
+     * do not rebind GSettings and overwrite the session's flags. */
+    g_clear_object (&settings);
+
     result = brasero_app_burn (app,
                                BRASERO_BURN_SESSION (session),
                                FALSE);
@@ -662,6 +666,7 @@ brasero_app_session_burn (BraseroApp        *app,
     BraseroBurnResult result;
 
     result = brasero_app_burn_options (app, session);
+    g_clear_object (&settings);
     if (result == BRASERO_BURN_OK || result == BRASERO_BURN_RETRY) {
       result = brasero_app_burn (app,
                                  BRASERO_BURN_SESSION (session),
@@ -669,7 +674,7 @@ brasero_app_session_burn (BraseroApp        *app,
     }
   }
 
-  g_object_unref (settings);
+  g_clear_object (&settings);
   g_application_release (G_APPLICATION (app));
 }
 
