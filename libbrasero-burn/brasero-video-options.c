@@ -410,7 +410,7 @@ static void
 brasero_video_options_init (BraseroVideoOptions *object)
 {
   GtkWidget *label;
-  GtkWidget *table;
+  GtkWidget *grid;
   GtkWidget *widget;
   GtkWidget *button1;
   GtkWidget *button2;
@@ -422,21 +422,17 @@ brasero_video_options_init (BraseroVideoOptions *object)
   gtk_container_set_border_width (GTK_CONTAINER (object), 6);
   widget = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 
-  table = gtk_table_new (3, 4, FALSE);
-  gtk_table_set_col_spacings (GTK_TABLE (table), 8);
-  gtk_table_set_row_spacings (GTK_TABLE (table), 6);
-  gtk_widget_show (table);
+  grid = gtk_grid_new ();
+  gtk_grid_set_column_spacing (GTK_GRID (grid), 8);
+  gtk_grid_set_row_spacing (GTK_GRID (grid), 6);
+  gtk_widget_show (grid);
 
   label = gtk_label_new (_("Video format:"));
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
   gtk_widget_show (label);
-  gtk_table_attach (GTK_TABLE (table),
-                    label,
-                    0, 1,
-                    0, 1,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   label,
+                   0, 0, 1, 1);
 
   button1 = gtk_radio_button_new_with_mnemonic (NULL, _("_NTSC"));
   priv->button_ntsc = button1;
@@ -445,13 +441,9 @@ brasero_video_options_init (BraseroVideoOptions *object)
                     "toggled",
                     G_CALLBACK (brasero_video_options_NTSC),
                     object);
-  gtk_table_attach (GTK_TABLE (table),
-                    button1,
-                    3, 4,
-                    0, 1,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   button1,
+                   3, 0, 1, 1);
 
   button2 = gtk_radio_button_new_with_mnemonic_from_widget (GTK_RADIO_BUTTON (button1), _("_PAL/SECAM"));
   priv->button_pal = button2;
@@ -460,13 +452,9 @@ brasero_video_options_init (BraseroVideoOptions *object)
                     "toggled",
                     G_CALLBACK (brasero_video_options_PAL_SECAM),
                     object);
-  gtk_table_attach (GTK_TABLE (table),
-                    button2,
-                    2, 3,
-                    0, 1,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   button2,
+                   2, 0, 1, 1);
 
   button3 = gtk_radio_button_new_with_mnemonic_from_widget (GTK_RADIO_BUTTON (button1),
                                                             _("Native _format"));
@@ -476,37 +464,25 @@ brasero_video_options_init (BraseroVideoOptions *object)
                     "toggled",
                     G_CALLBACK (brasero_video_options_native_framerate),
                     object);
-  gtk_table_attach (GTK_TABLE (table),
-                    button3,
-                    1, 2,
-                    0, 1,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   button3,
+                   1, 0, 1, 1);
 
   label = gtk_label_new (_("Aspect ratio:"));
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
   gtk_widget_show (label);
-  gtk_table_attach (GTK_TABLE (table),
-                    label,
-                    0, 1,
-                    1, 2,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   label,
+                   0, 1, 1, 1);
 
   button1 = gtk_radio_button_new_with_mnemonic (NULL, _("_4:3"));
   g_signal_connect (button1,
                     "toggled",
                     G_CALLBACK (brasero_video_options_4_3),
                     object);
-  gtk_table_attach (GTK_TABLE (table),
-                    button1,
-                    1, 2,
-                    1, 2,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   button1,
+                   1, 1, 1, 1);
   priv->button_4_3 = button1;
 
   button2 = gtk_radio_button_new_with_mnemonic_from_widget (GTK_RADIO_BUTTON (button1),
@@ -515,13 +491,9 @@ brasero_video_options_init (BraseroVideoOptions *object)
                     "toggled",
                     G_CALLBACK (brasero_video_options_16_9),
                     object);
-  gtk_table_attach (GTK_TABLE (table),
-                    button2,
-                    2, 3,
-                    1, 2,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   button2,
+                   2, 1, 1, 1);
   priv->button_16_9 = button2;
 
   /* Video options for (S)VCD */
@@ -530,23 +502,15 @@ brasero_video_options_init (BraseroVideoOptions *object)
 
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
   gtk_widget_show (label);
-  gtk_table_attach (GTK_TABLE (table),
-                    label,
-                    0, 1,
-                    2, 3,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   label,
+                   0, 2, 1, 1);
 
   button1 = gtk_radio_button_new_with_mnemonic_from_widget (NULL, _("Create an SVCD"));
   priv->svcd_button = button1;
-  gtk_table_attach (GTK_TABLE (table),
-                    button1,
-                    1, 2,
-                    2, 3,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   button1,
+                   1, 2, 1, 1);
 
   g_signal_connect (button1,
                     "clicked",
@@ -555,20 +519,16 @@ brasero_video_options_init (BraseroVideoOptions *object)
 
   button2 = gtk_radio_button_new_with_mnemonic_from_widget (GTK_RADIO_BUTTON (button1), _("Create a VCD"));
   priv->vcd_button = button2;
-  gtk_table_attach (GTK_TABLE (table),
-                    button2,
-                    2, 3,
-                    2, 3,
-                    GTK_FILL,
-                    GTK_FILL,
-                    0, 0);
+  gtk_grid_attach (GTK_GRID (grid),
+                   button2,
+                   2, 2, 1, 1);
 
   g_signal_connect (button2,
                     "clicked",
                     G_CALLBACK (brasero_video_options_VCD),
                     object);
 
-  gtk_box_pack_start (GTK_BOX (widget), table, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (widget), grid, FALSE, FALSE, 0);
 
   /* NOTE: audio options for DVDs were removed. For SVCD that is MP2 and
    * for Video DVD even if we have a choice AC3 is the most widespread
