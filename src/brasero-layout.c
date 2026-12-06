@@ -104,12 +104,10 @@ G_DEFINE_TYPE_WITH_PRIVATE (BraseroLayout, brasero_layout, GTK_TYPE_BOX);
 #define BRASERO_LAYOUT_PREVIEW_MENU     N_("P_review")
 /* Translators: this is an image, a picture, not a "Disc Image" */
 #define BRASERO_LAYOUT_PREVIEW_TOOLTIP  N_("Display video, audio and image preview")
-#define BRASERO_LAYOUT_PREVIEW_ICON     NULL
 
 #define BRASERO_LAYOUT_NONE_ID          "EmptyView"
 #define BRASERO_LAYOUT_NONE_MENU        N_("_Show Side Panel")
 #define BRASERO_LAYOUT_NONE_TOOLTIP     N_("Show a side pane along the project")
-#define BRASERO_LAYOUT_NONE_ICON        NULL
 
 static void
 brasero_layout_empty_toggled_cb (GtkToggleAction *action,
@@ -117,7 +115,7 @@ brasero_layout_empty_toggled_cb (GtkToggleAction *action,
 
 const GtkToggleActionEntry entries [] = {
   {
-    BRASERO_LAYOUT_NONE_ID, BRASERO_LAYOUT_NONE_ICON, N_(BRASERO_LAYOUT_NONE_MENU),
+    BRASERO_LAYOUT_NONE_ID, NULL, N_(BRASERO_LAYOUT_NONE_MENU),
     "F7", N_(BRASERO_LAYOUT_NONE_TOOLTIP), G_CALLBACK (brasero_layout_empty_toggled_cb), 1
   }
 };
@@ -371,7 +369,7 @@ brasero_layout_add_preview (BraseroLayout *layout,
   accelerator = g_strdup ("F11");
 
   entry.name = BRASERO_LAYOUT_PREVIEW_ID;
-  entry.stock_id = BRASERO_LAYOUT_PREVIEW_ICON;
+  entry.stock_id = NULL;
   entry.label = BRASERO_LAYOUT_PREVIEW_MENU;
   entry.accelerator = accelerator;
   entry.tooltip = BRASERO_LAYOUT_PREVIEW_TOOLTIP;
