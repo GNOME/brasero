@@ -105,36 +105,36 @@ static GtkActionEntry entries [] = {
     N_("Design and print covers for CDs"), G_CALLBACK (brasero_project_manager_new_cover_cb)
   },
   {
-    "New", GTK_STOCK_NEW, N_("_New Project"), NULL,
+    "New", NULL, N_("_New Project"), NULL,
     N_("Create a new project"), NULL
   },
   {
-    "NewChoose", GTK_STOCK_NEW, N_("_Empty Project"), NULL,
+    "NewChoose", NULL, N_("_Empty Project"), NULL,
     N_("Let you choose your new project"), G_CALLBACK (brasero_project_manager_new_empty_prj_cb)
   },
   {
-    "NewAudio", "media-optical-audio-new", N_("New _Audio Project"), NULL,
+    "NewAudio", NULL, N_("New _Audio Project"), NULL,
     N_("Create a traditional audio CD that will be playable on computers and stereos"), G_CALLBACK (brasero_project_manager_new_audio_prj_cb)
   },
   {
-    "NewData", "media-optical-data-new", N_("New _Data Project"), NULL,
+    "NewData", NULL, N_("New _Data Project"), NULL,
     N_("Create a CD/DVD containing any type of data that can only be read on a computer"), G_CALLBACK (brasero_project_manager_new_data_prj_cb)
   },
   {
-    "NewVideo", "media-optical-video-new", N_("New _Video Project"), NULL,
+    "NewVideo", NULL, N_("New _Video Project"), NULL,
     N_("Create a video DVD or an SVCD that is readable on TV readers"), G_CALLBACK (brasero_project_manager_new_video_prj_cb)
   },
   {
-    "NewCopy", "media-optical-copy", N_("Copy _Disc…"), NULL,
+    "NewCopy", NULL, N_("Copy _Disc…"), NULL,
     N_("Create a 1:1 copy of an audio CD or a data CD/DVD on your hard disk or on another CD/DVD"), G_CALLBACK (brasero_project_manager_new_copy_prj_cb)
   },
   {
-    "NewIso", "iso-image-burn", N_("_Burn Image…"), NULL,
+    "NewIso", NULL, N_("_Burn Image…"), NULL,
     N_("Burn an existing CD/DVD image to disc"), G_CALLBACK (brasero_project_manager_new_iso_prj_cb)
   },
 
   {
-    "Open", GTK_STOCK_OPEN, N_("_Open…"), NULL,
+    "Open", NULL, N_("_Open…"), "<Primary>o",
     N_("Open a project"), G_CALLBACK (brasero_project_manager_open_cb)
   },
 };

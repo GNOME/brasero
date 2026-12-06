@@ -135,12 +135,12 @@ static GtkActionEntry entries[] = {
   },
 
   {
-    "Eject", "media-eject", N_("E_ject"), NULL,
+    "Eject", NULL, N_("E_ject"), NULL,
     N_("Eject a disc"), G_CALLBACK (on_eject_cb)
   },
 
   {
-    "Blank", "media-optical-blank", N_("_Blank…"), NULL,
+    "Blank", NULL, N_("_Blank…"), NULL,
     N_("Blank a disc"), G_CALLBACK (on_erase_cb)
   },
 
@@ -155,17 +155,17 @@ static GtkActionEntry entries[] = {
   },
 
   {
-    "Quit", GTK_STOCK_QUIT, NULL, NULL,
+    "Quit", NULL, N_("_Quit"), "<Primary>q",
     N_("Quit Brasero"), G_CALLBACK (on_exit_cb)
   },
 
   {
-    "Contents", GTK_STOCK_HELP, N_("_Contents"), "F1", N_("Display help"),
+    "Contents", NULL, N_("_Contents"), "F1", N_("Display help"),
     G_CALLBACK (on_help_cb)
   },
 
   {
-    "About", GTK_STOCK_ABOUT, NULL, NULL, N_("About"),
+    "About", NULL, N_("_About"), NULL, N_("About"),
     G_CALLBACK (on_about_cb)
   },
 };

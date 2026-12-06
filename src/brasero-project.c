@@ -202,28 +202,28 @@ struct _BraseroProjectPrivate {
 
 static GtkActionEntry entries [] = {
   {
-    "Save", GTK_STOCK_SAVE, NULL, NULL,
+    "Save", NULL, N_("_Save"), "<Primary>s",
     N_("Save current project"), G_CALLBACK (brasero_project_save_cb)
   },
   {
-    "SaveAs", GTK_STOCK_SAVE_AS, N_("Save _As…"), NULL,
+    "SaveAs", NULL, N_("Save _As…"), NULL,
     N_("Save current project to a different location"), G_CALLBACK (brasero_project_save_as_cb)
   },
   {
-    "Add", GTK_STOCK_ADD, N_("_Add Files"), NULL,
+    "Add", "list-add-symbolic", N_("_Add Files"), NULL,
     N_("Add files to the project"), G_CALLBACK (brasero_project_add_uris_cb)
   },
   {
-    "DeleteProject", GTK_STOCK_REMOVE, N_("_Remove Files"), NULL,
+    "DeleteProject", "list-remove-symbolic", N_("_Remove Files"), NULL,
     N_("Remove the selected files from the project"), G_CALLBACK (brasero_project_remove_selected_uris_cb)
   },
   /* Translators: "empty" is a verb here */
   {
-    "DeleteAll", GTK_STOCK_CLEAR, N_("E_mpty Project"), NULL,
+    "DeleteAll", "edit-clear-symbolic", N_("E_mpty Project"), NULL,
     N_("Remove all files from the project"), G_CALLBACK (brasero_project_empty_cb)
   },
   {
-    "Burn", "media-optical-burn", N_("_Burn…"), NULL,
+    "Burn", NULL, N_("_Burn…"), NULL,
     N_("Burn the disc"), G_CALLBACK (brasero_project_burn_cb)
   },
 };
@@ -2361,6 +2361,10 @@ brasero_project_register_ui (BraseroProject *project,
   }
 
   toolbar = gtk_ui_manager_get_widget (manager, "/Toolbar");
+
+  /* since we're only displaying named icons in button without text */
+  gtk_toolbar_set_icon_size (GTK_TOOLBAR (toolbar), GTK_ICON_SIZE_BUTTON);
+
   gtk_style_context_add_class (gtk_widget_get_style_context (toolbar),
                                GTK_STYLE_CLASS_PRIMARY_TOOLBAR);
 

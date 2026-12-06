@@ -67,6 +67,13 @@ main (int    argc,
   brasero_burn_library_start (&argc, &argv);
   brasero_enable_multi_DND ();
 
+  /* This is here to hide icons in 'Edit' menu, as we need those icons
+   * for toolbar which has only icons. Other menus don't have icons
+   * now. */
+  g_object_set (gtk_settings_get_default (),
+                "gtk-menu-images", FALSE,
+                NULL);
+
   app = brasero_app_new ();
   result = brasero_app_run (BRASERO_APP (app), argc, argv);
 
