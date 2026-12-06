@@ -902,7 +902,7 @@ brasero_project_manager_init (BraseroProjectManager *obj)
                              chooser,
                              "Chooser",
                              _("Browse the file system"),
-                             GTK_STOCK_DIRECTORY,
+                             "folder-symbolic",
                              BRASERO_LAYOUT_AUDIO | BRASERO_LAYOUT_DATA | BRASERO_LAYOUT_VIDEO);
 
 #ifdef BUILD_PREVIEW
@@ -924,7 +924,7 @@ brasero_project_manager_init (BraseroProjectManager *obj)
                              playlist,
                              "Playlist",
                              _("Display playlists and their contents"),
-                             "audio-x-generic",
+                             "audio-x-generic-symbolic",
                              BRASERO_LAYOUT_AUDIO);
 
 #ifdef BUILD_PREVIEW
