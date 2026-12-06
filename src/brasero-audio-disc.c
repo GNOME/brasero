@@ -158,15 +158,15 @@ struct _BraseroAudioDiscPrivate {
 static GtkActionEntry entries[] = {
   {"ContextualMenu", NULL, N_("Menu")},
   {
-    "OpenSong", GTK_STOCK_OPEN, NULL, NULL, N_("Open the selected files"),
+    "OpenSong", NULL, N_("_Open"), NULL, N_("Open the selected files"),
     G_CALLBACK (brasero_audio_disc_open_activated_cb)
   },
   {
-    "EditSong", GTK_STOCK_PROPERTIES, N_("_Edit Information…"), NULL, N_("Edit the track information (start, end, author, etc.)"),
+    "EditSong", NULL, N_("_Edit Information…"), NULL, N_("Edit the track information (start, end, author, etc.)"),
     G_CALLBACK (brasero_audio_disc_edit_information_cb)
   },
   {
-    "DeleteAudio", GTK_STOCK_REMOVE, NULL, NULL, N_("Remove the selected files from the project"),
+    "DeleteAudio", NULL, N_("_Remove"), NULL, N_("Remove the selected files from the project"),
     G_CALLBACK (brasero_audio_disc_delete_activated_cb)
   },
   {

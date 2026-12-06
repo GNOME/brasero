@@ -118,7 +118,7 @@ brasero_data_disc_paste_activated_cb (GtkAction       *action,
 static GtkActionEntry entries [] = {
   {"ContextualMenu", NULL, N_("Menu")},
   {
-    "OpenFile", GTK_STOCK_OPEN, NULL, NULL, N_("Open the selected files"),
+    "OpenFile", NULL, N_("_Open"), NULL, N_("Open the selected files"),
     G_CALLBACK (brasero_data_disc_open_activated_cb)
   },
   {
@@ -126,7 +126,7 @@ static GtkActionEntry entries [] = {
     G_CALLBACK (brasero_data_disc_rename_activated_cb)
   },
   {
-    "DeleteData", GTK_STOCK_REMOVE, NULL, NULL, N_("Remove the selected files from the project"),
+    "DeleteData", NULL, N_("_Remove"), NULL, N_("Remove the selected files from the project"),
     G_CALLBACK (brasero_data_disc_delete_activated_cb)
   },
   {

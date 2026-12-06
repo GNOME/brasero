@@ -98,15 +98,15 @@ brasero_video_disc_paste_activated_cb (GtkAction        *action,
 static GtkActionEntry entries[] = {
   {"ContextualMenu", NULL, N_("Menu")},
   {
-    "OpenVideo", GTK_STOCK_OPEN, NULL, NULL, N_("Open the selected video"),
+    "OpenVideo", NULL, N_("_Open"), NULL, N_("Open the selected video"),
     G_CALLBACK (brasero_video_disc_open_activated_cb)
   },
   {
-    "EditVideo", GTK_STOCK_PROPERTIES, N_("_Edit Information…"), NULL, N_("Edit the video information (start, end, author, etc.)"),
+    "EditVideo", NULL, N_("_Edit Information…"), NULL, N_("Edit the video information (start, end, author, etc.)"),
     G_CALLBACK (brasero_video_disc_edit_information_cb)
   },
   {
-    "DeleteVideo", GTK_STOCK_REMOVE, NULL, NULL, N_("Remove the selected videos from the project"),
+    "DeleteVideo", NULL, N_("_Remove"), NULL, N_("Remove the selected videos from the project"),
     G_CALLBACK (brasero_video_disc_delete_activated_cb)
   },
   {
