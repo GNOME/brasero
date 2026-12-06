@@ -28,8 +28,6 @@
 #  include <config.h>
 #endif
 
-#include <string.h>
-
 #include <glib.h>
 #include <glib/gi18n-lib.h>
 #include <glib-object.h>
@@ -173,35 +171,7 @@ void
 brasero_file_chooser_customize (GtkWidget *widget,
                                 gpointer   null_data)
 {
-  if (GTK_IS_BUTTON (widget)) {
-    GtkWidget *image;
-    gchar *stock_id = NULL;
-
-    image = gtk_button_get_image (GTK_BUTTON (widget));
-    if (!GTK_IS_IMAGE (image))
-      return;
-
-    gtk_image_get_stock (GTK_IMAGE (image), &stock_id, NULL);
-    if (stock_id
-        && (!strcmp (stock_id, GTK_STOCK_ADD)
-            || !strcmp (stock_id, GTK_STOCK_REMOVE))) {
-      GtkRequisition request;
-      gint width;
-      GtkWidget *parent;
-
-      /* This is to avoid having the left part too small */
-      parent = gtk_widget_get_parent (widget);
-      gtk_widget_get_requisition (parent, &request);
-      width = request.width;
-      gtk_widget_get_preferred_size (parent, &request, NULL);
-      if (request.width >= width)
-        gtk_widget_set_size_request (parent,
-                                     request.width,
-                                     request.height);
-
-      gtk_widget_hide (widget);
-    }
-  } else if (GTK_IS_CONTAINER (widget)) {
+  if (GTK_IS_CONTAINER (widget)) {
     if (GTK_IS_PANED (widget)) {
       GtkWidget *left;
 
