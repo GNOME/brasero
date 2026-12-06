@@ -473,6 +473,7 @@ brasero_libisofs_import_last_session (BraseroLibisofs  *self,
   goffset start_block;
   goffset session_block;
   BraseroLibisofsPrivate *priv;
+  IsoReadImageFeatures *features = NULL;
 
   priv = brasero_libisofs_get_instance_private (self);
 
@@ -502,7 +503,9 @@ brasero_libisofs_import_last_session (BraseroLibisofs  *self,
   iso_read_opts_set_start_block (opts, session_block);
 
   /* import image */
-  result = iso_image_import (image, src, opts, NULL);
+  result = iso_image_import (image, src, opts, &features);
+  if (features)
+    iso_read_image_features_destroy (features);
   iso_data_source_unref (src);
   iso_read_opts_free (opts);
 
