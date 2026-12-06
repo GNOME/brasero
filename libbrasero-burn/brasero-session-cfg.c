@@ -1247,18 +1247,18 @@ brasero_session_cfg_track_added (BraseroBurnSession *session,
   BraseroSessionCfg *cfg = BRASERO_SESSION_CFG (session);
   BraseroSessionCfgPrivate *priv;
 
+  if (BRASERO_IS_TRACK_DATA_CFG (track))
+    g_signal_connect (track,
+                      "session-loaded",
+                      G_CALLBACK (brasero_session_cfg_session_loaded),
+                      session);
+
   if (!brasero_session_cfg_can_update (cfg))
     return;
 
   priv = brasero_session_cfg_get_instance_private (cfg);
   priv->session_blocks = 0;
   priv->session_size = 0;
-
-  if (BRASERO_IS_TRACK_DATA_CFG (track))
-    g_signal_connect (track,
-                      "session-loaded",
-                      G_CALLBACK (brasero_session_cfg_session_loaded),
-                      session);
 
   /* A track was added:
    * - check if all flags are supported
@@ -1276,17 +1276,17 @@ brasero_session_cfg_track_removed (BraseroBurnSession *session,
   BraseroSessionCfg *cfg = BRASERO_SESSION_CFG (session);
   BraseroSessionCfgPrivate *priv;
 
+  /* Just in case */
+  g_signal_handlers_disconnect_by_func (track,
+                                        brasero_session_cfg_session_loaded,
+                                        session);
+
   if (!brasero_session_cfg_can_update (cfg))
     return;
 
   priv = brasero_session_cfg_get_instance_private (cfg);
   priv->session_blocks = 0;
   priv->session_size = 0;
-
-  /* Just in case */
-  g_signal_handlers_disconnect_by_func (track,
-                                        brasero_session_cfg_session_loaded,
-                                        session);
 
   /* If there were several tracks and at least one remained there is no
    * use checking flags since the source type has not changed anyway.
