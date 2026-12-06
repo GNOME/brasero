@@ -993,7 +993,7 @@ brasero_data_disc_import_button_new (BraseroDataDisc *self,
   volume_name = string;
 
   toggle_entry.name = action_name;
-  toggle_entry.stock_id = "drive-optical";
+  toggle_entry.stock_id = "drive-optical-symbolic";
   toggle_entry.label = string;
   toggle_entry.tooltip = tooltip;
   toggle_entry.callback = G_CALLBACK (brasero_data_disc_import_session_cb);
