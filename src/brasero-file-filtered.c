@@ -239,7 +239,7 @@ brasero_file_filtered_init (BraseroFileFiltered *object)
   renderer = gtk_cell_renderer_pixbuf_new ();
   gtk_tree_view_column_pack_start (column, renderer, FALSE);
   gtk_tree_view_column_add_attribute (column, renderer,
-                                      "stock-id", BRASERO_FILTERED_STOCK_ID_COL);
+                                      "icon-name", BRASERO_FILTERED_STOCK_ID_COL);
   gtk_tree_view_column_add_attribute (column, renderer,
                                       "sensitive", BRASERO_FILTERED_FATAL_ERROR_COL);
 
