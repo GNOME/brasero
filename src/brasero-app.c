@@ -42,6 +42,7 @@
 #include "brasero-sum-dialog.h"
 #include "brasero-eject-dialog.h"
 #include "brasero-project-manager.h"
+#include "brasero-project-name.h"
 #include "brasero-pref.h"
 #include "brasero-medium-monitor.h"
 
@@ -572,18 +573,75 @@ brasero_app_burn (BraseroApp         *app,
   return success;
 }
 
+static void
+brasero_app_burn_options_label_changed_cb (GtkEditable        *editable,
+                                           BraseroBurnSession *session)
+{
+  const gchar *label;
+
+  label = gtk_entry_get_text (GTK_ENTRY (editable));
+  brasero_burn_session_set_label (session, (label && label[0] != '\0') ? label : NULL);
+}
+
 static BraseroBurnResult
 brasero_app_burn_options (BraseroApp        *app,
                           BraseroSessionCfg *session)
 {
   GtkWidget *dialog;
+  GtkWidget *name_entry = NULL;
+  BraseroTrackType *type;
   GtkResponseType answer;
 
   dialog = brasero_burn_options_new (session);
+
+  type = brasero_track_type_new ();
+  brasero_burn_session_get_input_type (BRASERO_BURN_SESSION (session), type);
+  if (brasero_track_type_get_has_data (type)
+      || brasero_track_type_get_has_stream (type)) {
+    gchar *title;
+    GtkWidget *options;
+    const gchar *initial_label;
+
+    name_entry = brasero_project_name_new (BRASERO_BURN_SESSION (session));
+    gtk_widget_show (name_entry);
+    g_object_add_weak_pointer (G_OBJECT (name_entry), (gpointer *)&name_entry);
+
+    initial_label = gtk_entry_get_text (GTK_ENTRY (name_entry));
+    if (initial_label && initial_label[0] != '\0')
+      brasero_burn_session_set_label (BRASERO_BURN_SESSION (session), initial_label);
+
+    g_signal_connect (name_entry,
+                      "changed",
+                      G_CALLBACK (brasero_app_burn_options_label_changed_cb),
+                      BRASERO_BURN_SESSION (session));
+
+    title = g_strdup_printf ("<b>%s</b>", _("Disc Name"));
+    options = brasero_utils_pack_properties (title,
+                                             name_entry,
+                                             NULL);
+    g_free (title);
+
+    gtk_widget_show (options);
+    brasero_burn_options_add_options (BRASERO_BURN_OPTIONS (dialog), options);
+  }
+  brasero_track_type_free (type);
+
   brasero_app_set_toplevel (app, GTK_WINDOW (dialog));
   gtk_window_set_icon_name (GTK_WINDOW (dialog), "brasero");
 
   answer = gtk_dialog_run (GTK_DIALOG (dialog));
+
+  if ((answer == GTK_RESPONSE_OK || answer == GTK_RESPONSE_ACCEPT)
+      && name_entry != NULL) {
+    const gchar *label;
+
+    label = gtk_entry_get_text (GTK_ENTRY (name_entry));
+    if (label && label[0] != '\0')
+      brasero_burn_session_set_label (BRASERO_BURN_SESSION (session), label);
+  }
+
+  if (name_entry != NULL)
+    g_object_remove_weak_pointer (G_OBJECT (name_entry), (gpointer *)&name_entry);
 
   /* The destruction of the dialog will bring the main window forward */
   gtk_widget_destroy (dialog);
