@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: brasero master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/brasero/-/work_items\n"
-"POT-Creation-Date: 2026-12-05 19:34+0000\n"
-"PO-Revision-Date: 2026-12-05 22:17+0100\n"
+"POT-Creation-Date: 2026-12-07 05:43+0000\n"
+"PO-Revision-Date: 2026-12-07 21:26+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -359,6 +359,7 @@ msgstr "Zapisovanje CD/DVD"
 #: plugins/cdrtools/burn-readcd.c:111 plugins/growisofs/burn-dvd-rw-format.c:84
 #: plugins/growisofs/burn-growisofs.c:189
 #: plugins/libburnia/burn-libburn-common.c:186
+#: plugins/libburnia/burn-libburn-read.c:238
 #, c-format
 msgid "The drive is busy"
 msgstr "Pogon je zaposlen"
@@ -474,13 +475,14 @@ msgstr "Ni mogoče najti zapisa začasnega odtisa"
 #: libbrasero-burn/burn-job.c:1214 libbrasero-burn/burn-job.c:1222
 #: libbrasero-burn/burn-mkisofs-base.c:302
 #: libbrasero-burn/burn-plugin-manager.c:58
-#: nautilus/nautilus-burn-extension.c:224 plugins/cdrkit/burn-genisoimage.c:365
-#: plugins/cdrkit/burn-readom.c:126 plugins/cdrkit/burn-readom.c:361
-#: plugins/cdrkit/burn-wodim.c:715 plugins/cdrkit/burn-wodim.c:827
-#: plugins/cdrkit/burn-wodim.c:842 plugins/cdrtools/burn-cdrecord.c:818
-#: plugins/cdrtools/burn-cdrecord.c:833 plugins/cdrtools/burn-mkisofs.c:364
-#: plugins/cdrtools/burn-readcd.c:128 plugins/cdrtools/burn-readcd.c:372
-#: src/brasero-app.c:817
+#: plugins/cdrkit/burn-genisoimage.c:365 plugins/cdrkit/burn-readom.c:126
+#: plugins/cdrkit/burn-readom.c:361 plugins/cdrkit/burn-wodim.c:715
+#: plugins/cdrkit/burn-wodim.c:827 plugins/cdrkit/burn-wodim.c:842
+#: plugins/cdrtools/burn-cdrecord.c:818 plugins/cdrtools/burn-cdrecord.c:833
+#: plugins/cdrtools/burn-mkisofs.c:364 plugins/cdrtools/burn-readcd.c:128
+#: plugins/cdrtools/burn-readcd.c:372 plugins/libburnia/burn-libburn-read.c:101
+#: plugins/libburnia/burn-libburn-read.c:125
+#: plugins/libburnia/burn-libburn-read.c:391 src/brasero-app.c:875
 #, c-format
 msgid "An internal error occurred"
 msgstr "Prišlo je do notranje napake"
@@ -828,16 +830,16 @@ msgstr "_Ohrani trenutno mesto"
 #: libbrasero-burn/brasero-src-image.c:422
 #: libbrasero-burn/brasero-status-dialog.c:423
 #: libbrasero-burn/brasero-tool-dialog.c:216
-#: libbrasero-burn/brasero-tool-dialog.c:410 nautilus/nautilus-burn-bar.c:244
-#: src/brasero-audio-disc.c:779 src/brasero-data-disc.c:1912
-#: src/brasero-eject-dialog.c:184 src/brasero-multi-song-props.c:339
-#: src/brasero-playlist.c:611 src/brasero-project.c:1487
-#: src/brasero-project.c:1567 src/brasero-project.c:2184
-#: src/brasero-project.c:2654 src/brasero-project.c:2743
-#: src/brasero-project.c:2943 src/brasero-project-manager.c:751
-#: src/brasero-project-name.c:155 src/brasero-song-properties.c:293
-#: src/brasero-split-dialog.c:175 src/brasero-split-dialog.c:957
-#: src/brasero-split-dialog.c:1045 src/brasero-video-disc.c:376
+#: libbrasero-burn/brasero-tool-dialog.c:410 src/brasero-audio-disc.c:779
+#: src/brasero-data-disc.c:1912 src/brasero-eject-dialog.c:184
+#: src/brasero-multi-song-props.c:339 src/brasero-playlist.c:611
+#: src/brasero-project.c:1487 src/brasero-project.c:1567
+#: src/brasero-project.c:2184 src/brasero-project.c:2654
+#: src/brasero-project.c:2743 src/brasero-project.c:2943
+#: src/brasero-project-manager.c:751 src/brasero-project-name.c:155
+#: src/brasero-song-properties.c:293 src/brasero-split-dialog.c:175
+#: src/brasero-split-dialog.c:957 src/brasero-split-dialog.c:1045
+#: src/brasero-video-disc.c:376
 msgid "_Cancel"
 msgstr "Pre_kliči"
 
@@ -1015,7 +1017,7 @@ msgid "The file integrity check could not be performed."
 msgstr "Ni mogoče izvesti preverjanja celovitosti datotek."
 
 #: libbrasero-burn/brasero-burn-dialog.c:1683
-#: libbrasero-burn/brasero-burn-dialog.c:1698 src/brasero-app.c:647
+#: libbrasero-burn/brasero-burn-dialog.c:1698 src/brasero-app.c:705
 msgid "Error while burning."
 msgstr "Napaka med zapisovanjem."
 
@@ -1186,15 +1188,13 @@ msgstr ""
 "Možnost ni podprta pri trenutno dejavnem hrbtnem programu za zapisovanje."
 
 #: libbrasero-burn/brasero-burn-options.c:468
-#: nautilus/nautilus-burn-extension.c:245
 msgid "Please add files."
 msgstr "Dodajte datoteke."
 
 #: libbrasero-burn/brasero-burn-options.c:469
 #: libbrasero-burn/brasero-track-data.c:673
 #: libbrasero-burn/brasero-track-data-cfg.c:2399
-#: libbrasero-burn/brasero-track-stream.c:400
-#: nautilus/nautilus-burn-extension.c:246 src/brasero-project.c:1252
+#: libbrasero-burn/brasero-track-stream.c:400 src/brasero-project.c:1252
 #, c-format
 msgid "There are no files to write to disc"
 msgstr "Ni izbranih datotek za zapis na disk."
@@ -1452,8 +1452,7 @@ msgstr ""
 "Datotečni sistem ne podpira datotek večjih od 2 GiB.\n"
 "Problem lahko nastane pri zapisovanju DVD-jev in velikih odtisov."
 
-#: libbrasero-burn/brasero-drive-properties.c:367
-#: nautilus/nautilus-burn-bar.c:245 src/brasero-playlist.c:612
+#: libbrasero-burn/brasero-drive-properties.c:367 src/brasero-playlist.c:612
 #: src/brasero-project-name.c:156 src/brasero-split-dialog.c:1046
 msgid "_OK"
 msgstr "V _redu"
@@ -1680,9 +1679,8 @@ msgstr "Izbor datoteke odtisa"
 msgid "_Open"
 msgstr "_Odpri"
 
-#: libbrasero-burn/brasero-src-image.c:446 nautilus/nautilus-burn-bar.c:249
-#: src/brasero-file-chooser.c:257 src/brasero-project.c:2218
-#: src/brasero-project-name.c:160
+#: libbrasero-burn/brasero-src-image.c:446 src/brasero-file-chooser.c:257
+#: src/brasero-project.c:2218 src/brasero-project-name.c:160
 msgid "All files"
 msgstr "Vse datoteke"
 
@@ -1857,7 +1855,7 @@ msgstr "Dejanja ni mogoče izvesti."
 #: plugins/cdrkit/burn-wodim.c:417 plugins/cdrtools/burn-cdrecord.c:149
 #: plugins/cdrtools/burn-cdrecord.c:397
 #: plugins/growisofs/burn-dvd-rw-format.c:78
-#: plugins/libburnia/burn-libburn.c:761
+#: plugins/libburnia/burn-libburn.c:762
 #, c-format
 msgid "The disc is not supported"
 msgstr "Vrsta diska ni podprta."
@@ -1922,7 +1920,7 @@ msgid "\"%s\" is a recursive symbolic link."
 msgstr "»%s« je rekurzivna simbolna povezava."
 
 #. Translators: %s is the path of a drive
-#: libbrasero-burn/brasero-track-data-cfg.c:2546 src/brasero-app.c:2402
+#: libbrasero-burn/brasero-track-data-cfg.c:2546 src/brasero-app.c:2460
 #, c-format
 msgid "\"%s\" cannot be found."
 msgstr "»%s« ni mogoče najti."
@@ -2142,7 +2140,7 @@ msgstr "Ni določene poti za odvod odtisa"
 #. Translators: %s is the error returned by libburn
 #. Translators: the %s is the error message from errno
 #: libbrasero-burn/burn-job.c:762 plugins/cdrtools/burn-cdrecord.c:693
-#: plugins/libburnia/burn-libburn.c:879 plugins/transcode/burn-transcode.c:788
+#: plugins/libburnia/burn-libburn.c:881 plugins/transcode/burn-transcode.c:788
 #, c-format
 msgid "An internal error occurred (%s)"
 msgstr "Prišlo je do notranje napake (%s)"
@@ -2150,7 +2148,7 @@ msgstr "Prišlo je do notranje napake (%s)"
 #: libbrasero-burn/burn-mkisofs-base.c:153
 #: libbrasero-burn/burn-mkisofs-base.c:494
 #: plugins/checksum/burn-checksum-image.c:289
-#: plugins/growisofs/burn-growisofs.c:516 plugins/libburnia/burn-libisofs.c:708
+#: plugins/growisofs/burn-growisofs.c:516 plugins/libburnia/burn-libisofs.c:713
 #, c-format
 msgid "The file is not stored locally"
 msgstr "Datoteka ni shranjena krajevno"
@@ -2419,8 +2417,7 @@ msgstr "Zvočni disk (%s)"
 #. NOTE to translators: the final string must not be over
 #. * 32 _bytes_ otherwise it gets truncated.
 #. * The %s is the date
-#: libbrasero-media/brasero-volume.c:414 nautilus/nautilus-burn-bar.c:130
-#: src/brasero-project-name.c:253
+#: libbrasero-media/brasero-volume.c:414 src/brasero-project-name.c:253
 #, c-format
 msgid "Data disc (%s)"
 msgstr "Podatkovni disk (%s)"
@@ -2721,88 +2718,119 @@ msgstr "Prikaz možnosti za knjižnicu pripomočkov brasero-utils"
 msgid "Pick a Color"
 msgstr "Izbor barve"
 
-#: nautilus/brasero-nautilus.desktop.in:2
-#: nautilus/nautilus-burn-extension.c:288
-msgid "CD/DVD Creator"
-msgstr "CD/DVD zapisovalnik"
+#: nautilus/nautilus-burn-extension.c:90 nautilus/nautilus-burn-extension.c:127
+msgid "Optical Disc"
+msgstr "Optični disk"
 
-#: nautilus/brasero-nautilus.desktop.in:3
-msgid "Create CDs and DVDs"
-msgstr "Ustvarjanje CD-jev in DVD-jev"
-
-#: nautilus/nautilus-burn-bar.c:241 src/brasero-project-name.c:152
-msgid "Medium Icon"
-msgstr "Ikona nosilca"
-
-#. Translators: this is an image, a picture, not a "Disc Image"
-#: nautilus/nautilus-burn-bar.c:255 src/brasero-file-chooser.c:282
-#: src/brasero-project.c:2243 src/brasero-project-name.c:166
-msgctxt "picture"
-msgid "Image files"
-msgstr "Slikovne datoteke"
-
-#. Translators: this is the name of the plugin
-#. * which will be translated only when it needs
-#. * displaying.
-#: nautilus/nautilus-burn-bar.c:368 plugins/local-track/burn-uri.c:739
-msgid "CD/DVD Creator Folder"
-msgstr "Mapa zapisovalnika CD/DVD"
-
-#: nautilus/nautilus-burn-bar.c:380
-msgid "Disc Name:"
-msgstr "Ime diska:"
-
-#. Translators: be careful, anything longer than the English will likely
-#. * not fit on small Nautilus windows
-#: nautilus/nautilus-burn-bar.c:419
-msgid "Drag or copy files below to write them to disc"
-msgstr ""
-"Potegnite ali kopirajte datoteke v spodnje okno za zapisovanje na disk."
-
-#: nautilus/nautilus-burn-bar.c:435 nautilus/nautilus-burn-extension.c:330
-msgid "Write to Disc"
-msgstr "Zapiši na disk"
-
-#: nautilus/nautilus-burn-bar.c:454 nautilus/nautilus-burn-extension.c:735
-msgid "Write contents to a CD or DVD"
-msgstr "Zapis vsebine na CD ali DVD"
-
-#: nautilus/nautilus-burn-extension.c:377
-msgid "Copy Disc"
-msgstr "Kopiraj disk"
-
-#: nautilus/nautilus-burn-extension.c:579
-#: nautilus/nautilus-burn-extension.c:734
-msgid "_Write to Disc…"
-msgstr "_Zapiši na disk ..."
-
-#: nautilus/nautilus-burn-extension.c:580
-msgid "Write disc image to a CD or DVD"
-msgstr "Zapiši odtis diska na CD ali na DVD"
-
-#: nautilus/nautilus-burn-extension.c:653
+#: nautilus/nautilus-burn-extension.c:473
 msgid "_Copy Disc…"
 msgstr "_Kopiraj disk ..."
 
-#: nautilus/nautilus-burn-extension.c:654
+#: nautilus/nautilus-burn-extension.c:474
 msgid "Create a copy of this CD or DVD"
 msgstr "Ustvarite kopijo nosilca CD ali DVD"
 
-#: nautilus/nautilus-burn-extension.c:667
+#: nautilus/nautilus-burn-extension.c:483
 msgid "_Blank Disc…"
 msgstr "_Izprazni disk ..."
 
-#: nautilus/nautilus-burn-extension.c:668
+#: nautilus/nautilus-burn-extension.c:484
 msgid "Blank this CD or DVD"
 msgstr "Izprazni CD ali DVD"
 
-#: nautilus/nautilus-burn-extension.c:684
+#: nautilus/nautilus-burn-extension.c:494
 msgid "_Check Disc…"
 msgstr "Pre_veri disk ..."
 
-#: nautilus/nautilus-burn-extension.c:685
+#: nautilus/nautilus-burn-extension.c:495
 msgid "Check the data integrity on this CD or DVD"
 msgstr "Preverjanje celovitosti podatkov na nosilcih CD ali DVD"
+
+#: nautilus/nautilus-burn-extension.c:514
+#: nautilus/nautilus-burn-extension.c:617
+msgid "_Write to Disc…"
+msgstr "_Zapiši na disk ..."
+
+#: nautilus/nautilus-burn-extension.c:515
+msgid "Write disc image to a CD or DVD"
+msgstr "Zapiši odtis diska na CD ali na DVD"
+
+#: nautilus/nautilus-burn-extension.c:576
+msgid "_Write to Disc"
+msgstr "_Zapiši na disk"
+
+#: nautilus/nautilus-burn-extension.c:577
+#: nautilus/nautilus-burn-extension.c:618
+msgid "Write selected files to a CD or DVD"
+msgstr "Zapišite izbrane datoteke na CD ali DVD"
+
+#: nautilus/nautilus-burn-extension.c:584
+msgid "_Audio Disc…"
+msgstr "_Zvočni disk ..."
+
+#: nautilus/nautilus-burn-extension.c:585
+msgid "Create an audio CD from the selected files"
+msgstr "Ustvarite zvočni CD iz izbranih datotek"
+
+#: nautilus/nautilus-burn-extension.c:595
+msgid "_Video Disc…"
+msgstr "_Videodisk ..."
+
+#: nautilus/nautilus-burn-extension.c:596
+msgid "Create a video DVD or SVCD from the selected files"
+msgstr "Ustvarite video DVD ali SVCD iz izbranih datotek"
+
+#: nautilus/nautilus-burn-extension.c:605
+msgid "_Data Disc…"
+msgstr "_Podatkovni disk ..."
+
+#: nautilus/nautilus-burn-extension.c:606
+msgid "Write selected files to a data CD or DVD"
+msgstr "Zapišite izbrane datoteke na podatkovni CD ali DVD"
+
+#: nautilus/nautilus-burn-extension.c:678
+msgid "Media Type"
+msgstr "Vrsta predstavne vsebine"
+
+#: nautilus/nautilus-burn-extension.c:682
+msgid "Blank (Rewritable)"
+msgstr "Prazno (ponovno zapisljivo)"
+
+#: nautilus/nautilus-burn-extension.c:682
+msgid "Blank"
+msgstr "Prazen"
+
+#: nautilus/nautilus-burn-extension.c:684
+msgid "Rewritable"
+msgstr "Prepisljiv"
+
+#: nautilus/nautilus-burn-extension.c:684
+msgid "Read-only"
+msgstr "Le za branje"
+
+#: nautilus/nautilus-burn-extension.c:686
+msgid "Status"
+msgstr "Stanje"
+
+#: nautilus/nautilus-burn-extension.c:687
+msgid "Device"
+msgstr "Naprava"
+
+#: nautilus/nautilus-burn-extension.c:692
+msgid "Data Tracks"
+msgstr "Podatkovne steze"
+
+#: nautilus/nautilus-burn-extension.c:697
+msgid "Audio Tracks"
+msgstr "Zvočne steze"
+
+#: nautilus/nautilus-burn-extension.c:702
+msgid "Sessions"
+msgstr "Seje"
+
+#: nautilus/nautilus-burn-extension.c:706
+msgid "Disc Information"
+msgstr "Podrobnosti o disku"
 
 #: plugins/audio2cue/burn-audio2cue.c:191
 #: plugins/checksum/burn-checksum-image.c:129
@@ -2814,8 +2842,10 @@ msgstr "Podatkov ni mogoče prebrati (%s)"
 #: plugins/checksum/burn-checksum-files.c:197
 #: plugins/checksum/burn-checksum-files.c:220
 #: plugins/checksum/burn-checksum-image.c:178 plugins/dvdcss/burn-dvdcss.c:215
-#: plugins/dvdcss/burn-dvdcss.c:494 plugins/libburnia/burn-libisofs.c:162
-#: plugins/libburnia/burn-libisofs.c:275
+#: plugins/dvdcss/burn-dvdcss.c:494 plugins/libburnia/burn-libburn-read.c:278
+#: plugins/libburnia/burn-libburn-read.c:398
+#: plugins/libburnia/burn-libburn-read.c:461
+#: plugins/libburnia/burn-libisofs.c:162 plugins/libburnia/burn-libisofs.c:275
 #, c-format
 msgid "Data could not be written (%s)"
 msgstr "Podatkov ni mogoče zapisati (%s)"
@@ -2872,7 +2902,7 @@ msgid "cdrkit burning suite"
 msgstr "cdrkit zapisovalni paket"
 
 #: plugins/cdrkit/burn-genisoimage.c:125 plugins/cdrtools/burn-mkisofs.c:124
-#: plugins/growisofs/burn-growisofs.c:201 plugins/libburnia/burn-libisofs.c:521
+#: plugins/growisofs/burn-growisofs.c:201 plugins/libburnia/burn-libisofs.c:524
 #, c-format
 msgid "Last session import failed"
 msgstr "Zadnji uvoz seje ni uspel"
@@ -2903,7 +2933,7 @@ msgid "There is no space left on the device"
 msgstr "Na napravi ni več prostora"
 
 #: plugins/cdrkit/burn-genisoimage.c:526 plugins/cdrtools/burn-mkisofs.c:526
-#: plugins/libburnia/burn-libisofs.c:1070
+#: plugins/libburnia/burn-libisofs.c:1075
 msgid "Creates disc images from a file selection"
 msgstr "Ustvari odtis iz izbora datotek"
 
@@ -2921,7 +2951,7 @@ msgid "Copies any disc to a disc image"
 msgstr "Kopira disk v odtis diska"
 
 #: plugins/cdrkit/burn-wodim.c:124 plugins/cdrtools/burn-cdrecord.c:124
-#: plugins/libburnia/burn-libburn.c:1016 plugins/libburnia/burn-libburn.c:1047
+#: plugins/libburnia/burn-libburn.c:1018 plugins/libburnia/burn-libburn.c:1049
 #, c-format
 msgid "An error occurred while writing to disc"
 msgstr "Prišlo je do napake med zapisovanjem na disk."
@@ -2986,7 +3016,7 @@ msgid "Copy tracks from an audio CD with all associated information"
 msgstr ""
 "Kopiraj posnetke iz nosilca zvočnega CD z vsemi pripadajočimi podrobnostmi"
 
-#: plugins/cdrtools/burn-cdrecord.c:1178 plugins/libburnia/burn-libburn.c:1153
+#: plugins/cdrtools/burn-cdrecord.c:1178 plugins/libburnia/burn-libburn.c:1157
 msgid "Burns, blanks and formats CDs, DVDs and BDs"
 msgstr "Zapisuje, prazni  in formatira nosilce CD, DVD in BD. "
 
@@ -3073,7 +3103,7 @@ msgstr "SHA256"
 #. Translators: first %s is the filename, second %s is the error
 #. * generated from errno
 #: plugins/checksum/burn-checksum-image.c:317
-#: plugins/libburnia/burn-libburn.c:839
+#: plugins/libburnia/burn-libburn.c:841
 #, c-format
 msgid "\"%s\" could not be opened (%s)"
 msgstr "»%s« ni mogoče odpreti (%s)"
@@ -3158,17 +3188,20 @@ msgstr "Dovoli uporabo zapisa celotnega diska (DAO)"
 msgid "growisofs burning suite"
 msgstr "growisofs zapisovalni paket"
 
-#: plugins/libburnia/burn-libburn.c:370 plugins/libburnia/burn-libburn.c:378
+#: plugins/libburnia/burn-libburn.c:371 plugins/libburnia/burn-libburn.c:379
 #, c-format
 msgid "libburn track could not be created"
 msgstr "libburn sledi ni mogoče ustvariti."
 
 #: plugins/libburnia/burn-libburn-common.c:158
+#: plugins/libburnia/burn-libburn-read.c:214
 #, c-format
 msgid "libburn library could not be initialized"
 msgstr "libburn knjižnice ni mogoče zagnati."
 
 #: plugins/libburnia/burn-libburn-common.c:173
+#: plugins/libburnia/burn-libburn-read.c:206
+#: plugins/libburnia/burn-libburn-read.c:225
 #, c-format
 msgid "The drive address could not be retrieved"
 msgstr "Naslova pogona ni mogoče pridobiti."
@@ -3178,45 +3211,58 @@ msgstr "Naslova pogona ni mogoče pridobiti."
 msgid "Writing track %02i"
 msgstr "Zapisovanje posnetka %02i"
 
+#: plugins/libburnia/burn-libburn-read.c:450
+#, c-format
+msgid "An error occurred while reading the disc"
+msgstr "Prišlo je do napake pri branju diska."
+
+#: plugins/libburnia/burn-libburn-read.c:602
+msgid "Libburn Disc Reader"
+msgstr "Čitalnik plošč Libburn"
+
+#: plugins/libburnia/burn-libburn-read.c:603
+msgid "Copies any disc to a disc image or stream"
+msgstr "Kopira poljuben disk v odtis diska ali tok"
+
 #: plugins/libburnia/burn-libburnia.h:38
 msgid "libburnia burning suite"
 msgstr "libburnia zapisovalni paket"
 
 #: plugins/libburnia/burn-libisofs.c:224 plugins/libburnia/burn-libisofs.c:292
-#: plugins/libburnia/burn-libisofs.c:574
+#: plugins/libburnia/burn-libisofs.c:579
 #, c-format
 msgid "Volume could not be created"
 msgstr "Enote ni mogoče ustvariti"
 
-#: plugins/libburnia/burn-libisofs.c:346 plugins/libburnia/burn-libisofs.c:892
+#: plugins/libburnia/burn-libisofs.c:346 plugins/libburnia/burn-libisofs.c:897
 #, c-format
 msgid "libisofs could not be initialized."
 msgstr "libisofs knjižnice ni mogoče zagnati."
 
-#: plugins/libburnia/burn-libisofs.c:488
+#: plugins/libburnia/burn-libisofs.c:489
 #, c-format
 msgid "Read options could not be created"
 msgstr "Možnosti branja ni mogoče ustvariti"
 
 #. Translators: %s is the path
-#: plugins/libburnia/burn-libisofs.c:685
+#: plugins/libburnia/burn-libisofs.c:690
 #, c-format
 msgid "No parent could be found in the tree for the path \"%s\""
 msgstr "V poti ni mogoče najti nadrejene mape »%s«"
 
-#: plugins/libburnia/burn-libisofs.c:745 plugins/libburnia/burn-libisofs.c:810
+#: plugins/libburnia/burn-libisofs.c:750 plugins/libburnia/burn-libisofs.c:815
 #, c-format
 msgid "libisofs reported an error while creating directory \"%s\""
 msgstr "med ustvarjanjem nove mape preko libisofs je prišlo do napake »%s«"
 
-#: plugins/libburnia/burn-libisofs.c:760
+#: plugins/libburnia/burn-libisofs.c:765
 #, c-format
 msgid ""
 "libisofs reported an error while adding contents to directory \"%s\" (%x)"
 msgstr ""
 "med dodajanjem datoteke v mapo »%s« preko libisofs je prišlo do napake (%x)"
 
-#: plugins/libburnia/burn-libisofs.c:782 plugins/libburnia/burn-libisofs.c:798
+#: plugins/libburnia/burn-libisofs.c:787 plugins/libburnia/burn-libisofs.c:803
 #, c-format
 msgid "libisofs reported an error while adding file at path \"%s\""
 msgstr ""
@@ -3247,6 +3293,13 @@ msgstr "Omogoča zapis datotek, ki niso shranjene krajevno"
 #, c-format
 msgid "Impossible to retrieve local file path"
 msgstr "Ni mogoče pridobiti poti krajevne datoteke"
+
+#. Translators: this is the name of the plugin
+#. * which will be translated only when it needs
+#. * displaying.
+#: plugins/local-track/burn-uri.c:739
+msgid "CD/DVD Creator Folder"
+msgstr "Mapa zapisovalnika CD/DVD"
 
 #: plugins/local-track/burn-uri.c:740
 msgid ""
@@ -3326,100 +3379,104 @@ msgstr "Prekodira katerokoli video datoteko v ustrezni video DVD zapis."
 msgid "Creates disc images suitable for SVCDs"
 msgstr "Zapiši odtis diska v obliki SVCD."
 
-#: src/brasero-app.c:124
+#: src/brasero-app.c:125
 msgid "_Project"
 msgstr "_Projekt"
 
-#: src/brasero-app.c:125
+#: src/brasero-app.c:126
 msgid "_View"
 msgstr "Po_gled"
 
-#: src/brasero-app.c:126
+#: src/brasero-app.c:127
 msgid "_Edit"
 msgstr "_Uredi"
 
-#: src/brasero-app.c:127
+#: src/brasero-app.c:128
 msgid "_Tools"
 msgstr "_Orodja"
 
-#: src/brasero-app.c:129
+#: src/brasero-app.c:130
 msgid "_Help"
 msgstr "Pomo_č"
 
-#: src/brasero-app.c:132
+#: src/brasero-app.c:133
 msgid "P_lugins"
 msgstr "_Vstavki"
 
-#: src/brasero-app.c:133
+#: src/brasero-app.c:134
 msgid "Choose plugins for Brasero"
 msgstr "Izbor vstavkov za program Brasero"
 
-#: src/brasero-app.c:137
+#: src/brasero-app.c:138
 msgid "E_ject"
 msgstr "_Izvrzi"
 
-#: src/brasero-app.c:138
+#: src/brasero-app.c:139
 msgid "Eject a disc"
 msgstr "Izvrzi disk"
 
-#: src/brasero-app.c:142
+#: src/brasero-app.c:143
 msgid "_Blank…"
 msgstr "_Izprazni ..."
 
-#: src/brasero-app.c:143
+#: src/brasero-app.c:144
 msgid "Blank a disc"
 msgstr "Izprazni disk"
 
-#: src/brasero-app.c:147
+#: src/brasero-app.c:148
 msgid "_Check Integrity…"
 msgstr "Preveri _celovitost ..."
 
-#: src/brasero-app.c:148
+#: src/brasero-app.c:149
 msgid "Check data integrity of disc"
 msgstr "Preveri celovitost podatkov na disku"
 
-#: src/brasero-app.c:152
+#: src/brasero-app.c:153
 msgid "Clear _Recent Projects"
 msgstr "Počisti _nedavne projekte"
 
-#: src/brasero-app.c:153
+#: src/brasero-app.c:154
 msgid "Clear the list of recently opened projects"
 msgstr "Počisti seznam nedavno odprtih projektov"
 
-#: src/brasero-app.c:158
+#: src/brasero-app.c:159
 msgid "Quit Brasero"
 msgstr "Končaj program"
 
-#: src/brasero-app.c:162
+#: src/brasero-app.c:163
 msgid "_Contents"
 msgstr "_Vsebina"
 
-#: src/brasero-app.c:162
+#: src/brasero-app.c:163
 msgid "Display help"
 msgstr "Prikaz pomoči"
 
-#: src/brasero-app.c:167
+#: src/brasero-app.c:168
 msgid "About"
 msgstr "O programu"
 
-#: src/brasero-app.c:439 src/brasero-app.c:2254
+#: src/brasero-app.c:440 src/brasero-app.c:2312
 msgid "Disc Burner"
 msgstr "Zapisovalnik diskov"
 
-#: src/brasero-app.c:820 src/brasero-app.c:853 src/brasero-app.c:1487
+#: src/brasero-app.c:618
+msgid "Disc Name"
+msgstr "Ime diska"
+
+#: src/brasero-app.c:878 src/brasero-app.c:911 src/brasero-app.c:1545
 msgid "Error while loading the project"
 msgstr "Napaka med nalaganjem projekta."
 
-#: src/brasero-app.c:862 src/brasero-app.c:891 src/brasero-app.c:951
+#: src/brasero-app.c:920 src/brasero-app.c:949 src/brasero-app.c:1009
 #: src/brasero-project.c:1251
 msgid "Please add files to the project."
 msgstr "Dodajte datoteke k projektu."
 
-#: src/brasero-app.c:863 src/brasero-app.c:892 src/brasero-app.c:952
+#: src/brasero-app.c:921 src/brasero-app.c:950 src/brasero-app.c:1010
 msgid "The project is empty"
 msgstr "Projekt je prazen"
 
-#: src/brasero-app.c:1215
+#: src/brasero-app.c:1273
 msgid ""
 "Brasero is free software; you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
@@ -3431,7 +3488,7 @@ msgstr ""
 "organizacija Free Software Foundation; bodisi pod različico 2 ali (po vašem "
 "mnenju) katerokoli kasnejšo različico."
 
-#: src/brasero-app.c:1220
+#: src/brasero-app.c:1278
 msgid ""
 "Brasero is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
@@ -3443,7 +3500,7 @@ msgstr ""
 "PRIMERNOSTI ZA DOLOČENO UPORABO. Za več podrobnosti si oglejte Splošno Javno "
 "dovoljenje GNU."
 
-#: src/brasero-app.c:1225
+#: src/brasero-app.c:1283
 msgid ""
 "You should have received a copy of the GNU General Public License along with "
 "Brasero; if not, write to the Free Software Foundation, Inc., 51 Franklin "
@@ -3453,11 +3510,11 @@ msgstr ""
 "GNU. V primeru, da je niste, pišite na Free Software Foundation, Inc., 51 "
 "Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA"
 
-#: src/brasero-app.c:1237
+#: src/brasero-app.c:1295
 msgid "A simple to use CD/DVD burning application for GNOME"
 msgstr "Enostaven GNOME program za zapisovanje nosilcev CD in DVD"
 
-#: src/brasero-app.c:1254
+#: src/brasero-app.c:1312
 msgid "Brasero Homepage"
 msgstr "Spletna stran programa Brasero"
 
@@ -3469,137 +3526,137 @@ msgstr "Spletna stran programa Brasero"
 #. * this translation; in that case, please write each of them on a separate
 #. * line seperated by newlines (\n).
 #.
-#: src/brasero-app.c:1266
+#: src/brasero-app.c:1324
 msgid "translator-credits"
 msgstr ""
 "Matic Žgur <mr.zgur@gmail.com>,\n"
 "Matej Urbančič <matej.urban@svn.gnome.org>"
 
-#: src/brasero-app.c:1485
+#: src/brasero-app.c:1543
 #, c-format
 msgid "The project \"%s\" does not exist"
 msgstr "Projekt »%s« ne obstaja"
 
-#: src/brasero-app.c:1766 src/brasero-app.c:1772
+#: src/brasero-app.c:1824 src/brasero-app.c:1830
 msgid "_Recent Projects"
 msgstr "_Nedavni projekti"
 
-#: src/brasero-app.c:1767
+#: src/brasero-app.c:1825
 msgid "Display the projects recently opened"
 msgstr "Pokaže nedavno odprte projekte"
 
-#: src/brasero-app.c:1815
+#: src/brasero-app.c:1873
 msgid "Do you want to clear the list of recently opened projects?"
 msgstr "Ali želite počistiti seznam nedavno odprtih projektov?"
 
-#: src/brasero-app.c:1819
+#: src/brasero-app.c:1877
 msgid "This will remove all recently opened projects from the history."
 msgstr "S tem boste odstranili vse nedavno odprte projekte iz zgodovine."
 
-#: src/brasero-app.c:1822 src/brasero-project-type-chooser.c:564
+#: src/brasero-app.c:1880 src/brasero-project-type-chooser.c:564
 msgid "_Clear History"
 msgstr "_Preišči zgodovino"
 
 #. Translators: %s is the path of drive
-#: src/brasero-app.c:2389
+#: src/brasero-app.c:2447
 #, c-format
 msgid "\"%s\" cannot write."
 msgstr "»%s« ni mogoče zapisat.i"
 
-#: src/brasero-app.c:2391 src/brasero-app.c:2404
+#: src/brasero-app.c:2449 src/brasero-app.c:2462
 msgid "Wrong command line option."
 msgstr "Napačna možnost ukazne vrstice."
 
-#: src/brasero-app.c:2417
+#: src/brasero-app.c:2475
 msgid "Open the specified project"
 msgstr "Odpri izbran projekt"
 
-#: src/brasero-app.c:2418
+#: src/brasero-app.c:2476
 msgid "PROJECT"
 msgstr "PROJEKT"
 
-#: src/brasero-app.c:2424
+#: src/brasero-app.c:2482
 msgid "Open the specified playlist as an audio project"
 msgstr "Odpri določen seznam predvajanja kot zvočni projekt"
 
-#: src/brasero-app.c:2425
+#: src/brasero-app.c:2483
 msgid "PLAYLIST"
 msgstr "SEZNAM PREDVAJANJE"
 
-#: src/brasero-app.c:2431
+#: src/brasero-app.c:2489
 msgid "Set the drive to be used for burning"
 msgstr "Nastavitev pogona za zapisovanje"
 
-#: src/brasero-app.c:2432
+#: src/brasero-app.c:2490
 msgid "DEVICE PATH"
 msgstr "POT DO NAPRAVE"
 
-#: src/brasero-app.c:2437
+#: src/brasero-app.c:2495
 msgid "Create an image file instead of burning"
 msgstr "Ustvari odtis namesto zapisovanja na disk"
 
-#: src/brasero-app.c:2443
+#: src/brasero-app.c:2501
 msgid "Open an audio project adding the URIs given on the command line"
 msgstr "Odpri zvočni projekt z dodanimi URI-ji, ki so podani v ukazni vrstici"
 
-#: src/brasero-app.c:2449
+#: src/brasero-app.c:2507
 msgid "Open a data project adding the URIs given on the command line"
 msgstr ""
 "Odpri podatkovni projekt z dodanimi URI-ji, ki so podani v ukazni vrstici"
 
-#: src/brasero-app.c:2455
+#: src/brasero-app.c:2513
 msgid "Copy a disc"
 msgstr "Kopiraj disk"
 
-#: src/brasero-app.c:2456 src/brasero-app.c:2486 src/brasero-app.c:2492
+#: src/brasero-app.c:2514 src/brasero-app.c:2544 src/brasero-app.c:2550
 msgid "PATH TO DEVICE"
 msgstr "POT DO NAPRAVE"
 
-#: src/brasero-app.c:2461
+#: src/brasero-app.c:2519
 msgid "Cover to use"
 msgstr "Uporabljeni ovitki"
 
-#: src/brasero-app.c:2462
+#: src/brasero-app.c:2520
 msgid "PATH TO COVER"
 msgstr "POT DO OVITKA"
 
-#: src/brasero-app.c:2467
+#: src/brasero-app.c:2525
 msgid "Open a video project adding the URIs given on the command line"
 msgstr "Odpri video projekt z dodajanjem naslovov URI preko ukazne vrstice"
 
-#: src/brasero-app.c:2473
+#: src/brasero-app.c:2531
 msgid "URI of an image file to burn (autodetected)"
 msgstr "Naslov URI datoteke odtisa, ki ga želite zapisati (samodejna zaznava)"
 
-#: src/brasero-app.c:2474
+#: src/brasero-app.c:2532
 msgid "PATH TO IMAGE"
 msgstr "POT DO ODTISA"
 
-#: src/brasero-app.c:2479
+#: src/brasero-app.c:2537
 msgid "Force Brasero to display the project selection page"
 msgstr "Vsili prikaz strani izbire projektov"
 
-#: src/brasero-app.c:2485
+#: src/brasero-app.c:2543
 msgid "Open the blank disc dialog"
 msgstr "Odpri pogovorno okno praznjenja diska"
 
-#: src/brasero-app.c:2491
+#: src/brasero-app.c:2549
 msgid "Open the check disc dialog"
 msgstr "Odpri pogovorno okno preverjanja vsebine diska"
 
-#: src/brasero-app.c:2497
+#: src/brasero-app.c:2555
 msgid "Burn the contents of the burn:// URI"
 msgstr "Zapiši vsebino naslova burn:// URI"
 
-#: src/brasero-app.c:2503
+#: src/brasero-app.c:2561
 msgid "Start burning immediately."
 msgstr "Takoj začni z zapisovanjem."
 
-#: src/brasero-app.c:2509
+#: src/brasero-app.c:2567
 msgid "Don't connect to an already-running instance"
 msgstr "Ne poveži se z že začetim primerkom"
 
-#: src/brasero-app.c:2515
+#: src/brasero-app.c:2573
 msgid ""
 "Burn the specified project and remove it.\n"
 "This option is mainly useful for integration with other applications."
@@ -3607,7 +3664,7 @@ msgstr ""
 "Zapiši projekt in nato odstrani vse njegove datoteke.\n"
 "Možnost je uporabna pri združevanju delovanja z drugimi programi."
 
-#: src/brasero-app.c:2516
+#: src/brasero-app.c:2574
 msgid "PATH"
 msgstr "POT"
 
@@ -3616,19 +3673,19 @@ msgstr "POT"
 #. * brasero will be set to be always on top of the window identified by
 #. * xid. In other words, the window with the given xid will become brasero
 #. * parent as if brasero was a dialog for the parent application
-#: src/brasero-app.c:2526
+#: src/brasero-app.c:2584
 msgid "The XID of the parent window"
 msgstr "XID nadrejenega okna"
 
-#: src/brasero-app.c:2580
+#: src/brasero-app.c:2638
 msgid "Incompatible command line options used."
 msgstr "V ukazni vrstici so bile uporabljene nezdružljive možnosti."
 
-#: src/brasero-app.c:2581
+#: src/brasero-app.c:2639
 msgid "Only one option can be given at a time"
 msgstr "Sočasno je lahko podana Le ena možnost."
 
-#: src/brasero-app.c:2838
+#: src/brasero-app.c:2896
 msgid "[URI] [URI] …"
 msgstr "[URI] [URI] …"
 
@@ -4004,6 +4061,13 @@ msgstr "Zvočne datoteke"
 #: src/brasero-file-chooser.c:272 src/brasero-project.c:2232
 msgid "Movies"
 msgstr "Filmi"
+
+#. Translators: this is an image, a picture, not a "Disc Image"
+#: src/brasero-file-chooser.c:282 src/brasero-project.c:2243
+#: src/brasero-project-name.c:166
+msgctxt "picture"
+msgid "Image files"
+msgstr "Slikovne datoteke"
 
 #: src/brasero-file-filtered.c:73 src/brasero-file-filtered.c:78
 msgid "No file filtered"
@@ -4645,6 +4709,10 @@ msgstr "Pokaže sezname predvajanja in njihovo vsebino"
 msgctxt "picture"
 msgid "Please select another image."
 msgstr "Izberite drugo sliko."
+
+#: src/brasero-project-name.c:152
+msgid "Medium Icon"
+msgstr "Ikona nosilca"
 
 #. NOTE to translators: the final string must not be over
 #. * 32 _bytes_.
