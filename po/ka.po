@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: brasero\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/brasero/-/work_items\n"
-"POT-Creation-Date: 2026-12-04 23:46+0000\n"
-"PO-Revision-Date: 2026-12-05 07:19+0100\n"
+"POT-Creation-Date: 2026-12-07 05:43+0000\n"
+"PO-Revision-Date: 2026-12-11 07:40+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <(nothing)>\n"
 "Language: ka\n"
@@ -286,7 +286,7 @@ msgstr "დისკი მზადაა გამოსაყენებლ�
 #: libbrasero-burn/brasero-sum-dialog.c:220
 #: libbrasero-burn/brasero-tool-dialog.c:252
 #: libbrasero-burn/brasero-tool-dialog.c:597
-#: libbrasero-utils/brasero-jacket-background.c:356
+#: libbrasero-utils/brasero-jacket-background.c:341
 #: libbrasero-utils/brasero-jacket-edit.c:806 src/brasero-file-filtered.c:136
 #: src/brasero-plugin-option.c:297 src/brasero-pref.c:48
 msgid "_Close"
@@ -322,6 +322,7 @@ msgstr "CD/DVD-ის ამოწვა"
 #: plugins/cdrtools/burn-readcd.c:111 plugins/growisofs/burn-dvd-rw-format.c:84
 #: plugins/growisofs/burn-growisofs.c:189
 #: plugins/libburnia/burn-libburn-common.c:186
+#: plugins/libburnia/burn-libburn-read.c:238
 #, c-format
 msgid "The drive is busy"
 msgstr "წამყვანი დაკავებულია"
@@ -391,21 +392,21 @@ msgstr "დისკზე საკმარისი ადგილი არ
 
 #. Translators: %s is the name of a missing application
 #: libbrasero-burn/brasero-burn.c:1697
-#: libbrasero-burn/brasero-burn-options.c:1161 src/brasero-project.c:1373
+#: libbrasero-burn/brasero-burn-options.c:1161 src/brasero-project.c:1362
 #, c-format
 msgid "%s (application)"
 msgstr "%s (აპლიკაცია)"
 
 #. Translators: %s is the name of a missing library
 #: libbrasero-burn/brasero-burn.c:1702
-#: libbrasero-burn/brasero-burn-options.c:1166 src/brasero-project.c:1378
+#: libbrasero-burn/brasero-burn-options.c:1166 src/brasero-project.c:1367
 #, c-format
 msgid "%s (library)"
 msgstr "%s (ბიბლიოთეკა)"
 
 #. Translators: %s is the name of a missing GStreamer plugin
 #: libbrasero-burn/brasero-burn.c:1706
-#: libbrasero-burn/brasero-burn-options.c:1170 src/brasero-project.c:1382
+#: libbrasero-burn/brasero-burn-options.c:1170 src/brasero-project.c:1371
 #, c-format
 msgid "%s (GStreamer plugin)"
 msgstr "%s (Gstreamer-ის დამატება)"
@@ -437,13 +438,14 @@ msgstr ""
 #: libbrasero-burn/burn-job.c:1214 libbrasero-burn/burn-job.c:1222
 #: libbrasero-burn/burn-mkisofs-base.c:302
 #: libbrasero-burn/burn-plugin-manager.c:58
-#: nautilus/nautilus-burn-extension.c:224 plugins/cdrkit/burn-genisoimage.c:365
-#: plugins/cdrkit/burn-readom.c:126 plugins/cdrkit/burn-readom.c:361
-#: plugins/cdrkit/burn-wodim.c:715 plugins/cdrkit/burn-wodim.c:827
-#: plugins/cdrkit/burn-wodim.c:842 plugins/cdrtools/burn-cdrecord.c:818
-#: plugins/cdrtools/burn-cdrecord.c:833 plugins/cdrtools/burn-mkisofs.c:364
-#: plugins/cdrtools/burn-readcd.c:128 plugins/cdrtools/burn-readcd.c:372
-#: src/brasero-app.c:812
+#: plugins/cdrkit/burn-genisoimage.c:365 plugins/cdrkit/burn-readom.c:126
+#: plugins/cdrkit/burn-readom.c:361 plugins/cdrkit/burn-wodim.c:715
+#: plugins/cdrkit/burn-wodim.c:827 plugins/cdrkit/burn-wodim.c:842
+#: plugins/cdrtools/burn-cdrecord.c:818 plugins/cdrtools/burn-cdrecord.c:833
+#: plugins/cdrtools/burn-mkisofs.c:364 plugins/cdrtools/burn-readcd.c:128
+#: plugins/cdrtools/burn-readcd.c:372 plugins/libburnia/burn-libburn-read.c:101
+#: plugins/libburnia/burn-libburn-read.c:125
+#: plugins/libburnia/burn-libburn-read.c:391 src/brasero-app.c:875
 #, c-format
 msgid "An internal error occurred"
 msgstr "შიდა შეცდომა"
@@ -777,16 +779,16 @@ msgstr "_მიმდინარე მდებარეობის დატ
 #: libbrasero-burn/brasero-src-image.c:422
 #: libbrasero-burn/brasero-status-dialog.c:423
 #: libbrasero-burn/brasero-tool-dialog.c:216
-#: libbrasero-burn/brasero-tool-dialog.c:410 nautilus/nautilus-burn-bar.c:244
-#: src/brasero-audio-disc.c:779 src/brasero-data-disc.c:1912
-#: src/brasero-eject-dialog.c:184 src/brasero-multi-song-props.c:338
-#: src/brasero-playlist.c:611 src/brasero-project.c:1498
-#: src/brasero-project.c:1578 src/brasero-project.c:2192
-#: src/brasero-project.c:2662 src/brasero-project.c:2751
-#: src/brasero-project.c:2951 src/brasero-project-manager.c:751
-#: src/brasero-project-name.c:155 src/brasero-song-properties.c:292
-#: src/brasero-split-dialog.c:175 src/brasero-split-dialog.c:957
-#: src/brasero-split-dialog.c:1045 src/brasero-video-disc.c:376
+#: libbrasero-burn/brasero-tool-dialog.c:410 src/brasero-audio-disc.c:779
+#: src/brasero-data-disc.c:1912 src/brasero-eject-dialog.c:184
+#: src/brasero-multi-song-props.c:339 src/brasero-playlist.c:611
+#: src/brasero-project.c:1487 src/brasero-project.c:1567
+#: src/brasero-project.c:2184 src/brasero-project.c:2654
+#: src/brasero-project.c:2743 src/brasero-project.c:2943
+#: src/brasero-project-manager.c:751 src/brasero-project-name.c:155
+#: src/brasero-song-properties.c:293 src/brasero-split-dialog.c:175
+#: src/brasero-split-dialog.c:957 src/brasero-split-dialog.c:1045
+#: src/brasero-video-disc.c:376
 msgid "_Cancel"
 msgstr "გაუ_ქმება"
 
@@ -805,9 +807,9 @@ msgstr "ასლის ფაილის მდებარეობა"
 #: libbrasero-burn/brasero-burn-dialog.c:704
 #: libbrasero-burn/brasero-burn-dialog.c:711
 #: libbrasero-burn/brasero-burn-dialog.c:1604
-#: libbrasero-burn/brasero-medium-properties.c:169 src/brasero-project.c:2377
-#: src/brasero-project.c:2663 src/brasero-project.c:2668
-#: src/brasero-project.c:2752
+#: libbrasero-burn/brasero-medium-properties.c:169 src/brasero-project.c:2369
+#: src/brasero-project.c:2655 src/brasero-project.c:2660
+#: src/brasero-project.c:2744
 msgid "_Save"
 msgstr "შ_ენახვა"
 
@@ -850,12 +852,12 @@ msgid ""
 msgstr ""
 
 #: libbrasero-burn/brasero-burn-dialog.c:862
-msgid "_Import"
-msgstr "_შემოტანა"
-
-#: libbrasero-burn/brasero-burn-dialog.c:863
 msgid "Only _Append"
 msgstr "მხოლოდ ბოლოში _მიწერა"
+
+#: libbrasero-burn/brasero-burn-dialog.c:863
+msgid "_Import"
+msgstr "_შემოტანა"
 
 #: libbrasero-burn/brasero-burn-dialog.c:876
 msgid ""
@@ -955,7 +957,7 @@ msgid "The file integrity check could not be performed."
 msgstr "ფაილის მთლიანობის შემოწმება შეუძლებელია."
 
 #: libbrasero-burn/brasero-burn-dialog.c:1683
-#: libbrasero-burn/brasero-burn-dialog.c:1698 src/brasero-app.c:647
+#: libbrasero-burn/brasero-burn-dialog.c:1698 src/brasero-app.c:705
 msgid "Error while burning."
 msgstr "ამოწვის შეცდომა."
 
@@ -1067,7 +1069,7 @@ msgid ""
 "file."
 msgstr ""
 
-#: libbrasero-burn/brasero-burn-options.c:300 src/brasero-project.c:1582
+#: libbrasero-burn/brasero-burn-options.c:300 src/brasero-project.c:1571
 msgid "Create _Image"
 msgstr "ასლის _შექმნა"
 
@@ -1081,11 +1083,11 @@ msgid "Make _Several Copies"
 msgstr "რამდენიმე _ასლის შექმნა"
 
 #. Translators: This is a verb, an action
-#: libbrasero-burn/brasero-burn-options.c:310 src/brasero-project.c:1512
+#: libbrasero-burn/brasero-burn-options.c:310 src/brasero-project.c:1501
 msgid "_Burn"
 msgstr "_ამოწვა"
 
-#: libbrasero-burn/brasero-burn-options.c:313 src/brasero-project.c:1509
+#: libbrasero-burn/brasero-burn-options.c:313 src/brasero-project.c:1498
 msgid "Burn _Several Copies"
 msgstr "რამდენიმე _ასლის ამოწვა"
 
@@ -1119,15 +1121,13 @@ msgid "This is not supported by the current active burning backend."
 msgstr ""
 
 #: libbrasero-burn/brasero-burn-options.c:468
-#: nautilus/nautilus-burn-extension.c:245
 msgid "Please add files."
 msgstr "დაამატეთ ფალები."
 
 #: libbrasero-burn/brasero-burn-options.c:469
 #: libbrasero-burn/brasero-track-data.c:673
 #: libbrasero-burn/brasero-track-data-cfg.c:2399
-#: libbrasero-burn/brasero-track-stream.c:400
-#: nautilus/nautilus-burn-extension.c:246 src/brasero-project.c:1263
+#: libbrasero-burn/brasero-track-stream.c:400 src/brasero-project.c:1252
 #, c-format
 msgid "There are no files to write to disc"
 msgstr ""
@@ -1136,7 +1136,7 @@ msgstr ""
 msgid "Please add songs."
 msgstr "დაამატეთ სიმღერები."
 
-#: libbrasero-burn/brasero-burn-options.c:475 src/brasero-project.c:1254
+#: libbrasero-burn/brasero-burn-options.c:475 src/brasero-project.c:1243
 msgid "There are no songs to write to disc"
 msgstr ""
 
@@ -1177,7 +1177,7 @@ msgid "Please insert a disc that is not copy protected."
 msgstr ""
 
 #: libbrasero-burn/brasero-burn-options.c:520
-#: libbrasero-burn/brasero-burn-options.c:1208 src/brasero-project.c:1431
+#: libbrasero-burn/brasero-burn-options.c:1208 src/brasero-project.c:1420
 msgid "All required applications and libraries are not installed."
 msgstr ""
 
@@ -1227,7 +1227,7 @@ msgstr "აირჩიეთ ჩასაწერი დისკი"
 msgid "Disc Burning Setup"
 msgstr "დისკის ამოწვის მორგება"
 
-#: libbrasero-burn/brasero-burn-options.c:748 src/brasero-project.c:1530
+#: libbrasero-burn/brasero-burn-options.c:748 src/brasero-project.c:1519
 msgid "Video Options"
 msgstr "ვიდეოს მორგება"
 
@@ -1270,7 +1270,7 @@ msgstr "CD/DVD-ის კოპირება"
 msgid "Select disc to copy"
 msgstr "აირჩიეთ დასაკოპირებელი დისკი"
 
-#: libbrasero-burn/brasero-burn-options.c:1202 src/brasero-project.c:1425
+#: libbrasero-burn/brasero-burn-options.c:1202 src/brasero-project.c:1414
 msgid "Please install the following manually and try again:"
 msgstr ""
 
@@ -1374,8 +1374,7 @@ msgid ""
 "This can be a problem when writing DVDs or large images."
 msgstr ""
 
-#: libbrasero-burn/brasero-drive-properties.c:367
-#: nautilus/nautilus-burn-bar.c:245 src/brasero-playlist.c:612
+#: libbrasero-burn/brasero-drive-properties.c:367 src/brasero-playlist.c:612
 #: src/brasero-project-name.c:156 src/brasero-split-dialog.c:1046
 msgid "_OK"
 msgstr "_დიახ"
@@ -1444,8 +1443,8 @@ msgid "Allow to add more data to the disc later"
 msgstr ""
 
 #: libbrasero-burn/brasero-drive-properties.c:747
-#: libbrasero-burn/brasero-tool-dialog.c:279 src/brasero-multi-song-props.c:305
-#: src/brasero-song-properties.c:235
+#: libbrasero-burn/brasero-tool-dialog.c:279 src/brasero-multi-song-props.c:306
+#: src/brasero-song-properties.c:236
 msgid "Options"
 msgstr "გამართვა"
 
@@ -1503,7 +1502,7 @@ msgstr "Cue ასლი"
 msgid "Cdrdao image"
 msgstr "Cdrdao ასლი"
 
-#: libbrasero-burn/brasero-medium-properties.c:91 src/brasero-project.c:1491
+#: libbrasero-burn/brasero-medium-properties.c:91 src/brasero-project.c:1480
 #, c-format
 msgid "Properties of %s"
 msgstr "%s-ის თვისებები"
@@ -1537,28 +1536,28 @@ msgstr "_თვისებები"
 
 #. Translators: first %02i is hours, the second one is minutes and the
 #. * third one is seconds.
-#: libbrasero-burn/brasero-progress.c:173
+#: libbrasero-burn/brasero-progress.c:158
 #, c-format
 msgid "Total time: %02i:%02i:%02i"
 msgstr "სრული დრო: %02i:%02i:%02i"
 
-#: libbrasero-burn/brasero-progress.c:184
+#: libbrasero-burn/brasero-progress.c:169
 msgid "Average drive speed:"
 msgstr "ამძრავის საშუალო სიჩქარე:"
 
 #. Translators: first %02i is hours, the second one is minutes
 #. * and the third one is seconds.
-#: libbrasero-burn/brasero-progress.c:418
+#: libbrasero-burn/brasero-progress.c:387
 #, c-format
 msgid "Estimated remaining time: %02i:%02i:%02i"
 msgstr "დაახლოებითი დარჩენილი დრო: %02i:%02i:%02i"
 
-#: libbrasero-burn/brasero-progress.c:458
+#: libbrasero-burn/brasero-progress.c:427
 #, c-format
 msgid "%i MiB of %i MiB"
 msgstr "%i მიბ %i მიბ-დან"
 
-#: libbrasero-burn/brasero-progress.c:484
+#: libbrasero-burn/brasero-progress.c:453
 msgid "Estimated drive speed:"
 msgstr "ამძრავის დაახლოებითი სიჩქარე:"
 
@@ -1598,9 +1597,8 @@ msgstr "აირჩიეთ დისკის ასლი"
 msgid "_Open"
 msgstr "_გახსნა"
 
-#: libbrasero-burn/brasero-src-image.c:446 nautilus/nautilus-burn-bar.c:249
-#: src/brasero-file-chooser.c:257 src/brasero-project.c:2226
-#: src/brasero-project-name.c:160
+#: libbrasero-burn/brasero-src-image.c:446 src/brasero-file-chooser.c:257
+#: src/brasero-project.c:2218 src/brasero-project-name.c:160
 msgid "All files"
 msgstr "ყველა ფაილი"
 
@@ -1698,7 +1696,7 @@ msgstr "კიდევ შემოწმება"
 
 #: libbrasero-burn/brasero-sum-dialog.c:163 src/brasero-data-disc.c:222
 #: src/brasero-eject-dialog.c:102 src/brasero-playlist.c:412
-#: src/brasero-project.c:2639
+#: src/brasero-project.c:2631
 msgid "An unknown error occurred"
 msgstr "უცნობი შეცდომა"
 
@@ -1761,7 +1759,7 @@ msgstr "ოპერაციის შესრულება შეუძლ�
 #: plugins/cdrkit/burn-wodim.c:417 plugins/cdrtools/burn-cdrecord.c:149
 #: plugins/cdrtools/burn-cdrecord.c:397
 #: plugins/growisofs/burn-dvd-rw-format.c:78
-#: plugins/libburnia/burn-libburn.c:761
+#: plugins/libburnia/burn-libburn.c:762
 #, c-format
 msgid "The disc is not supported"
 msgstr "დისკი მხარდაუჭერელია"
@@ -1823,7 +1821,7 @@ msgid "\"%s\" is a recursive symbolic link."
 msgstr "\"%s\" რეკურსიული სიმბმულია."
 
 #. Translators: %s is the path of a drive
-#: libbrasero-burn/brasero-track-data-cfg.c:2546 src/brasero-app.c:2397
+#: libbrasero-burn/brasero-track-data-cfg.c:2546 src/brasero-app.c:2460
 #, c-format
 msgid "\"%s\" cannot be found."
 msgstr "\"%s\" ნაპოვნი არაა."
@@ -1873,48 +1871,48 @@ msgstr "ვიდეო ფაილების ანალიზი"
 msgid "Video format:"
 msgstr "ვიდეო ფორმატი:"
 
-#: libbrasero-burn/brasero-video-options.c:441
+#: libbrasero-burn/brasero-video-options.c:437
 msgid "_NTSC"
 msgstr "_NTSC"
 
-#: libbrasero-burn/brasero-video-options.c:443
+#: libbrasero-burn/brasero-video-options.c:439
 msgid "Format used mostly on the North American continent"
 msgstr "ეს ფორმატი უმეტესად ჩრდილო ამერიკაში გამოიყენება"
 
-#: libbrasero-burn/brasero-video-options.c:456
+#: libbrasero-burn/brasero-video-options.c:448
 msgid "_PAL/SECAM"
 msgstr "_PAL/SECAM"
 
-#: libbrasero-burn/brasero-video-options.c:458
+#: libbrasero-burn/brasero-video-options.c:450
 msgid "Format used mostly in Europe"
 msgstr "ეს ფორმატი უმეტესად ევროპაში გამოიყენება"
 
-#: libbrasero-burn/brasero-video-options.c:472
+#: libbrasero-burn/brasero-video-options.c:460
 msgid "Native _format"
 msgstr "საკუთარი _ფორმატი"
 
-#: libbrasero-burn/brasero-video-options.c:487
+#: libbrasero-burn/brasero-video-options.c:471
 msgid "Aspect ratio:"
 msgstr "თანაფარდობა:"
 
-#: libbrasero-burn/brasero-video-options.c:498
+#: libbrasero-burn/brasero-video-options.c:478
 msgid "_4:3"
 msgstr "_4:3"
 
-#: libbrasero-burn/brasero-video-options.c:513
+#: libbrasero-burn/brasero-video-options.c:489
 msgid "_16:9"
 msgstr "_16:9"
 
 #. Video options for (S)VCD
-#: libbrasero-burn/brasero-video-options.c:528
+#: libbrasero-burn/brasero-video-options.c:500
 msgid "VCD type:"
 msgstr "VCD-ის ტიპი:"
 
-#: libbrasero-burn/brasero-video-options.c:541
+#: libbrasero-burn/brasero-video-options.c:509
 msgid "Create an SVCD"
 msgstr "SVCD-ის შექმნა"
 
-#: libbrasero-burn/brasero-video-options.c:556
+#: libbrasero-burn/brasero-video-options.c:520
 msgid "Create a VCD"
 msgstr "VCD-ის შექმნა"
 
@@ -2038,7 +2036,7 @@ msgstr ""
 #. Translators: %s is the error returned by libburn
 #. Translators: the %s is the error message from errno
 #: libbrasero-burn/burn-job.c:762 plugins/cdrtools/burn-cdrecord.c:693
-#: plugins/libburnia/burn-libburn.c:879 plugins/transcode/burn-transcode.c:788
+#: plugins/libburnia/burn-libburn.c:881 plugins/transcode/burn-transcode.c:788
 #, c-format
 msgid "An internal error occurred (%s)"
 msgstr "შიდა შეცდომა (%s)"
@@ -2046,7 +2044,7 @@ msgstr "შიდა შეცდომა (%s)"
 #: libbrasero-burn/burn-mkisofs-base.c:153
 #: libbrasero-burn/burn-mkisofs-base.c:494
 #: plugins/checksum/burn-checksum-image.c:289
-#: plugins/growisofs/burn-growisofs.c:516 plugins/libburnia/burn-libisofs.c:708
+#: plugins/growisofs/burn-growisofs.c:516 plugins/libburnia/burn-libisofs.c:713
 #, c-format
 msgid "The file is not stored locally"
 msgstr "ფაილი ლოკალურად არ ინახება"
@@ -2314,8 +2312,7 @@ msgstr "აუდიო დისკი (%s)"
 #. NOTE to translators: the final string must not be over
 #. * 32 _bytes_ otherwise it gets truncated.
 #. * The %s is the date
-#: libbrasero-media/brasero-volume.c:414 nautilus/nautilus-burn-bar.c:130
-#: src/brasero-project-name.c:253
+#: libbrasero-media/brasero-volume.c:414 src/brasero-project-name.c:253
 #, c-format
 msgid "Data disc (%s)"
 msgstr "მონაცემების დისკი (%s)"
@@ -2422,28 +2419,28 @@ msgid "Image path:"
 msgstr "გამოსახულების ბილიკი:"
 
 #. Translators: This is an image, a picture, not a "Disc Image"
-#: libbrasero-utils/brasero-jacket-background.c:318
+#: libbrasero-utils/brasero-jacket-background.c:314
 msgid "Choose an image"
 msgstr "აირჩიეთ გამოსახულება"
 
 #. Translators: This is an image, a picture, not a "Disc Image"
-#: libbrasero-utils/brasero-jacket-background.c:329
+#: libbrasero-utils/brasero-jacket-background.c:322
 msgid "Image style:"
 msgstr "გამოსახულების სტილი:"
 
-#: libbrasero-utils/brasero-jacket-background.c:343
+#: libbrasero-utils/brasero-jacket-background.c:332
 msgid "Centered"
 msgstr "შუაზე გასწორებული"
 
-#: libbrasero-utils/brasero-jacket-background.c:344
+#: libbrasero-utils/brasero-jacket-background.c:333
 msgid "Tiled"
 msgstr "გადახურული"
 
-#: libbrasero-utils/brasero-jacket-background.c:345
+#: libbrasero-utils/brasero-jacket-background.c:334
 msgid "Scaled"
 msgstr "გადიდებული"
 
-#: libbrasero-utils/brasero-jacket-background.c:380
+#: libbrasero-utils/brasero-jacket-background.c:365
 msgid "Background Properties"
 msgstr "ფონის თვისებები"
 
@@ -2615,87 +2612,119 @@ msgstr ""
 msgid "Pick a Color"
 msgstr "ფერის არჩევა"
 
-#: nautilus/brasero-nautilus.desktop.in:2
-#: nautilus/nautilus-burn-extension.c:288
-msgid "CD/DVD Creator"
-msgstr "CD/DVD-ების შემქმნელი"
+#: nautilus/nautilus-burn-extension.c:90 nautilus/nautilus-burn-extension.c:127
+msgid "Optical Disc"
+msgstr "ოპტიკური დისკი"
 
-#: nautilus/brasero-nautilus.desktop.in:3
-msgid "Create CDs and DVDs"
-msgstr "CD/DVD-ების შექმნა"
-
-#: nautilus/nautilus-burn-bar.c:241 src/brasero-project-name.c:152
-msgid "Medium Icon"
-msgstr "საშუალო ხატულა"
-
-#. Translators: this is an image, a picture, not a "Disc Image"
-#: nautilus/nautilus-burn-bar.c:255 src/brasero-file-chooser.c:282
-#: src/brasero-project.c:2251 src/brasero-project-name.c:166
-msgctxt "picture"
-msgid "Image files"
-msgstr "ასლის ფაილები"
-
-#. Translators: this is the name of the plugin
-#. * which will be translated only when it needs
-#. * displaying.
-#: nautilus/nautilus-burn-bar.c:368 plugins/local-track/burn-uri.c:739
-msgid "CD/DVD Creator Folder"
-msgstr "CD/DVD-ების შემქმნელის საქაღალდე"
-
-#: nautilus/nautilus-burn-bar.c:380
-msgid "Disc Name:"
-msgstr "დისკის სახელი:"
-
-#. Translators: be careful, anything longer than the English will likely
-#. * not fit on small Nautilus windows
-#: nautilus/nautilus-burn-bar.c:419
-msgid "Drag or copy files below to write them to disc"
-msgstr ""
-
-#: nautilus/nautilus-burn-bar.c:435 nautilus/nautilus-burn-extension.c:330
-msgid "Write to Disc"
-msgstr "დისკზე ჩაწერა"
-
-#: nautilus/nautilus-burn-bar.c:454 nautilus/nautilus-burn-extension.c:735
-msgid "Write contents to a CD or DVD"
-msgstr "შემცველობის CD/DVD-ზე ჩაწერა"
-
-#: nautilus/nautilus-burn-extension.c:377
-msgid "Copy Disc"
-msgstr "დისკის კოპირება"
-
-#: nautilus/nautilus-burn-extension.c:579
-#: nautilus/nautilus-burn-extension.c:734
-msgid "_Write to Disc…"
-msgstr "_დისკზე ჩაწერა…"
-
-#: nautilus/nautilus-burn-extension.c:580
-msgid "Write disc image to a CD or DVD"
-msgstr "გამოსახულების CD/DVD-ზე ჩაწერა"
-
-#: nautilus/nautilus-burn-extension.c:653
+#: nautilus/nautilus-burn-extension.c:473
 msgid "_Copy Disc…"
 msgstr "_დისკის კოპირება…"
 
-#: nautilus/nautilus-burn-extension.c:654
+#: nautilus/nautilus-burn-extension.c:474
 msgid "Create a copy of this CD or DVD"
 msgstr "CD/DVD-ის კოპირება"
 
-#: nautilus/nautilus-burn-extension.c:667
+#: nautilus/nautilus-burn-extension.c:483
 msgid "_Blank Disc…"
 msgstr "_დისკის დაცარიელება…"
 
-#: nautilus/nautilus-burn-extension.c:668
+#: nautilus/nautilus-burn-extension.c:484
 msgid "Blank this CD or DVD"
 msgstr "CD/DVD-ის დაცარიელება"
 
-#: nautilus/nautilus-burn-extension.c:684
+#: nautilus/nautilus-burn-extension.c:494
 msgid "_Check Disc…"
 msgstr "დისკის _შემოწმება…"
 
-#: nautilus/nautilus-burn-extension.c:685
+#: nautilus/nautilus-burn-extension.c:495
 msgid "Check the data integrity on this CD or DVD"
 msgstr ""
+
+#: nautilus/nautilus-burn-extension.c:514
+#: nautilus/nautilus-burn-extension.c:617
+msgid "_Write to Disc…"
+msgstr "_დისკზე ჩაწერა…"
+
+#: nautilus/nautilus-burn-extension.c:515
+msgid "Write disc image to a CD or DVD"
+msgstr "გამოსახულების CD/DVD-ზე ჩაწერა"
+
+#: nautilus/nautilus-burn-extension.c:576
+msgid "_Write to Disc"
+msgstr "დისკზე ჩა_წერა"
+
+#: nautilus/nautilus-burn-extension.c:577
+#: nautilus/nautilus-burn-extension.c:618
+msgid "Write selected files to a CD or DVD"
+msgstr "მონიშნული ფაილების ჩაწერა CD-ზე ან DVD-ზე"
+
+#: nautilus/nautilus-burn-extension.c:584
+msgid "_Audio Disc…"
+msgstr "_აუდიო დისკი…"
+
+#: nautilus/nautilus-burn-extension.c:585
+msgid "Create an audio CD from the selected files"
+msgstr "აუდიო CD-ს შექმნა მონიშნული ფაილებიდან"
+
+#: nautilus/nautilus-burn-extension.c:595
+msgid "_Video Disc…"
+msgstr "_ვიდეო დისკი…"
+
+#: nautilus/nautilus-burn-extension.c:596
+msgid "Create a video DVD or SVCD from the selected files"
+msgstr "ვიდეო DVD-ის ან SVCD-ის შექმნა მონიშნული ფაილებიდან"
+
+#: nautilus/nautilus-burn-extension.c:605
+msgid "_Data Disc…"
+msgstr "მონაცემების _დისკი…"
+
+#: nautilus/nautilus-burn-extension.c:606
+msgid "Write selected files to a data CD or DVD"
+msgstr "მონიშნული ფაილების ჩაწერა მონაცემების CD-ზე ან DVD-ზე"
+
+#: nautilus/nautilus-burn-extension.c:678
+msgid "Media Type"
+msgstr "მატარებლის ტიპი"
+
+#: nautilus/nautilus-burn-extension.c:682
+msgid "Blank (Rewritable)"
+msgstr ""
+
+#: nautilus/nautilus-burn-extension.c:682
+msgid "Blank"
+msgstr "სუფთა"
+
+#: nautilus/nautilus-burn-extension.c:684
+msgid "Rewritable"
+msgstr "გადაწერადი"
+
+#: nautilus/nautilus-burn-extension.c:684
+msgid "Read-only"
+msgstr "მხოლოდ-კითხვადი"
+
+#: nautilus/nautilus-burn-extension.c:686
+msgid "Status"
+msgstr "სტატუსი"
+
+#: nautilus/nautilus-burn-extension.c:687
+msgid "Device"
+msgstr "მოწყობილობა"
+
+#: nautilus/nautilus-burn-extension.c:692
+msgid "Data Tracks"
+msgstr "მონაცემთა ტრეკები"
+
+#: nautilus/nautilus-burn-extension.c:697
+msgid "Audio Tracks"
+msgstr "აუდიობილიკები"
+
+#: nautilus/nautilus-burn-extension.c:702
+msgid "Sessions"
+msgstr "სესიები"
+
+#: nautilus/nautilus-burn-extension.c:706
+msgid "Disc Information"
+msgstr "დისკის ინფორმაცია"
 
 #: plugins/audio2cue/burn-audio2cue.c:191
 #: plugins/checksum/burn-checksum-image.c:129
@@ -2707,8 +2736,10 @@ msgstr "მონაცემების წაკითხვა შეუძ�
 #: plugins/checksum/burn-checksum-files.c:197
 #: plugins/checksum/burn-checksum-files.c:220
 #: plugins/checksum/burn-checksum-image.c:178 plugins/dvdcss/burn-dvdcss.c:215
-#: plugins/dvdcss/burn-dvdcss.c:494 plugins/libburnia/burn-libisofs.c:162
-#: plugins/libburnia/burn-libisofs.c:275
+#: plugins/dvdcss/burn-dvdcss.c:494 plugins/libburnia/burn-libburn-read.c:278
+#: plugins/libburnia/burn-libburn-read.c:398
+#: plugins/libburnia/burn-libburn-read.c:461
+#: plugins/libburnia/burn-libisofs.c:162 plugins/libburnia/burn-libisofs.c:275
 #, c-format
 msgid "Data could not be written (%s)"
 msgstr "მონაცემების ჩაწერა შეუძლებელია (%s)"
@@ -2764,7 +2795,7 @@ msgid "cdrkit burning suite"
 msgstr "ამოწვის პროგრამული კომპლექსი cdrkit"
 
 #: plugins/cdrkit/burn-genisoimage.c:125 plugins/cdrtools/burn-mkisofs.c:124
-#: plugins/growisofs/burn-growisofs.c:201 plugins/libburnia/burn-libisofs.c:521
+#: plugins/growisofs/burn-growisofs.c:201 plugins/libburnia/burn-libisofs.c:524
 #, c-format
 msgid "Last session import failed"
 msgstr "შემოტანის ბოლო სესია წარუმატებლად დასრულდა"
@@ -2795,7 +2826,7 @@ msgid "There is no space left on the device"
 msgstr "მოწყობილობაზე ადგილი აღარ დარჩა"
 
 #: plugins/cdrkit/burn-genisoimage.c:526 plugins/cdrtools/burn-mkisofs.c:526
-#: plugins/libburnia/burn-libisofs.c:1070
+#: plugins/libburnia/burn-libisofs.c:1075
 msgid "Creates disc images from a file selection"
 msgstr "მონიშნული ფაილებიდან დისკის ასლების შექმნა"
 
@@ -2811,7 +2842,7 @@ msgid "Copies any disc to a disc image"
 msgstr "ნებისმიერი დისკის ასლში კოპირება"
 
 #: plugins/cdrkit/burn-wodim.c:124 plugins/cdrtools/burn-cdrecord.c:124
-#: plugins/libburnia/burn-libburn.c:1016 plugins/libburnia/burn-libburn.c:1047
+#: plugins/libburnia/burn-libburn.c:1018 plugins/libburnia/burn-libburn.c:1049
 #, c-format
 msgid "An error occurred while writing to disc"
 msgstr "შეცდომა დისკზე ჩაწერისას"
@@ -2871,7 +2902,7 @@ msgstr ""
 msgid "Copy tracks from an audio CD with all associated information"
 msgstr ""
 
-#: plugins/cdrtools/burn-cdrecord.c:1178 plugins/libburnia/burn-libburn.c:1153
+#: plugins/cdrtools/burn-cdrecord.c:1178 plugins/libburnia/burn-libburn.c:1157
 msgid "Burns, blanks and formats CDs, DVDs and BDs"
 msgstr ""
 
@@ -2956,7 +2987,7 @@ msgstr "SHA256"
 #. Translators: first %s is the filename, second %s is the error
 #. * generated from errno
 #: plugins/checksum/burn-checksum-image.c:317
-#: plugins/libburnia/burn-libburn.c:839
+#: plugins/libburnia/burn-libburn.c:841
 #, c-format
 msgid "\"%s\" could not be opened (%s)"
 msgstr ""
@@ -3037,17 +3068,20 @@ msgstr "DAO-ის გამოყენების ნებართვა"
 msgid "growisofs burning suite"
 msgstr "ამოწვის პროგრამული კომპლექსი growisofs"
 
-#: plugins/libburnia/burn-libburn.c:370 plugins/libburnia/burn-libburn.c:378
+#: plugins/libburnia/burn-libburn.c:371 plugins/libburnia/burn-libburn.c:379
 #, c-format
 msgid "libburn track could not be created"
 msgstr ""
 
 #: plugins/libburnia/burn-libburn-common.c:158
+#: plugins/libburnia/burn-libburn-read.c:214
 #, c-format
 msgid "libburn library could not be initialized"
 msgstr ""
 
 #: plugins/libburnia/burn-libburn-common.c:173
+#: plugins/libburnia/burn-libburn-read.c:206
+#: plugins/libburnia/burn-libburn-read.c:225
 #, c-format
 msgid "The drive address could not be retrieved"
 msgstr ""
@@ -3057,44 +3091,57 @@ msgstr ""
 msgid "Writing track %02i"
 msgstr "ტრეკის ჩაწერა: %02i"
 
+#: plugins/libburnia/burn-libburn-read.c:450
+#, c-format
+msgid "An error occurred while reading the disc"
+msgstr "დისკის წაკითხვისას აღმოჩენილია შეცდომა"
+
+#: plugins/libburnia/burn-libburn-read.c:602
+msgid "Libburn Disc Reader"
+msgstr ""
+
+#: plugins/libburnia/burn-libburn-read.c:603
+msgid "Copies any disc to a disc image or stream"
+msgstr "აკოპირებს ნებისმიერ დისკს დისკის ასლის ფაილში ან ნაკადში"
+
 #: plugins/libburnia/burn-libburnia.h:38
 msgid "libburnia burning suite"
 msgstr "ამოწვის პროგრამული კომპლექსი libburnia"
 
 #: plugins/libburnia/burn-libisofs.c:224 plugins/libburnia/burn-libisofs.c:292
-#: plugins/libburnia/burn-libisofs.c:574
+#: plugins/libburnia/burn-libisofs.c:579
 #, c-format
 msgid "Volume could not be created"
 msgstr "ტომის შექმნის შეცდომა"
 
-#: plugins/libburnia/burn-libisofs.c:346 plugins/libburnia/burn-libisofs.c:892
+#: plugins/libburnia/burn-libisofs.c:346 plugins/libburnia/burn-libisofs.c:897
 #, c-format
 msgid "libisofs could not be initialized."
 msgstr ""
 
-#: plugins/libburnia/burn-libisofs.c:488
+#: plugins/libburnia/burn-libisofs.c:489
 #, c-format
 msgid "Read options could not be created"
 msgstr ""
 
 #. Translators: %s is the path
-#: plugins/libburnia/burn-libisofs.c:685
+#: plugins/libburnia/burn-libisofs.c:690
 #, c-format
 msgid "No parent could be found in the tree for the path \"%s\""
 msgstr ""
 
-#: plugins/libburnia/burn-libisofs.c:745 plugins/libburnia/burn-libisofs.c:810
+#: plugins/libburnia/burn-libisofs.c:750 plugins/libburnia/burn-libisofs.c:815
 #, c-format
 msgid "libisofs reported an error while creating directory \"%s\""
 msgstr ""
 
-#: plugins/libburnia/burn-libisofs.c:760
+#: plugins/libburnia/burn-libisofs.c:765
 #, c-format
 msgid ""
 "libisofs reported an error while adding contents to directory \"%s\" (%x)"
 msgstr ""
 
-#: plugins/libburnia/burn-libisofs.c:782 plugins/libburnia/burn-libisofs.c:798
+#: plugins/libburnia/burn-libisofs.c:787 plugins/libburnia/burn-libisofs.c:803
 #, c-format
 msgid "libisofs reported an error while adding file at path \"%s\""
 msgstr ""
@@ -3124,6 +3171,13 @@ msgstr ""
 #, c-format
 msgid "Impossible to retrieve local file path"
 msgstr ""
+
+#. Translators: this is the name of the plugin
+#. * which will be translated only when it needs
+#. * displaying.
+#: plugins/local-track/burn-uri.c:739
+msgid "CD/DVD Creator Folder"
+msgstr "CD/DVD-ების შემქმნელის საქაღალდე"
 
 #: plugins/local-track/burn-uri.c:740
 msgid ""
@@ -3201,100 +3255,104 @@ msgstr ""
 msgid "Creates disc images suitable for SVCDs"
 msgstr ""
 
-#: src/brasero-app.c:124
+#: src/brasero-app.c:125
 msgid "_Project"
 msgstr "_პროექტი"
 
-#: src/brasero-app.c:125
+#: src/brasero-app.c:126
 msgid "_View"
 msgstr "ხ_ედი"
 
-#: src/brasero-app.c:126
+#: src/brasero-app.c:127
 msgid "_Edit"
 msgstr "_ჩასწორება"
 
-#: src/brasero-app.c:127
+#: src/brasero-app.c:128
 msgid "_Tools"
 msgstr "_ხელსაწყოები"
 
-#: src/brasero-app.c:129
+#: src/brasero-app.c:130
 msgid "_Help"
 msgstr "_დახმარება"
 
-#: src/brasero-app.c:132
+#: src/brasero-app.c:133
 msgid "P_lugins"
 msgstr "_დამატებები"
 
-#: src/brasero-app.c:133
+#: src/brasero-app.c:134
 msgid "Choose plugins for Brasero"
 msgstr "Brasero_ის დამატებები"
 
-#: src/brasero-app.c:137
+#: src/brasero-app.c:138
 msgid "E_ject"
 msgstr "_გამოტყორცნა"
 
-#: src/brasero-app.c:138
+#: src/brasero-app.c:139
 msgid "Eject a disc"
 msgstr "დისკის გამოღება"
 
-#: src/brasero-app.c:142
+#: src/brasero-app.c:143
 msgid "_Blank…"
 msgstr "_დაცარიელება…"
 
-#: src/brasero-app.c:143
+#: src/brasero-app.c:144
 msgid "Blank a disc"
 msgstr "დისკის დაცარიელება"
 
-#: src/brasero-app.c:147
+#: src/brasero-app.c:148
 msgid "_Check Integrity…"
 msgstr "_მთლიანობის შემოწმება…"
 
-#: src/brasero-app.c:148
+#: src/brasero-app.c:149
 msgid "Check data integrity of disc"
 msgstr "დისკის მთლიანობის შემოწმება"
 
-#: src/brasero-app.c:152
+#: src/brasero-app.c:153
 msgid "Clear _Recent Projects"
 msgstr "უახლესი პ_როექტების გასუფთავება"
 
-#: src/brasero-app.c:153
+#: src/brasero-app.c:154
 msgid "Clear the list of recently opened projects"
 msgstr "ახლახან გამოყენებული პროექტების სიის გასუფთავება"
 
-#: src/brasero-app.c:158
+#: src/brasero-app.c:159
 msgid "Quit Brasero"
 msgstr "Brasero-დან გასვლა"
 
-#: src/brasero-app.c:162
+#: src/brasero-app.c:163
 msgid "_Contents"
 msgstr "_შინაარსი"
 
-#: src/brasero-app.c:162
+#: src/brasero-app.c:163
 msgid "Display help"
 msgstr "დახმარების ჩვენება"
 
-#: src/brasero-app.c:167
+#: src/brasero-app.c:168
 msgid "About"
 msgstr "შესახებ"
 
-#: src/brasero-app.c:439 src/brasero-app.c:2249
+#: src/brasero-app.c:440 src/brasero-app.c:2312
 msgid "Disc Burner"
 msgstr "დისკების ამომმწვავი"
 
-#: src/brasero-app.c:815 src/brasero-app.c:848 src/brasero-app.c:1482
+#: src/brasero-app.c:618
+msgid "Disc Name"
+msgstr "დისკის სახელი"
+
+#: src/brasero-app.c:878 src/brasero-app.c:911 src/brasero-app.c:1545
 msgid "Error while loading the project"
 msgstr "პროექტის ჩატვირთვის შეცდომა"
 
-#: src/brasero-app.c:857 src/brasero-app.c:886 src/brasero-app.c:946
-#: src/brasero-project.c:1262
+#: src/brasero-app.c:920 src/brasero-app.c:949 src/brasero-app.c:1009
+#: src/brasero-project.c:1251
 msgid "Please add files to the project."
 msgstr "პროექტში ფაილების ჩამატების შეცდომა."
 
-#: src/brasero-app.c:858 src/brasero-app.c:887 src/brasero-app.c:947
+#: src/brasero-app.c:921 src/brasero-app.c:950 src/brasero-app.c:1010
 msgid "The project is empty"
 msgstr "პროექტი ცარიელია"
 
-#: src/brasero-app.c:1210
+#: src/brasero-app.c:1273
 msgid ""
 "Brasero is free software; you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
@@ -3302,7 +3360,7 @@ msgid ""
 "version."
 msgstr ""
 
-#: src/brasero-app.c:1215
+#: src/brasero-app.c:1278
 msgid ""
 "Brasero is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
@@ -3310,18 +3368,18 @@ msgid ""
 "details."
 msgstr ""
 
-#: src/brasero-app.c:1220
+#: src/brasero-app.c:1283
 msgid ""
 "You should have received a copy of the GNU General Public License along with "
 "Brasero; if not, write to the Free Software Foundation, Inc., 51 Franklin "
 "Street, Fifth Floor, Boston, MA 02110-1301, USA"
 msgstr ""
 
-#: src/brasero-app.c:1232
+#: src/brasero-app.c:1295
 msgid "A simple to use CD/DVD burning application for GNOME"
 msgstr ""
 
-#: src/brasero-app.c:1249
+#: src/brasero-app.c:1312
 msgid "Brasero Homepage"
 msgstr ""
 
@@ -3333,140 +3391,140 @@ msgstr ""
 #. * this translation; in that case, please write each of them on a separate
 #. * line seperated by newlines (\n).
 #.
-#: src/brasero-app.c:1261
+#: src/brasero-app.c:1324
 msgid "translator-credits"
 msgstr "თემური დოღონაძე"
 
-#: src/brasero-app.c:1480
+#: src/brasero-app.c:1543
 #, c-format
 msgid "The project \"%s\" does not exist"
 msgstr ""
 
-#: src/brasero-app.c:1761 src/brasero-app.c:1767
+#: src/brasero-app.c:1824 src/brasero-app.c:1830
 msgid "_Recent Projects"
 msgstr "უახლესი პ_როექტები"
 
-#: src/brasero-app.c:1762
+#: src/brasero-app.c:1825
 msgid "Display the projects recently opened"
 msgstr ""
 
-#: src/brasero-app.c:1810
+#: src/brasero-app.c:1873
 msgid "Do you want to clear the list of recently opened projects?"
 msgstr ""
 
-#: src/brasero-app.c:1814
+#: src/brasero-app.c:1877
 msgid "This will remove all recently opened projects from the history."
 msgstr ""
 
-#: src/brasero-app.c:1817 src/brasero-project-type-chooser.c:578
+#: src/brasero-app.c:1880 src/brasero-project-type-chooser.c:564
 msgid "_Clear History"
 msgstr "ისტორიის _გასუფთავება"
 
 #. Translators: %s is the path of drive
-#: src/brasero-app.c:2384
+#: src/brasero-app.c:2447
 #, c-format
 msgid "\"%s\" cannot write."
 msgstr "\"%s\" ჩაწერა შეუძლებელია."
 
-#: src/brasero-app.c:2386 src/brasero-app.c:2399
+#: src/brasero-app.c:2449 src/brasero-app.c:2462
 msgid "Wrong command line option."
 msgstr "CLI-ის არასწორი პარამეტრი."
 
-#: src/brasero-app.c:2412
+#: src/brasero-app.c:2475
 msgid "Open the specified project"
 msgstr "მითითებული პროექტის გახსნა"
 
-#: src/brasero-app.c:2413
+#: src/brasero-app.c:2476
 msgid "PROJECT"
 msgstr "პროექტი"
 
-#: src/brasero-app.c:2419
+#: src/brasero-app.c:2482
 msgid "Open the specified playlist as an audio project"
 msgstr "მითითებული დასაკრავი სიის, როგორც აუდიო პროექტის გახსნა"
 
-#: src/brasero-app.c:2420
+#: src/brasero-app.c:2483
 msgid "PLAYLIST"
 msgstr "დასაკრავი სია"
 
-#: src/brasero-app.c:2426
+#: src/brasero-app.c:2489
 msgid "Set the drive to be used for burning"
 msgstr "ამომწვავის მოწყობილობა"
 
-#: src/brasero-app.c:2427
+#: src/brasero-app.c:2490
 msgid "DEVICE PATH"
 msgstr "მოწყობილობის ბილიკი"
 
-#: src/brasero-app.c:2432
+#: src/brasero-app.c:2495
 msgid "Create an image file instead of burning"
 msgstr "ამოწვის მაგიერ ასლის ფაილის შექმნა"
 
-#: src/brasero-app.c:2438
+#: src/brasero-app.c:2501
 msgid "Open an audio project adding the URIs given on the command line"
 msgstr ""
 
-#: src/brasero-app.c:2444
+#: src/brasero-app.c:2507
 msgid "Open a data project adding the URIs given on the command line"
 msgstr ""
 
-#: src/brasero-app.c:2450
+#: src/brasero-app.c:2513
 msgid "Copy a disc"
 msgstr "დისკის კოპირება"
 
-#: src/brasero-app.c:2451 src/brasero-app.c:2481 src/brasero-app.c:2487
+#: src/brasero-app.c:2514 src/brasero-app.c:2544 src/brasero-app.c:2550
 msgid "PATH TO DEVICE"
 msgstr "მოწყობილობის ბილიკი"
 
-#: src/brasero-app.c:2456
+#: src/brasero-app.c:2519
 msgid "Cover to use"
 msgstr "ყდა"
 
-#: src/brasero-app.c:2457
+#: src/brasero-app.c:2520
 msgid "PATH TO COVER"
 msgstr "ყდის ფაილი"
 
-#: src/brasero-app.c:2462
+#: src/brasero-app.c:2525
 msgid "Open a video project adding the URIs given on the command line"
 msgstr ""
 
-#: src/brasero-app.c:2468
+#: src/brasero-app.c:2531
 msgid "URI of an image file to burn (autodetected)"
 msgstr ""
 
-#: src/brasero-app.c:2469
+#: src/brasero-app.c:2532
 msgid "PATH TO IMAGE"
 msgstr "ბილიკი ასლამდე"
 
-#: src/brasero-app.c:2474
+#: src/brasero-app.c:2537
 msgid "Force Brasero to display the project selection page"
 msgstr ""
 
-#: src/brasero-app.c:2480
+#: src/brasero-app.c:2543
 msgid "Open the blank disc dialog"
 msgstr "დისკის დაცარიელების ფანჯრის გახსნა"
 
-#: src/brasero-app.c:2486
+#: src/brasero-app.c:2549
 msgid "Open the check disc dialog"
 msgstr "დისკის შემოწმების ფანჯრის გახსნა"
 
-#: src/brasero-app.c:2492
+#: src/brasero-app.c:2555
 msgid "Burn the contents of the burn:// URI"
 msgstr "Burn:// URI-ის შემცველობის ამოწვა"
 
-#: src/brasero-app.c:2498
+#: src/brasero-app.c:2561
 msgid "Start burning immediately."
 msgstr "ამოწვის ახლავე დაწყება."
 
-#: src/brasero-app.c:2504
+#: src/brasero-app.c:2567
 msgid "Don't connect to an already-running instance"
 msgstr ""
 
-#: src/brasero-app.c:2510
+#: src/brasero-app.c:2573
 msgid ""
 "Burn the specified project and remove it.\n"
 "This option is mainly useful for integration with other applications."
 msgstr ""
 
-#: src/brasero-app.c:2511
+#: src/brasero-app.c:2574
 msgid "PATH"
 msgstr "PATH"
 
@@ -3475,19 +3533,19 @@ msgstr "PATH"
 #. * brasero will be set to be always on top of the window identified by
 #. * xid. In other words, the window with the given xid will become brasero
 #. * parent as if brasero was a dialog for the parent application
-#: src/brasero-app.c:2521
+#: src/brasero-app.c:2584
 msgid "The XID of the parent window"
 msgstr ""
 
-#: src/brasero-app.c:2575
+#: src/brasero-app.c:2638
 msgid "Incompatible command line options used."
 msgstr "CLI-ის მითითებული პარამეტრები შეუთავსებელია."
 
-#: src/brasero-app.c:2576
+#: src/brasero-app.c:2639
 msgid "Only one option can be given at a time"
 msgstr "დროის ერთი მონაკვეთში მხოლოდ ერთი პარამეტრის მითითება შეიძლება"
 
-#: src/brasero-app.c:2833
+#: src/brasero-app.c:2896
 msgid "[URI] [URI] …"
 msgstr "[URI] [URI] …"
 
@@ -3847,13 +3905,20 @@ msgstr "_გამოღება"
 msgid "Eject Disc"
 msgstr "დისკის გამოღება"
 
-#: src/brasero-file-chooser.c:264 src/brasero-project.c:2231
+#: src/brasero-file-chooser.c:264 src/brasero-project.c:2223
 msgid "Audio files"
 msgstr "აუდიო ფაილები"
 
-#: src/brasero-file-chooser.c:272 src/brasero-project.c:2240
+#: src/brasero-file-chooser.c:272 src/brasero-project.c:2232
 msgid "Movies"
 msgstr "ფილმები"
+
+#. Translators: this is an image, a picture, not a "Disc Image"
+#: src/brasero-file-chooser.c:282 src/brasero-project.c:2243
+#: src/brasero-project-name.c:166
+msgctxt "picture"
+msgid "Image files"
+msgstr "ასლის ფაილები"
 
 #: src/brasero-file-filtered.c:73 src/brasero-file-filtered.c:78
 msgid "No file filtered"
@@ -3960,7 +4025,7 @@ msgstr "წკაპი გვერდითი პანელის დას
 #: src/brasero-multi-song-props.c:103 src/brasero-multi-song-props.c:121
 #: src/brasero-multi-song-props.c:137 src/brasero-multi-song-props.c:157
 #: src/brasero-multi-song-props.c:170 src/brasero-multi-song-props.c:246
-#: src/brasero-multi-song-props.c:267 src/brasero-multi-song-props.c:288
+#: src/brasero-multi-song-props.c:268 src/brasero-multi-song-props.c:289
 #: src/brasero-rename.c:85 src/brasero-rename.c:316
 msgid "<Keep current values>"
 msgstr ""
@@ -3969,9 +4034,9 @@ msgstr ""
 msgid "Remove silences"
 msgstr "სიჩუმის მოცილება"
 
-#: src/brasero-multi-song-props.c:208 src/brasero-multi-song-props.c:249
-#: src/brasero-multi-song-props.c:270 src/brasero-song-properties.c:196
-#: src/brasero-song-properties.c:208 src/brasero-song-properties.c:220
+#: src/brasero-multi-song-props.c:208 src/brasero-multi-song-props.c:250
+#: src/brasero-multi-song-props.c:271 src/brasero-song-properties.c:197
+#: src/brasero-song-properties.c:209 src/brasero-song-properties.c:221
 msgid ""
 "This information will be written to the disc using CD-Text technology. It "
 "can be read and displayed by some audio CD players."
@@ -3985,27 +4050,27 @@ msgstr "სიმღერების სახელები"
 msgid "Additional song information"
 msgstr "სიმღერის დამატებითი ინფორმაცია"
 
-#: src/brasero-multi-song-props.c:239 src/brasero-song-properties.c:198
+#: src/brasero-multi-song-props.c:239 src/brasero-song-properties.c:199
 msgid "Artist:"
 msgstr "შემსრულებელი:"
 
-#: src/brasero-multi-song-props.c:260 src/brasero-song-properties.c:210
+#: src/brasero-multi-song-props.c:261 src/brasero-song-properties.c:211
 msgid "Composer:"
 msgstr "კომპოზიტორი:"
 
-#: src/brasero-multi-song-props.c:314 src/brasero-song-properties.c:256
+#: src/brasero-multi-song-props.c:315 src/brasero-song-properties.c:257
 msgid "Pause length:"
 msgstr "პაუზის სიგრძე:"
 
-#: src/brasero-multi-song-props.c:325 src/brasero-song-properties.c:265
+#: src/brasero-multi-song-props.c:326 src/brasero-song-properties.c:266
 msgid "Gives the length of the pause that should follow the track"
 msgstr ""
 
-#: src/brasero-multi-song-props.c:339 src/brasero-song-properties.c:293
+#: src/brasero-multi-song-props.c:340 src/brasero-song-properties.c:294
 msgid "_Apply"
 msgstr "გ_ადატარება"
 
-#: src/brasero-multi-song-props.c:342 src/brasero-song-properties.c:296
+#: src/brasero-multi-song-props.c:343 src/brasero-song-properties.c:297
 msgid "Song Information"
 msgstr "სიმღერის ინფორმაცია"
 
@@ -4035,12 +4100,12 @@ msgstr[0] "%d სიმღერა"
 msgid "Select Playlist"
 msgstr "აირჩიეთ დასაკრავი სია"
 
-#: src/brasero-playlist.c:729 src/brasero-project.c:2207
-#: src/brasero-project.c:2388
+#: src/brasero-playlist.c:729 src/brasero-project.c:2199
+#: src/brasero-project.c:2380
 msgid "_Add"
 msgstr "დ_ამატება"
 
-#: src/brasero-playlist.c:741 src/brasero-project.c:2393
+#: src/brasero-playlist.c:741 src/brasero-project.c:2385
 #: src/brasero-split-dialog.c:1240
 msgid "_Remove"
 msgstr "_წაშლა"
@@ -4125,7 +4190,7 @@ msgid "_Remove Files"
 msgstr "ფაილების _წაშლა"
 
 #. Translators: "empty" is a verb here
-#: src/brasero-project.c:222 src/brasero-project.c:2317
+#: src/brasero-project.c:222 src/brasero-project.c:2309
 msgid "E_mpty Project"
 msgstr "პროექტის _გასუფთავება"
 
@@ -4133,7 +4198,7 @@ msgstr "პროექტის _გასუფთავება"
 msgid "Remove all files from the project"
 msgstr "პროექტიდან ყველა ფაილის წაშლა"
 
-#: src/brasero-project.c:226 src/brasero-project.c:1075
+#: src/brasero-project.c:226 src/brasero-project.c:1072
 msgid "_Burn…"
 msgstr "_ამოწვა…"
 
@@ -4170,57 +4235,57 @@ msgid ""
 "Note: This option might cause failure."
 msgstr ""
 
-#: src/brasero-project.c:1085
+#: src/brasero-project.c:1082
 msgid "Start to burn the contents of the selection"
 msgstr ""
 
-#: src/brasero-project.c:1253
+#: src/brasero-project.c:1242
 msgid "Please add songs to the project."
 msgstr "პროექტში საჭიროა სიმღერების დამატება."
 
-#: src/brasero-project.c:1898 src/brasero-project.c:1931
+#: src/brasero-project.c:1890 src/brasero-project.c:1923
 msgid "Do you really want to create a new project and discard the current one?"
 msgstr ""
 
-#: src/brasero-project.c:1903
+#: src/brasero-project.c:1895
 msgid "If you choose to create a new empty project, all changes will be lost."
 msgstr ""
 
-#: src/brasero-project.c:1906
+#: src/brasero-project.c:1898
 msgid "_Discard Changes"
 msgstr "_ცვლილებების გაუქმება"
 
-#: src/brasero-project.c:1913
+#: src/brasero-project.c:1905
 msgid "Do you want to discard the file selection or add it to the new project?"
 msgstr ""
 
-#: src/brasero-project.c:1918 src/brasero-project.c:1936
+#: src/brasero-project.c:1910 src/brasero-project.c:1928
 msgid ""
 "If you choose to create a new empty project, the file selection will be "
 "discarded."
 msgstr ""
 
-#: src/brasero-project.c:1920
+#: src/brasero-project.c:1912
 msgid "_Discard File Selection"
 msgstr "ფაილების მონიშვნის მოცლება"
 
-#: src/brasero-project.c:1924
+#: src/brasero-project.c:1916
 msgid "_Keep File Selection"
 msgstr "ფაილების მონიშვნის დატოვება"
 
-#: src/brasero-project.c:1938
+#: src/brasero-project.c:1930
 msgid "_Discard Project"
 msgstr "პროექტის გადაგდება"
 
-#: src/brasero-project.c:2189
+#: src/brasero-project.c:2181
 msgid "Select Files"
 msgstr "მონიშნეთ ფაილები"
 
-#: src/brasero-project.c:2306
+#: src/brasero-project.c:2298
 msgid "Do you really want to empty the current project?"
 msgstr ""
 
-#: src/brasero-project.c:2311
+#: src/brasero-project.c:2303
 msgid ""
 "Emptying a project will remove all files already added. All the work will be "
 "lost. Note that files will not be deleted from their own location, just no "
@@ -4228,65 +4293,65 @@ msgid ""
 msgstr ""
 
 #. Translators: %s is the name of the project
-#: src/brasero-project.c:2460
+#: src/brasero-project.c:2452
 #, c-format
 msgid "Brasero — %s (Data Disc)"
 msgstr "Brasero — %s (მონაცემების დისკი)"
 
 #. Translators: %s is the name of the project
-#: src/brasero-project.c:2463
+#: src/brasero-project.c:2455
 #, c-format
 msgid "Brasero — %s (Audio Disc)"
 msgstr "Brasero — %s (აუდიო დისკი)"
 
 #. Translators: %s is the name of the project
-#: src/brasero-project.c:2466
+#: src/brasero-project.c:2458
 #, c-format
 msgid "Brasero — %s (Video Disc)"
 msgstr "Brasero — %s (ვიდეო დისკი)"
 
-#: src/brasero-project.c:2638 src/brasero-project.c:2942
+#: src/brasero-project.c:2630 src/brasero-project.c:2934
 msgid "Your project has not been saved."
 msgstr ""
 
-#: src/brasero-project.c:2652
+#: src/brasero-project.c:2644
 msgid "Save the changes of current project before closing?"
 msgstr ""
 
-#: src/brasero-project.c:2657 src/brasero-project.c:2947
+#: src/brasero-project.c:2649 src/brasero-project.c:2939
 msgid "If you don't save, changes will be permanently lost."
 msgstr "თუ არ შეინახავთ, ცვლილებები სამუდამოდ დაიკარგება."
 
-#: src/brasero-project.c:2661 src/brasero-project.c:2667
-#: src/brasero-project.c:2950
+#: src/brasero-project.c:2653 src/brasero-project.c:2659
+#: src/brasero-project.c:2942
 msgid "Cl_ose Without Saving"
 msgstr ""
 
-#: src/brasero-project.c:2748
+#: src/brasero-project.c:2740
 msgid "Save Current Project"
 msgstr ""
 
-#: src/brasero-project.c:2766
+#: src/brasero-project.c:2758
 msgid "Save project as a Brasero audio project"
 msgstr ""
 
-#: src/brasero-project.c:2767
+#: src/brasero-project.c:2759
 msgid "Save project as a plain text list"
 msgstr ""
 
-#: src/brasero-project.c:2770
+#: src/brasero-project.c:2762
 msgid "Save project as a PLS playlist"
 msgstr ""
 
-#: src/brasero-project.c:2771
+#: src/brasero-project.c:2763
 msgid "Save project as an M3U playlist"
 msgstr ""
 
-#: src/brasero-project.c:2772
+#: src/brasero-project.c:2764
 msgid "Save project as an XSPF playlist"
 msgstr ""
 
-#: src/brasero-project.c:2773
+#: src/brasero-project.c:2765
 msgid "Save project as an iriver playlist"
 msgstr ""
 
@@ -4447,6 +4512,10 @@ msgctxt "picture"
 msgid "Please select another image."
 msgstr "აირჩიეთ სხვა ასლი."
 
+#: src/brasero-project-name.c:152
+msgid "Medium Icon"
+msgstr "საშუალო ხატულა"
+
 #. NOTE to translators: the final string must not be over
 #. * 32 _bytes_.
 #. * The %s is the date
@@ -4519,11 +4588,11 @@ msgstr ""
 msgid "No recently used project"
 msgstr "ახლახანს გამოყენებული პროექტების გარეშე"
 
-#: src/brasero-project-type-chooser.c:495
+#: src/brasero-project-type-chooser.c:493
 msgid "Create a new project:"
 msgstr "ახალი პროექტის შექმნა:"
 
-#: src/brasero-project-type-chooser.c:542
+#: src/brasero-project-type-chooser.c:528
 msgid "Recent projects:"
 msgstr "ახლახანს გახსნილი პროექტები:"
 
@@ -4606,19 +4675,19 @@ msgstr "დაკვრის დაწყება და გაჩერებ
 msgid "Title:"
 msgstr "სათაური:"
 
-#: src/brasero-song-properties.c:244
+#: src/brasero-song-properties.c:245
 msgid "Song start:"
 msgstr "სიმღერის დასაწყისი:"
 
-#: src/brasero-song-properties.c:250
+#: src/brasero-song-properties.c:251
 msgid "Song end:"
 msgstr "სიმღერის დასასრული:"
 
-#: src/brasero-song-properties.c:267
+#: src/brasero-song-properties.c:268
 msgid "Track length:"
 msgstr "ტრეკის სიგრძე:"
 
-#: src/brasero-song-properties.c:377
+#: src/brasero-song-properties.c:378
 #, c-format
 msgid "Song information for track %02i"
 msgstr ""
@@ -4813,6 +4882,18 @@ msgstr ""
 #: src/brasero-video-disc.c:423
 msgid "Please only add files with video content"
 msgstr ""
+
+#~ msgid "CD/DVD Creator"
+#~ msgstr "CD/DVD-ების შემქმნელი"
+
+#~ msgid "Create CDs and DVDs"
+#~ msgstr "CD/DVD-ების შექმნა"
+
+#~ msgid "Write contents to a CD or DVD"
+#~ msgstr "შემცველობის CD/DVD-ზე ჩაწერა"
+
+#~ msgid "Copy Disc"
+#~ msgstr "დისკის კოპირება"
 
 #~ msgid "Brasero Disc Burner"
 #~ msgstr "Brasero - დისკების ამომწვავი"
