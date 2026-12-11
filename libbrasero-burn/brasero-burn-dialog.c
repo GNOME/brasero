@@ -1315,9 +1315,6 @@ brasero_burn_dialog_dummy_success_cb (BraseroBurn       *burn,
   button = gtk_dialog_add_button (GTK_DIALOG (message),
                                   _("Burn _Now"),
                                   GTK_RESPONSE_OK);
-  gtk_button_set_image (GTK_BUTTON (button),
-                        gtk_image_new_from_icon_name ("media-optical-burn",
-                                                      GTK_ICON_SIZE_BUTTON));
   id = g_timeout_add_seconds (10,
                               brasero_burn_dialog_dummy_success_timeout,
                               message);

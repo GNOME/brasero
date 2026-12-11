@@ -479,7 +479,6 @@ brasero_project_type_chooser_init (BraseroProjectTypeChooser *obj)
   GtkWidget *label;
   GtkWidget *vbox;
   GtkWidget *clear_btn;
-  GtkWidget *clear_img;
   GtkWidget *action_bar;
   gchar *string;
   int nb_items;
@@ -565,9 +564,6 @@ brasero_project_type_chooser_init (BraseroProjectTypeChooser *obj)
   gtk_widget_set_margin_bottom (clear_btn, 2);
   gtk_widget_set_margin_end (clear_btn, 6);
   gtk_widget_set_margin_top (clear_btn, 2);
-
-  clear_img = gtk_image_new_from_icon_name ("edit-clear", GTK_ICON_SIZE_BUTTON);
-  gtk_button_set_image (GTK_BUTTON (clear_btn), clear_img);
 
   g_signal_connect (clear_btn,
                     "clicked",

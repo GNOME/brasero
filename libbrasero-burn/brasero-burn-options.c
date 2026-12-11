@@ -289,7 +289,6 @@ brasero_burn_options_setup_buttons (BraseroBurnOptions *self)
   BraseroTrackType *type;
   gchar *label_m = "";
   gchar *label;
-  gchar *icon;
 
   priv = brasero_burn_options_get_instance_private (self);
 
@@ -298,17 +297,14 @@ brasero_burn_options_setup_buttons (BraseroBurnOptions *self)
   brasero_burn_session_get_input_type (BRASERO_BURN_SESSION (priv->session), type);
   if (brasero_burn_session_is_dest_file (BRASERO_BURN_SESSION (priv->session))) {
     label = _("Create _Image");
-    icon = "iso-image-new";
   } else if (brasero_track_type_get_has_medium (type)) {
     /* Translators: This is a verb, an action */
     label = _("_Copy");
-    icon = "media-optical-copy";
 
     label_m = _("Make _Several Copies");
   } else {
     /* Translators: This is a verb, an action */
     label = _("_Burn");
-    icon = "media-optical-burn";
 
     label_m = _("Burn _Several Copies");
   }
@@ -331,8 +327,6 @@ brasero_burn_options_setup_buttons (BraseroBurnOptions *self)
     priv->burn = gtk_dialog_add_button (GTK_DIALOG (self),
                                         label,
                                         GTK_RESPONSE_OK);
-
-  gtk_button_set_image (GTK_BUTTON (priv->burn), gtk_image_new_from_icon_name (icon, GTK_ICON_SIZE_BUTTON));
 
   gtk_widget_set_sensitive (priv->burn, priv->is_valid);
   gtk_widget_set_sensitive (priv->burn_multi, priv->is_valid);

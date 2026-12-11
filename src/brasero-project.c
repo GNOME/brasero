@@ -1570,7 +1570,6 @@ brasero_project_image_properties (BraseroProject *project)
   button = gtk_dialog_add_button (GTK_DIALOG (dialog),
                                   _("Create _Image"),
                                   GTK_RESPONSE_OK);
-  gtk_button_set_image (GTK_BUTTON (button), gtk_image_new_from_icon_name ("iso-image-new", GTK_ICON_SIZE_BUTTON));
 
   brasero_image_properties_set_session (BRASERO_IMAGE_PROPERTIES (dialog), priv->session);
 
