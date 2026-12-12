@@ -19,8 +19,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: brasero\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/brasero/-/work_items\n"
-"POT-Creation-Date: 2026-12-05 19:34+0000\n"
-"PO-Revision-Date: 2026-12-06 14:00-0300\n"
+"POT-Creation-Date: 2026-12-07 05:43+0000\n"
+"PO-Revision-Date: 2026-12-12 06:22-0300\n"
 "Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
@@ -372,6 +372,7 @@ msgstr "Gravando CD/DVD"
 #: plugins/cdrtools/burn-readcd.c:111 plugins/growisofs/burn-dvd-rw-format.c:84
 #: plugins/growisofs/burn-growisofs.c:189
 #: plugins/libburnia/burn-libburn-common.c:186
+#: plugins/libburnia/burn-libburn-read.c:238
 #, c-format
 msgid "The drive is busy"
 msgstr "A unidade está ocupada"
@@ -489,13 +490,14 @@ msgstr "Não foi possível localizar um formato para a imagem temporária"
 #: libbrasero-burn/burn-job.c:1214 libbrasero-burn/burn-job.c:1222
 #: libbrasero-burn/burn-mkisofs-base.c:302
 #: libbrasero-burn/burn-plugin-manager.c:58
-#: nautilus/nautilus-burn-extension.c:224 plugins/cdrkit/burn-genisoimage.c:365
-#: plugins/cdrkit/burn-readom.c:126 plugins/cdrkit/burn-readom.c:361
-#: plugins/cdrkit/burn-wodim.c:715 plugins/cdrkit/burn-wodim.c:827
-#: plugins/cdrkit/burn-wodim.c:842 plugins/cdrtools/burn-cdrecord.c:818
-#: plugins/cdrtools/burn-cdrecord.c:833 plugins/cdrtools/burn-mkisofs.c:364
-#: plugins/cdrtools/burn-readcd.c:128 plugins/cdrtools/burn-readcd.c:372
-#: src/brasero-app.c:817
+#: plugins/cdrkit/burn-genisoimage.c:365 plugins/cdrkit/burn-readom.c:126
+#: plugins/cdrkit/burn-readom.c:361 plugins/cdrkit/burn-wodim.c:715
+#: plugins/cdrkit/burn-wodim.c:827 plugins/cdrkit/burn-wodim.c:842
+#: plugins/cdrtools/burn-cdrecord.c:818 plugins/cdrtools/burn-cdrecord.c:833
+#: plugins/cdrtools/burn-mkisofs.c:364 plugins/cdrtools/burn-readcd.c:128
+#: plugins/cdrtools/burn-readcd.c:372 plugins/libburnia/burn-libburn-read.c:101
+#: plugins/libburnia/burn-libburn-read.c:125
+#: plugins/libburnia/burn-libburn-read.c:391 src/brasero-app.c:875
 #, c-format
 msgid "An internal error occurred"
 msgstr "Ocorreu um erro interno"
@@ -844,16 +846,16 @@ msgstr "_Manter a localização atual"
 #: libbrasero-burn/brasero-src-image.c:422
 #: libbrasero-burn/brasero-status-dialog.c:423
 #: libbrasero-burn/brasero-tool-dialog.c:216
-#: libbrasero-burn/brasero-tool-dialog.c:410 nautilus/nautilus-burn-bar.c:244
-#: src/brasero-audio-disc.c:779 src/brasero-data-disc.c:1912
-#: src/brasero-eject-dialog.c:184 src/brasero-multi-song-props.c:339
-#: src/brasero-playlist.c:611 src/brasero-project.c:1487
-#: src/brasero-project.c:1567 src/brasero-project.c:2184
-#: src/brasero-project.c:2654 src/brasero-project.c:2743
-#: src/brasero-project.c:2943 src/brasero-project-manager.c:751
-#: src/brasero-project-name.c:155 src/brasero-song-properties.c:293
-#: src/brasero-split-dialog.c:175 src/brasero-split-dialog.c:957
-#: src/brasero-split-dialog.c:1045 src/brasero-video-disc.c:376
+#: libbrasero-burn/brasero-tool-dialog.c:410 src/brasero-audio-disc.c:779
+#: src/brasero-data-disc.c:1912 src/brasero-eject-dialog.c:184
+#: src/brasero-multi-song-props.c:339 src/brasero-playlist.c:611
+#: src/brasero-project.c:1487 src/brasero-project.c:1567
+#: src/brasero-project.c:2184 src/brasero-project.c:2654
+#: src/brasero-project.c:2743 src/brasero-project.c:2943
+#: src/brasero-project-manager.c:751 src/brasero-project-name.c:155
+#: src/brasero-song-properties.c:293 src/brasero-split-dialog.c:175
+#: src/brasero-split-dialog.c:957 src/brasero-split-dialog.c:1045
+#: src/brasero-video-disc.c:376
 msgid "_Cancel"
 msgstr "C_ancelar"
 
@@ -1031,7 +1033,7 @@ msgid "The file integrity check could not be performed."
 msgstr "Não foi possível verificar a integridade dos arquivos."
 
 #: libbrasero-burn/brasero-burn-dialog.c:1683
-#: libbrasero-burn/brasero-burn-dialog.c:1698 src/brasero-app.c:647
+#: libbrasero-burn/brasero-burn-dialog.c:1698 src/brasero-app.c:705
 msgid "Error while burning."
 msgstr "Erro ao gravar."
 
@@ -1202,15 +1204,13 @@ msgid "This is not supported by the current active burning backend."
 msgstr "Isto não tem suporte pelo backend gravador ativo."
 
 #: libbrasero-burn/brasero-burn-options.c:468
-#: nautilus/nautilus-burn-extension.c:245
 msgid "Please add files."
 msgstr "Por favor, adicione os arquivos."
 
 #: libbrasero-burn/brasero-burn-options.c:469
 #: libbrasero-burn/brasero-track-data.c:673
 #: libbrasero-burn/brasero-track-data-cfg.c:2399
-#: libbrasero-burn/brasero-track-stream.c:400
-#: nautilus/nautilus-burn-extension.c:246 src/brasero-project.c:1252
+#: libbrasero-burn/brasero-track-stream.c:400 src/brasero-project.c:1252
 #, c-format
 msgid "There are no files to write to disc"
 msgstr "Nenhum arquivo para gravar no disco"
@@ -1481,8 +1481,7 @@ msgstr ""
 "(tamanho acima de 2 GiB).\n"
 "Isto pode ser um problema ao gravar DVDs ou imagens maiores."
 
-#: libbrasero-burn/brasero-drive-properties.c:367
-#: nautilus/nautilus-burn-bar.c:245 src/brasero-playlist.c:612
+#: libbrasero-burn/brasero-drive-properties.c:367 src/brasero-playlist.c:612
 #: src/brasero-project-name.c:156 src/brasero-split-dialog.c:1046
 msgid "_OK"
 msgstr "_OK"
@@ -1710,9 +1709,8 @@ msgstr "Selecionar imagem de disco"
 msgid "_Open"
 msgstr "_Abrir"
 
-#: libbrasero-burn/brasero-src-image.c:446 nautilus/nautilus-burn-bar.c:249
-#: src/brasero-file-chooser.c:257 src/brasero-project.c:2218
-#: src/brasero-project-name.c:160
+#: libbrasero-burn/brasero-src-image.c:446 src/brasero-file-chooser.c:257
+#: src/brasero-project.c:2218 src/brasero-project-name.c:160
 msgid "All files"
 msgstr "Todos os arquivos"
 
@@ -1887,7 +1885,7 @@ msgstr "Não foi possível executar a operação."
 #: plugins/cdrkit/burn-wodim.c:417 plugins/cdrtools/burn-cdrecord.c:149
 #: plugins/cdrtools/burn-cdrecord.c:397
 #: plugins/growisofs/burn-dvd-rw-format.c:78
-#: plugins/libburnia/burn-libburn.c:761
+#: plugins/libburnia/burn-libburn.c:762
 #, c-format
 msgid "The disc is not supported"
 msgstr "Não há suporte ao disco"
@@ -1950,7 +1948,7 @@ msgid "\"%s\" is a recursive symbolic link."
 msgstr "\"%s\" é um link simbólico recursivo."
 
 #. Translators: %s is the path of a drive
-#: libbrasero-burn/brasero-track-data-cfg.c:2546 src/brasero-app.c:2402
+#: libbrasero-burn/brasero-track-data-cfg.c:2546 src/brasero-app.c:2460
 #, c-format
 msgid "\"%s\" cannot be found."
 msgstr "\"%s\" não pôde ser localizado."
@@ -2172,7 +2170,7 @@ msgstr "Não foi especificado um caminho para a imagem de saída"
 #. Translators: %s is the error returned by libburn
 #. Translators: the %s is the error message from errno
 #: libbrasero-burn/burn-job.c:762 plugins/cdrtools/burn-cdrecord.c:693
-#: plugins/libburnia/burn-libburn.c:879 plugins/transcode/burn-transcode.c:788
+#: plugins/libburnia/burn-libburn.c:881 plugins/transcode/burn-transcode.c:788
 #, c-format
 msgid "An internal error occurred (%s)"
 msgstr "Ocorreu um erro interno (%s)"
@@ -2180,7 +2178,7 @@ msgstr "Ocorreu um erro interno (%s)"
 #: libbrasero-burn/burn-mkisofs-base.c:153
 #: libbrasero-burn/burn-mkisofs-base.c:494
 #: plugins/checksum/burn-checksum-image.c:289
-#: plugins/growisofs/burn-growisofs.c:516 plugins/libburnia/burn-libisofs.c:708
+#: plugins/growisofs/burn-growisofs.c:516 plugins/libburnia/burn-libisofs.c:713
 #, c-format
 msgid "The file is not stored locally"
 msgstr "O arquivo não está armazenado localmente"
@@ -2451,8 +2449,7 @@ msgstr "Disco de áudio (%s)"
 #. NOTE to translators: the final string must not be over
 #. * 32 _bytes_ otherwise it gets truncated.
 #. * The %s is the date
-#: libbrasero-media/brasero-volume.c:414 nautilus/nautilus-burn-bar.c:130
-#: src/brasero-project-name.c:253
+#: libbrasero-media/brasero-volume.c:414 src/brasero-project-name.c:253
 #, c-format
 msgid "Data disc (%s)"
 msgstr "Disco de dados (%s)"
@@ -2755,87 +2752,120 @@ msgstr "Exibe as opções para a biblioteca de utilitários do Brasero"
 msgid "Pick a Color"
 msgstr "Escolha uma cor"
 
-#: nautilus/brasero-nautilus.desktop.in:2
-#: nautilus/nautilus-burn-extension.c:288
-msgid "CD/DVD Creator"
-msgstr "Criador de CD e DVD"
+#  Dica de ferramenta no brasero-project-manager.c e no main.c
+#: nautilus/nautilus-burn-extension.c:90 nautilus/nautilus-burn-extension.c:127
+msgid "Optical Disc"
+msgstr "Disco óptico"
 
-#: nautilus/brasero-nautilus.desktop.in:3
-msgid "Create CDs and DVDs"
-msgstr "Criar CDs e DVDs"
-
-#: nautilus/nautilus-burn-bar.c:241 src/brasero-project-name.c:152
-msgid "Medium Icon"
-msgstr "Ícone de mídia"
-
-#. Translators: this is an image, a picture, not a "Disc Image"
-#: nautilus/nautilus-burn-bar.c:255 src/brasero-file-chooser.c:282
-#: src/brasero-project.c:2243 src/brasero-project-name.c:166
-msgctxt "picture"
-msgid "Image files"
-msgstr "Arquivos de imagem"
-
-#. Translators: this is the name of the plugin
-#. * which will be translated only when it needs
-#. * displaying.
-#: nautilus/nautilus-burn-bar.c:368 plugins/local-track/burn-uri.c:739
-msgid "CD/DVD Creator Folder"
-msgstr "Criador de Folder de CD/DVD"
-
-#: nautilus/nautilus-burn-bar.c:380
-msgid "Disc Name:"
-msgstr "Nome do disco:"
-
-#. Translators: be careful, anything longer than the English will likely
-#. * not fit on small Nautilus windows
-#: nautilus/nautilus-burn-bar.c:419
-msgid "Drag or copy files below to write them to disc"
-msgstr "Arrastar e copiar os arquivos abaixo para escrevê-los no disco"
-
-#: nautilus/nautilus-burn-bar.c:435 nautilus/nautilus-burn-extension.c:330
-msgid "Write to Disc"
-msgstr "Escrever no disco"
-
-#: nautilus/nautilus-burn-bar.c:454 nautilus/nautilus-burn-extension.c:735
-msgid "Write contents to a CD or DVD"
-msgstr "Escrever o conteúdo em um CD ou DVD"
-
-#: nautilus/nautilus-burn-extension.c:377
-msgid "Copy Disc"
-msgstr "Copiar disco"
-
-#: nautilus/nautilus-burn-extension.c:579
-#: nautilus/nautilus-burn-extension.c:734
-msgid "_Write to Disc…"
-msgstr "_Escrever no disco…"
-
-#: nautilus/nautilus-burn-extension.c:580
-msgid "Write disc image to a CD or DVD"
-msgstr "Grava a imagem do disco em um CD ou DVD"
-
-#: nautilus/nautilus-burn-extension.c:653
+#: nautilus/nautilus-burn-extension.c:473
 msgid "_Copy Disc…"
 msgstr "_Copiar disco…"
 
-#: nautilus/nautilus-burn-extension.c:654
+#: nautilus/nautilus-burn-extension.c:474
 msgid "Create a copy of this CD or DVD"
 msgstr "Cria uma cópia deste CD ou DVD"
 
-#: nautilus/nautilus-burn-extension.c:667
+#: nautilus/nautilus-burn-extension.c:483
 msgid "_Blank Disc…"
 msgstr "_Apagar disco…"
 
-#: nautilus/nautilus-burn-extension.c:668
+#: nautilus/nautilus-burn-extension.c:484
 msgid "Blank this CD or DVD"
 msgstr "Apaga este CD ou DVD"
 
-#: nautilus/nautilus-burn-extension.c:684
+#: nautilus/nautilus-burn-extension.c:494
 msgid "_Check Disc…"
 msgstr "_Verificar integridade…"
 
-#: nautilus/nautilus-burn-extension.c:685
+#: nautilus/nautilus-burn-extension.c:495
 msgid "Check the data integrity on this CD or DVD"
 msgstr "Verifica a integridade dos dados neste CD ou DVD"
+
+#: nautilus/nautilus-burn-extension.c:514
+#: nautilus/nautilus-burn-extension.c:617
+msgid "_Write to Disc…"
+msgstr "_Escrever no disco…"
+
+#: nautilus/nautilus-burn-extension.c:515
+msgid "Write disc image to a CD or DVD"
+msgstr "Grava a imagem do disco em um CD ou DVD"
+
+#: nautilus/nautilus-burn-extension.c:576
+msgid "_Write to Disc"
+msgstr "_Escrever no disco"
+
+#: nautilus/nautilus-burn-extension.c:577
+#: nautilus/nautilus-burn-extension.c:618
+msgid "Write selected files to a CD or DVD"
+msgstr "Gravar os arquivos selecionados num CD ou DVD"
+
+#: nautilus/nautilus-burn-extension.c:584
+msgid "_Audio Disc…"
+msgstr "_Disco de áudio…"
+
+#: nautilus/nautilus-burn-extension.c:585
+msgid "Create an audio CD from the selected files"
+msgstr "Criar um CD de áudio dos arquivos selecionados"
+
+#: nautilus/nautilus-burn-extension.c:595
+msgid "_Video Disc…"
+msgstr "_Disco de vídeo…"
+
+#: nautilus/nautilus-burn-extension.c:596
+msgid "Create a video DVD or SVCD from the selected files"
+msgstr "Criar um DVD de vídeo ou um SVCD dos arquivos selecionados"
+
+#: nautilus/nautilus-burn-extension.c:605
+msgid "_Data Disc…"
+msgstr "_Disco de dados…"
+
+#: nautilus/nautilus-burn-extension.c:606
+msgid "Write selected files to a data CD or DVD"
+msgstr "Gravar os arquivos selecionados num CD ou DVD de dados"
+
+#: nautilus/nautilus-burn-extension.c:678
+msgid "Media Type"
+msgstr "Tipo de mídia"
+
+#: nautilus/nautilus-burn-extension.c:682
+msgid "Blank (Rewritable)"
+msgstr "Em branco (Regravável)"
+
+#: nautilus/nautilus-burn-extension.c:682
+msgid "Blank"
+msgstr "Em branco"
+
+#: nautilus/nautilus-burn-extension.c:684
+msgid "Rewritable"
+msgstr "Regravável"
+
+#: nautilus/nautilus-burn-extension.c:684
+msgid "Read-only"
+msgstr "Somente leitura"
+
+#: nautilus/nautilus-burn-extension.c:686
+msgid "Status"
+msgstr "Estado"
+
+#: nautilus/nautilus-burn-extension.c:687
+msgid "Device"
+msgstr "Dispositivo"
+
+#: nautilus/nautilus-burn-extension.c:692
+msgid "Data Tracks"
+msgstr "Trilha de dados"
+
+#: nautilus/nautilus-burn-extension.c:697
+msgid "Audio Tracks"
+msgstr "Trilhas de áudio"
+
+#: nautilus/nautilus-burn-extension.c:702
+msgid "Sessions"
+msgstr "Seções"
+
+#: nautilus/nautilus-burn-extension.c:706
+msgid "Disc Information"
+msgstr "Informação do disco"
 
 #: plugins/audio2cue/burn-audio2cue.c:191
 #: plugins/checksum/burn-checksum-image.c:129
@@ -2847,8 +2877,10 @@ msgstr "Não foi possível ler os dados (%s)"
 #: plugins/checksum/burn-checksum-files.c:197
 #: plugins/checksum/burn-checksum-files.c:220
 #: plugins/checksum/burn-checksum-image.c:178 plugins/dvdcss/burn-dvdcss.c:215
-#: plugins/dvdcss/burn-dvdcss.c:494 plugins/libburnia/burn-libisofs.c:162
-#: plugins/libburnia/burn-libisofs.c:275
+#: plugins/dvdcss/burn-dvdcss.c:494 plugins/libburnia/burn-libburn-read.c:278
+#: plugins/libburnia/burn-libburn-read.c:398
+#: plugins/libburnia/burn-libburn-read.c:461
+#: plugins/libburnia/burn-libisofs.c:162 plugins/libburnia/burn-libisofs.c:275
 #, c-format
 msgid "Data could not be written (%s)"
 msgstr "Não foi possível escrever os dados (%s)"
@@ -2905,7 +2937,7 @@ msgid "cdrkit burning suite"
 msgstr "Suíte de gravação cdrkit"
 
 #: plugins/cdrkit/burn-genisoimage.c:125 plugins/cdrtools/burn-mkisofs.c:124
-#: plugins/growisofs/burn-growisofs.c:201 plugins/libburnia/burn-libisofs.c:521
+#: plugins/growisofs/burn-growisofs.c:201 plugins/libburnia/burn-libisofs.c:524
 #, c-format
 msgid "Last session import failed"
 msgstr "A importação da última sessão falhou"
@@ -2936,7 +2968,7 @@ msgid "There is no space left on the device"
 msgstr "Não há espaço disponível no dispositivo"
 
 #: plugins/cdrkit/burn-genisoimage.c:526 plugins/cdrtools/burn-mkisofs.c:526
-#: plugins/libburnia/burn-libisofs.c:1070
+#: plugins/libburnia/burn-libisofs.c:1075
 msgid "Creates disc images from a file selection"
 msgstr "Cria imagem de disco a partir de uma seleção de arquivos"
 
@@ -2954,7 +2986,7 @@ msgid "Copies any disc to a disc image"
 msgstr "Copia qualquer disco para uma imagem"
 
 #: plugins/cdrkit/burn-wodim.c:124 plugins/cdrtools/burn-cdrecord.c:124
-#: plugins/libburnia/burn-libburn.c:1016 plugins/libburnia/burn-libburn.c:1047
+#: plugins/libburnia/burn-libburn.c:1018 plugins/libburnia/burn-libburn.c:1049
 #, c-format
 msgid "An error occurred while writing to disc"
 msgstr "Ocorreu um erro ao gravar o disco"
@@ -3021,7 +3053,7 @@ msgstr "Preparando para copiar disco de áudio"
 msgid "Copy tracks from an audio CD with all associated information"
 msgstr "Copiar faixas de um CD de áudio com todas as informações associadas"
 
-#: plugins/cdrtools/burn-cdrecord.c:1178 plugins/libburnia/burn-libburn.c:1153
+#: plugins/cdrtools/burn-cdrecord.c:1178 plugins/libburnia/burn-libburn.c:1157
 msgid "Burns, blanks and formats CDs, DVDs and BDs"
 msgstr "Grava, apaga e formata CDs, DVDs e BDs"
 
@@ -3108,7 +3140,7 @@ msgstr "SHA256"
 #. Translators: first %s is the filename, second %s is the error
 #. * generated from errno
 #: plugins/checksum/burn-checksum-image.c:317
-#: plugins/libburnia/burn-libburn.c:839
+#: plugins/libburnia/burn-libburn.c:841
 #, c-format
 msgid "\"%s\" could not be opened (%s)"
 msgstr "Não foi possível abrir \"%s\" (%s)"
@@ -3194,17 +3226,20 @@ msgstr "Permitir uso de DAO"
 msgid "growisofs burning suite"
 msgstr "Suíte de gravação growisofs"
 
-#: plugins/libburnia/burn-libburn.c:370 plugins/libburnia/burn-libburn.c:378
+#: plugins/libburnia/burn-libburn.c:371 plugins/libburnia/burn-libburn.c:379
 #, c-format
 msgid "libburn track could not be created"
 msgstr "Não foi possível criar uma faixa libburn"
 
 #: plugins/libburnia/burn-libburn-common.c:158
+#: plugins/libburnia/burn-libburn-read.c:214
 #, c-format
 msgid "libburn library could not be initialized"
 msgstr "A biblioteca libburn não pôde ser inicializada"
 
 #: plugins/libburnia/burn-libburn-common.c:173
+#: plugins/libburnia/burn-libburn-read.c:206
+#: plugins/libburnia/burn-libburn-read.c:225
 #, c-format
 msgid "The drive address could not be retrieved"
 msgstr "O endereço da unidade não pôde ser recuperado"
@@ -3214,46 +3249,59 @@ msgstr "O endereço da unidade não pôde ser recuperado"
 msgid "Writing track %02i"
 msgstr "Gravando faixa %02i"
 
+#: plugins/libburnia/burn-libburn-read.c:450
+#, c-format
+msgid "An error occurred while reading the disc"
+msgstr "Ocorreu um erro ao ler o disco"
+
+#: plugins/libburnia/burn-libburn-read.c:602
+msgid "Libburn Disc Reader"
+msgstr "Leitor de disco Libburn"
+
+#: plugins/libburnia/burn-libburn-read.c:603
+msgid "Copies any disc to a disc image or stream"
+msgstr "Copia qualquer disco para uma imagem ou fluxo"
+
 #: plugins/libburnia/burn-libburnia.h:38
 msgid "libburnia burning suite"
 msgstr "Suíte de gravação libburnia"
 
 #: plugins/libburnia/burn-libisofs.c:224 plugins/libburnia/burn-libisofs.c:292
-#: plugins/libburnia/burn-libisofs.c:574
+#: plugins/libburnia/burn-libisofs.c:579
 #, c-format
 msgid "Volume could not be created"
 msgstr "Não foi possível criar volume"
 
-#: plugins/libburnia/burn-libisofs.c:346 plugins/libburnia/burn-libisofs.c:892
+#: plugins/libburnia/burn-libisofs.c:346 plugins/libburnia/burn-libisofs.c:897
 #, c-format
 msgid "libisofs could not be initialized."
 msgstr "Não foi possível iniciar a libisofs."
 
-#: plugins/libburnia/burn-libisofs.c:488
+#: plugins/libburnia/burn-libisofs.c:489
 #, c-format
 msgid "Read options could not be created"
 msgstr "Não foi possível criar opções de leitura"
 
 #  Não é continuação de frase alguma
 #. Translators: %s is the path
-#: plugins/libburnia/burn-libisofs.c:685
+#: plugins/libburnia/burn-libisofs.c:690
 #, c-format
 msgid "No parent could be found in the tree for the path \"%s\""
 msgstr "Nenhum pai foi localizado na árvore para o caminho \"%s\""
 
-#: plugins/libburnia/burn-libisofs.c:745 plugins/libburnia/burn-libisofs.c:810
+#: plugins/libburnia/burn-libisofs.c:750 plugins/libburnia/burn-libisofs.c:815
 #, c-format
 msgid "libisofs reported an error while creating directory \"%s\""
 msgstr "A libisofs relatou um erro ao criar o diretório \"%s\""
 
-#: plugins/libburnia/burn-libisofs.c:760
+#: plugins/libburnia/burn-libisofs.c:765
 #, c-format
 msgid ""
 "libisofs reported an error while adding contents to directory \"%s\" (%x)"
 msgstr ""
 "A libisofs relatou um erro ao adicionar conteúdo para o diretório \"%s\" (%x)"
 
-#: plugins/libburnia/burn-libisofs.c:782 plugins/libburnia/burn-libisofs.c:798
+#: plugins/libburnia/burn-libisofs.c:787 plugins/libburnia/burn-libisofs.c:803
 #, c-format
 msgid "libisofs reported an error while adding file at path \"%s\""
 msgstr "A libisofs relatou um erro ao adicionar arquivo no caminho \"%s\""
@@ -3284,6 +3332,13 @@ msgstr "Permite gravar arquivos não armazenados localmente"
 #, c-format
 msgid "Impossible to retrieve local file path"
 msgstr "Não foi possível recuperar o caminho do arquivo"
+
+#. Translators: this is the name of the plugin
+#. * which will be translated only when it needs
+#. * displaying.
+#: plugins/local-track/burn-uri.c:739
+msgid "CD/DVD Creator Folder"
+msgstr "Criador de Folder de CD/DVD"
 
 #: plugins/local-track/burn-uri.c:740
 msgid ""
@@ -3366,100 +3421,104 @@ msgstr ""
 msgid "Creates disc images suitable for SVCDs"
 msgstr "Cria uma imagem de disco compatível com SVCDs"
 
-#: src/brasero-app.c:124
+#: src/brasero-app.c:125
 msgid "_Project"
 msgstr "_Projeto"
 
-#: src/brasero-app.c:125
+#: src/brasero-app.c:126
 msgid "_View"
 msgstr "_Ver"
 
-#: src/brasero-app.c:126
+#: src/brasero-app.c:127
 msgid "_Edit"
 msgstr "_Editar"
 
-#: src/brasero-app.c:127
+#: src/brasero-app.c:128
 msgid "_Tools"
 msgstr "_Ferramentas"
 
-#: src/brasero-app.c:129
+#: src/brasero-app.c:130
 msgid "_Help"
 msgstr "A_juda"
 
-#: src/brasero-app.c:132
+#: src/brasero-app.c:133
 msgid "P_lugins"
 msgstr "Plug-i_ns"
 
-#: src/brasero-app.c:133
+#: src/brasero-app.c:134
 msgid "Choose plugins for Brasero"
 msgstr "Escolhe plug-ins para o Brasero"
 
-#: src/brasero-app.c:137
+#: src/brasero-app.c:138
 msgid "E_ject"
 msgstr "E_jetar"
 
-#: src/brasero-app.c:138
+#: src/brasero-app.c:139
 msgid "Eject a disc"
 msgstr "Ejeta um disco"
 
-#: src/brasero-app.c:142
+#: src/brasero-app.c:143
 msgid "_Blank…"
 msgstr "A_pagar…"
 
-#: src/brasero-app.c:143
+#: src/brasero-app.c:144
 msgid "Blank a disc"
 msgstr "Apaga um disco"
 
-#: src/brasero-app.c:147
+#: src/brasero-app.c:148
 msgid "_Check Integrity…"
 msgstr "_Verificar integridade…"
 
-#: src/brasero-app.c:148
+#: src/brasero-app.c:149
 msgid "Check data integrity of disc"
 msgstr "Verifica a integridade dos dados no disco"
 
-#: src/brasero-app.c:152
+#: src/brasero-app.c:153
 msgid "Clear _Recent Projects"
 msgstr "Limpar p_rojetos recentes"
 
-#: src/brasero-app.c:153
+#: src/brasero-app.c:154
 msgid "Clear the list of recently opened projects"
 msgstr "Limpar a lista dos projetos abertos recentemente"
 
-#: src/brasero-app.c:158
+#: src/brasero-app.c:159
 msgid "Quit Brasero"
 msgstr "Sai do Brasero"
 
-#: src/brasero-app.c:162
+#: src/brasero-app.c:163
 msgid "_Contents"
 msgstr "S_umário"
 
-#: src/brasero-app.c:162
+#: src/brasero-app.c:163
 msgid "Display help"
 msgstr "Exibe a ajuda"
 
-#: src/brasero-app.c:167
+#: src/brasero-app.c:168
 msgid "About"
 msgstr "Sobre"
 
-#: src/brasero-app.c:439 src/brasero-app.c:2254
+#: src/brasero-app.c:440 src/brasero-app.c:2312
 msgid "Disc Burner"
 msgstr "Gravador de Discos"
 
-#: src/brasero-app.c:820 src/brasero-app.c:853 src/brasero-app.c:1487
+#: src/brasero-app.c:618
+msgid "Disc Name"
+msgstr "Nome do disco"
+
+#: src/brasero-app.c:878 src/brasero-app.c:911 src/brasero-app.c:1545
 msgid "Error while loading the project"
 msgstr "Erro ao carregar o projeto"
 
-#: src/brasero-app.c:862 src/brasero-app.c:891 src/brasero-app.c:951
+#: src/brasero-app.c:920 src/brasero-app.c:949 src/brasero-app.c:1009
 #: src/brasero-project.c:1251
 msgid "Please add files to the project."
 msgstr "Por favor, adicione arquivos ao projeto."
 
-#: src/brasero-app.c:863 src/brasero-app.c:892 src/brasero-app.c:952
+#: src/brasero-app.c:921 src/brasero-app.c:950 src/brasero-app.c:1010
 msgid "The project is empty"
 msgstr "O projeto está vazio"
 
-#: src/brasero-app.c:1215
+#: src/brasero-app.c:1273
 msgid ""
 "Brasero is free software; you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
@@ -3471,7 +3530,7 @@ msgstr ""
 "Foundation; qualquer versão 2 da Licença, ou (a seu critério) outra versão "
 "posterior."
 
-#: src/brasero-app.c:1220
+#: src/brasero-app.c:1278
 msgid ""
 "Brasero is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
@@ -3483,7 +3542,7 @@ msgstr ""
 "UM PROPÓSITO PARTICULAR.  Veja a Licença Pública Geral GNU (GPL) para mais "
 "detalhes."
 
-#: src/brasero-app.c:1225
+#: src/brasero-app.c:1283
 msgid ""
 "You should have received a copy of the GNU General Public License along with "
 "Brasero; if not, write to the Free Software Foundation, Inc., 51 Franklin "
@@ -3493,11 +3552,11 @@ msgstr ""
 "Brasero; caso contrário, escreva para Free Software Foundation, Inc., 51 "
 "Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA"
 
-#: src/brasero-app.c:1237
+#: src/brasero-app.c:1295
 msgid "A simple to use CD/DVD burning application for GNOME"
 msgstr "Um aplicativo de gravação de CD/DVD simples de usar para o GNOME"
 
-#: src/brasero-app.c:1254
+#: src/brasero-app.c:1312
 msgid "Brasero Homepage"
 msgstr "Página inicial do Brasero"
 
@@ -3509,7 +3568,7 @@ msgstr "Página inicial do Brasero"
 #. * this translation; in that case, please write each of them on a separate
 #. * line seperated by newlines (\n).
 #.
-#: src/brasero-app.c:1266
+#: src/brasero-app.c:1324
 msgid "translator-credits"
 msgstr ""
 "Vladimir Melo <vmelo@gnome.org>\n"
@@ -3525,137 +3584,137 @@ msgstr ""
 "Antonio Fernandes C. Neto <fernandes@pelivre.org>\n"
 "Juliano de Souza Camargo <julianosc@pm.me>"
 
-#: src/brasero-app.c:1485
+#: src/brasero-app.c:1543
 #, c-format
 msgid "The project \"%s\" does not exist"
 msgstr "O projeto \"%s\" não existe"
 
-#: src/brasero-app.c:1766 src/brasero-app.c:1772
+#: src/brasero-app.c:1824 src/brasero-app.c:1830
 msgid "_Recent Projects"
 msgstr "_Projetos recentes"
 
 #  Dica de ferramenta
-#: src/brasero-app.c:1767
+#: src/brasero-app.c:1825
 msgid "Display the projects recently opened"
 msgstr "Exibe os projetos abertos recentemente"
 
-#: src/brasero-app.c:1815
+#: src/brasero-app.c:1873
 msgid "Do you want to clear the list of recently opened projects?"
 msgstr "Você quer descartar a lista dos projetos abertos recentemente?"
 
-#: src/brasero-app.c:1819
+#: src/brasero-app.c:1877
 msgid "This will remove all recently opened projects from the history."
 msgstr "Isto removerá todos os projetos abertos recentemente do histórico."
 
-#: src/brasero-app.c:1822 src/brasero-project-type-chooser.c:564
+#: src/brasero-app.c:1880 src/brasero-project-type-chooser.c:564
 msgid "_Clear History"
 msgstr "_Limpar histórico"
 
 #. Translators: %s is the path of drive
-#: src/brasero-app.c:2389
+#: src/brasero-app.c:2447
 #, c-format
 msgid "\"%s\" cannot write."
 msgstr "Não é possível escrever em \"%s\"."
 
-#: src/brasero-app.c:2391 src/brasero-app.c:2404
+#: src/brasero-app.c:2449 src/brasero-app.c:2462
 msgid "Wrong command line option."
 msgstr "Opção inválida na linha de comando."
 
-#: src/brasero-app.c:2417
+#: src/brasero-app.c:2475
 msgid "Open the specified project"
 msgstr "Abrir o projeto especificado"
 
-#: src/brasero-app.c:2418
+#: src/brasero-app.c:2476
 msgid "PROJECT"
 msgstr "PROJETO"
 
-#: src/brasero-app.c:2424
+#: src/brasero-app.c:2482
 msgid "Open the specified playlist as an audio project"
 msgstr "Abrir a lista de reprodução especificada como um projeto de áudio"
 
 # Aparece em "brasero --help"
-#: src/brasero-app.c:2425
+#: src/brasero-app.c:2483
 msgid "PLAYLIST"
 msgstr "LISTA DE REPRODUÇÃO"
 
-#: src/brasero-app.c:2431
+#: src/brasero-app.c:2489
 msgid "Set the drive to be used for burning"
 msgstr "Selecione o dispositivo usado para gravar"
 
-#: src/brasero-app.c:2432
+#: src/brasero-app.c:2490
 msgid "DEVICE PATH"
 msgstr "CAMINHO DO DISPOSITIVO"
 
-#: src/brasero-app.c:2437
+#: src/brasero-app.c:2495
 msgid "Create an image file instead of burning"
 msgstr "Cria uma imagem ao invés de gravar disco"
 
-#: src/brasero-app.c:2443
+#: src/brasero-app.c:2501
 msgid "Open an audio project adding the URIs given on the command line"
 msgstr ""
 "Abre um projeto de áudio adicionando os URIs fornecidos na linha de comando"
 
-#: src/brasero-app.c:2449
+#: src/brasero-app.c:2507
 msgid "Open a data project adding the URIs given on the command line"
 msgstr ""
 "Abre um projeto de dados adicionando os URIs fornecidos na linha de comando"
 
 #  Dica de ferramenta no brasero-project-manager.c e no main.c
-#: src/brasero-app.c:2455
+#: src/brasero-app.c:2513
 msgid "Copy a disc"
 msgstr "Copia um disco"
 
-#: src/brasero-app.c:2456 src/brasero-app.c:2486 src/brasero-app.c:2492
+#: src/brasero-app.c:2514 src/brasero-app.c:2544 src/brasero-app.c:2550
 msgid "PATH TO DEVICE"
 msgstr "CAMINHO PARA O DISPOSITIVO"
 
-#: src/brasero-app.c:2461
+#: src/brasero-app.c:2519
 msgid "Cover to use"
 msgstr "Capa a ser usada"
 
-#: src/brasero-app.c:2462
+#: src/brasero-app.c:2520
 msgid "PATH TO COVER"
 msgstr "CAMINHO PARA A CAPA"
 
 # Encurtei a tradução para caber, parece ser uma mensagem na linha de comando
-#: src/brasero-app.c:2467
+#: src/brasero-app.c:2525
 msgid "Open a video project adding the URIs given on the command line"
 msgstr "Abre um projeto de vídeo adicionando os URIs da linha de comando"
 
 # Encurtei a tradução para caber, parece ser uma mensagem na linha de comando
-#: src/brasero-app.c:2473
+#: src/brasero-app.c:2531
 msgid "URI of an image file to burn (autodetected)"
 msgstr "URI de um arquivo de imagem a ser gravado (detecção automática)"
 
-#: src/brasero-app.c:2474
+#: src/brasero-app.c:2532
 msgid "PATH TO IMAGE"
 msgstr "CAMINHO PARA A IMAGEM"
 
-#: src/brasero-app.c:2479
+#: src/brasero-app.c:2537
 msgid "Force Brasero to display the project selection page"
 msgstr "Força o Brasero a exibir a página de seleção de projeto"
 
-#: src/brasero-app.c:2485
+#: src/brasero-app.c:2543
 msgid "Open the blank disc dialog"
 msgstr "Abre o diálogo de disco apagado"
 
-#: src/brasero-app.c:2491
+#: src/brasero-app.c:2549
 msgid "Open the check disc dialog"
 msgstr "Abre o diálogo de verificação de integridade de disco"
 
-#: src/brasero-app.c:2497
+#: src/brasero-app.c:2555
 msgid "Burn the contents of the burn:// URI"
 msgstr "Grava o conteúdo da URI burn://"
 
-#: src/brasero-app.c:2503
+#: src/brasero-app.c:2561
 msgid "Start burning immediately."
 msgstr "Começa a gravar imediatamente."
 
-#: src/brasero-app.c:2509
+#: src/brasero-app.c:2567
 msgid "Don't connect to an already-running instance"
 msgstr "Não conectar a uma instância em execução"
 
-#: src/brasero-app.c:2515
+#: src/brasero-app.c:2573
 msgid ""
 "Burn the specified project and remove it.\n"
 "This option is mainly useful for integration with other applications."
@@ -3663,7 +3722,7 @@ msgstr ""
 "Grava o projeto especificado e o remove.\n"
 "Esta opção é útil principalmente para o uso integrado com outros aplicativos."
 
-#: src/brasero-app.c:2516
+#: src/brasero-app.c:2574
 msgid "PATH"
 msgstr "CAMINHO"
 
@@ -3672,19 +3731,19 @@ msgstr "CAMINHO"
 #. * brasero will be set to be always on top of the window identified by
 #. * xid. In other words, the window with the given xid will become brasero
 #. * parent as if brasero was a dialog for the parent application
-#: src/brasero-app.c:2526
+#: src/brasero-app.c:2584
 msgid "The XID of the parent window"
 msgstr "O XID da janela pai"
 
-#: src/brasero-app.c:2580
+#: src/brasero-app.c:2638
 msgid "Incompatible command line options used."
 msgstr "Usadas opções de linha de comando incompatíveis."
 
-#: src/brasero-app.c:2581
+#: src/brasero-app.c:2639
 msgid "Only one option can be given at a time"
 msgstr "Apenas uma opção pode ser fornecida por vez"
 
-#: src/brasero-app.c:2838
+#: src/brasero-app.c:2896
 msgid "[URI] [URI] …"
 msgstr "[URI] [URI] …"
 
@@ -4064,6 +4123,13 @@ msgstr "Arquivos de áudio"
 #: src/brasero-file-chooser.c:272 src/brasero-project.c:2232
 msgid "Movies"
 msgstr "Filmes"
+
+#. Translators: this is an image, a picture, not a "Disc Image"
+#: src/brasero-file-chooser.c:282 src/brasero-project.c:2243
+#: src/brasero-project-name.c:166
+msgctxt "picture"
+msgid "Image files"
+msgstr "Arquivos de imagem"
 
 #: src/brasero-file-filtered.c:73 src/brasero-file-filtered.c:78
 msgid "No file filtered"
@@ -4699,6 +4765,10 @@ msgctxt "picture"
 msgid "Please select another image."
 msgstr "Por favor, selecione outra imagem de disco."
 
+#: src/brasero-project-name.c:152
+msgid "Medium Icon"
+msgstr "Ícone de mídia"
+
 #. NOTE to translators: the final string must not be over
 #. * 32 _bytes_.
 #. * The %s is the date
@@ -5067,6 +5137,21 @@ msgstr "\"%s\" não tem um tipo adequado para projetos de vídeo."
 #: src/brasero-video-disc.c:423
 msgid "Please only add files with video content"
 msgstr "Por favor, adicione somente arquivos de vídeo"
+
+#~ msgid "CD/DVD Creator"
+#~ msgstr "Criador de CD e DVD"
+
+#~ msgid "Create CDs and DVDs"
+#~ msgstr "Criar CDs e DVDs"
+
+#~ msgid "Drag or copy files below to write them to disc"
+#~ msgstr "Arrastar e copiar os arquivos abaixo para escrevê-los no disco"
+
+#~ msgid "Write contents to a CD or DVD"
+#~ msgstr "Escrever o conteúdo em um CD ou DVD"
+
+#~ msgid "Copy Disc"
+#~ msgstr "Copiar disco"
 
 #~ msgid "Brasero Disc Burner"
 #~ msgstr "Gravador de discos Brasero"
@@ -5545,9 +5630,6 @@ msgstr "Por favor, adicione somente arquivos de vídeo"
 #~ msgid "Brasero - Burning Disc (%i%% Done)"
 #~ msgstr "Brasero - Gravando disco (%i%% completo)"
 
-#~ msgid "Session Log"
-#~ msgstr "Registro da sessão"
-
 #~ msgid "The session log cannot be displayed."
 #~ msgstr "Não foi possível exibir o registro de sessão."
 
@@ -5653,12 +5735,6 @@ msgstr "Por favor, adicione somente arquivos de vídeo"
 
 #~ msgid "Blank %s"
 #~ msgstr "Apagar %s"
-
-#~ msgid "Audio %s"
-#~ msgstr "%s de áudio"
-
-#~ msgid "Data %s"
-#~ msgstr "%s de dados"
 
 #~ msgid "It will be removed from the project"
 #~ msgstr "Este será removido do projeto"
