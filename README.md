@@ -1,13 +1,13 @@
 # Brasero
 
-Brasero is a CD/DVD mastering tool for the GNOME Desktop. It is designed to be simple and easy to use.
+Brasero is a CD/DVD/BD mastering tool for the GNOME Desktop. It is designed to be simple and easy to use.
 
 ## Features
 
-### Data CD/DVD
+### Data CD/DVD/BD
 
 - Supports editing disc contents (remove, move, and rename files inside directories)
-- Can burn data CD/DVD on the fly
+- Can burn data CD/DVD/BD on the fly
 - Automatic filtering for unwanted files (hidden files, broken/recursive symlinks, files not conforming to Joliet standard, ...)
 - Supports multisession
 - Supports Joliet extension
@@ -23,19 +23,19 @@ Brasero is a CD/DVD mastering tool for the GNOME Desktop. It is designed to be s
 - Can insert a pause
 - Can split a track
 
-### CD/DVD Copy
+### CD/DVD/BD Copy
 
-- Can copy a CD/DVD to the hard drive
-- Can copy DVD and CD on the fly
+- Can copy a CD/DVD/BD to the hard drive
+- Can copy CD/DVD/BD on the fly
 - Supports single-session data DVD
 - Supports any kind of CD
 - Can copy encrypted Video DVDs (needs `libdvdcss`)
 
 ### Other Features
 
-- Erase CD/DVD
+- Erase CD/DVD/BD
 - Can save and load projects
-- Can burn CD/DVD images and CUE files
+- Can burn CD/DVD/BD images and CUE files
 - Audio, video and image previewer
 - Device detection thanks to GIO
 - File change notification via linux kernel inotify support
