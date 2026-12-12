@@ -36,13 +36,12 @@ Brasero is a CD/DVD mastering tool for the GNOME Desktop. It is designed to be s
 - Erase CD/DVD
 - Can save and load projects
 - Can burn CD/DVD images and CUE files
-- Song, image, and video previewer
-- Device detection thanks to HAL
-- File change notification (requires kernel > 2.6.13)
+- Audio, video and image previewer
+- Device detection thanks to GIO
+- File change notification via linux kernel inotify support
 - Supports Drag and Drop / Cut and Paste from Nautilus (and other apps)
-- Can use files on a network as long as the protocol is handled by `gnome-vfs`
-- Can search for files thanks to Beagle (search is based on keywords or on file type)
-- Can display a playlist and its contents (note that playlists are automatically searched through Beagle)
+- Can use files on a network as long as the protocol is handled by `gvfs`
+- Can display a playlist and its contents (note that playlists are automatically searched through Tracker SPARQL)
 - All disc I/O is done asynchronously to prevent the application from blocking
 - Default backend is provided by `cdrtools`/`cdrkit`, but `libburn` can be used as an alternative
 
@@ -72,19 +71,19 @@ As examples:
 
 ## Requirements
 
-- `gtk+` >= 3.x
-- `gnome` 3.x (`gio`)
-- `gstreamer` (>= 1.0.0)
-- `libxml2`
+- `gtk+-3.0` >= 3.12.0
+- `glib-2.0` >= 2.56.0
+- `gstreamer-1.0` (>= 1.0.0)
+- `libxml-2.0` (>= 2.6.0)
 - `cdrtools` or `cdrkit`
 - `growisofs`
-- A fairly new kernel (>= 2.6.13 because of `inotify`) (optional)
 - `cairo`
 - `gsound` (>= 1.0.2)
-- `totem` (>= 3.0) (optional)
+- `totem-plparser` (>= 2.29.1) (optional)
 - `tracker` (>= 0.10.0) (optional)
 - `libburn` (>= 1.2.0) (optional)
-- `libisofs` (>= 0.6.2) (optional)
+- `libisofs` (>= 0.6.4) (optional)
+- Linux kernel (for `inotify` monitoring) (optional)
 
 ## Contributing
 
