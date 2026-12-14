@@ -15,8 +15,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: brasero master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/brasero/-/work_items\n"
-"POT-Creation-Date: 2026-12-07 05:43+0000\n"
-"PO-Revision-Date: 2026-12-10 09:02+0800\n"
+"POT-Creation-Date: 2026-12-12 21:05+0000\n"
+"PO-Revision-Date: 2026-12-14 09:08+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -304,8 +304,8 @@ msgstr "光盘已准备就绪。"
 
 #. buttons
 #: libbrasero-burn/brasero-blank-dialog.c:271
-#: libbrasero-burn/brasero-burn-dialog.c:1418
-#: libbrasero-burn/brasero-burn-dialog.c:1695
+#: libbrasero-burn/brasero-burn-dialog.c:1415
+#: libbrasero-burn/brasero-burn-dialog.c:1692
 #: libbrasero-burn/brasero-medium-properties.c:99
 #: libbrasero-burn/brasero-sum-dialog.c:141
 #: libbrasero-burn/brasero-sum-dialog.c:220
@@ -407,7 +407,7 @@ msgid "Merging data is impossible with this disc"
 msgstr "不能使用该光盘合并数据"
 
 #: libbrasero-burn/brasero-burn.c:1614
-#: libbrasero-burn/brasero-burn-dialog.c:2118
+#: libbrasero-burn/brasero-burn-dialog.c:2115
 #: plugins/cdrkit/burn-genisoimage.c:203 plugins/cdrkit/burn-wodim.c:117
 #: plugins/cdrtools/burn-cdrecord.c:117 plugins/cdrtools/burn-mkisofs.c:202
 #: plugins/growisofs/burn-growisofs.c:196
@@ -417,21 +417,21 @@ msgstr "光盘上没有足够可用空间"
 
 #. Translators: %s is the name of a missing application
 #: libbrasero-burn/brasero-burn.c:1697
-#: libbrasero-burn/brasero-burn-options.c:1161 src/brasero-project.c:1362
+#: libbrasero-burn/brasero-burn-options.c:1155 src/brasero-project.c:1362
 #, c-format
 msgid "%s (application)"
 msgstr "%s (应用程序)"
 
 #. Translators: %s is the name of a missing library
 #: libbrasero-burn/brasero-burn.c:1702
-#: libbrasero-burn/brasero-burn-options.c:1166 src/brasero-project.c:1367
+#: libbrasero-burn/brasero-burn-options.c:1160 src/brasero-project.c:1367
 #, c-format
 msgid "%s (library)"
 msgstr "%s (库)"
 
 #. Translators: %s is the name of a missing GStreamer plugin
 #: libbrasero-burn/brasero-burn.c:1706
-#: libbrasero-burn/brasero-burn-options.c:1170 src/brasero-project.c:1371
+#: libbrasero-burn/brasero-burn-options.c:1164 src/brasero-project.c:1371
 #, c-format
 msgid "%s (GStreamer plugin)"
 msgstr "%s (Gstreamer 插件)"
@@ -636,7 +636,7 @@ msgid "Please insert a rewritable disc holding data."
 msgstr "请插入已有数据存储的可重写光盘。"
 
 #: libbrasero-burn/brasero-burn-dialog.c:500
-#: libbrasero-burn/brasero-burn-options.c:491
+#: libbrasero-burn/brasero-burn-options.c:485
 msgid "Please insert a disc holding data."
 msgstr "请插入已保存有数据的光盘。"
 
@@ -697,9 +697,9 @@ msgid "Please insert a writable CD or DVD with at least %i MiB of free space."
 msgstr "请插入至少有 %i MiB 可用空间的可写 CD 或 DVD 光盘。"
 
 #: libbrasero-burn/brasero-burn-dialog.c:550
-#: libbrasero-burn/brasero-burn-dialog.c:2103
-#: libbrasero-burn/brasero-burn-dialog.c:2117
-#: libbrasero-burn/brasero-burn-options.c:450 src/brasero-project.c:988
+#: libbrasero-burn/brasero-burn-dialog.c:2100
+#: libbrasero-burn/brasero-burn-dialog.c:2114
+#: libbrasero-burn/brasero-burn-options.c:444 src/brasero-project.c:988
 msgid "Please insert a writable CD or DVD."
 msgstr "请插入可写 CD 或 DVD 光盘。"
 
@@ -797,10 +797,10 @@ msgstr "保持当前位置(_K)"
 #: libbrasero-burn/brasero-burn-dialog.c:810
 #: libbrasero-burn/brasero-burn-dialog.c:954
 #: libbrasero-burn/brasero-burn-dialog.c:1008
-#: libbrasero-burn/brasero-burn-dialog.c:1380
-#: libbrasero-burn/brasero-burn-dialog.c:1603
-#: libbrasero-burn/brasero-burn-dialog.c:2499
-#: libbrasero-burn/brasero-burn-options.c:600
+#: libbrasero-burn/brasero-burn-dialog.c:1377
+#: libbrasero-burn/brasero-burn-dialog.c:1600
+#: libbrasero-burn/brasero-burn-dialog.c:2496
+#: libbrasero-burn/brasero-burn-options.c:594
 #: libbrasero-burn/brasero-drive-properties.c:366
 #: libbrasero-burn/brasero-medium-properties.c:168
 #: libbrasero-burn/brasero-src-image.c:422
@@ -810,8 +810,8 @@ msgstr "保持当前位置(_K)"
 #: src/brasero-data-disc.c:1912 src/brasero-eject-dialog.c:184
 #: src/brasero-multi-song-props.c:339 src/brasero-playlist.c:611
 #: src/brasero-project.c:1487 src/brasero-project.c:1567
-#: src/brasero-project.c:2184 src/brasero-project.c:2654
-#: src/brasero-project.c:2743 src/brasero-project.c:2943
+#: src/brasero-project.c:2183 src/brasero-project.c:2657
+#: src/brasero-project.c:2746 src/brasero-project.c:2946
 #: src/brasero-project-manager.c:751 src/brasero-project-name.c:155
 #: src/brasero-song-properties.c:293 src/brasero-split-dialog.c:175
 #: src/brasero-split-dialog.c:957 src/brasero-split-dialog.c:1045
@@ -833,10 +833,10 @@ msgstr "映像文件位置"
 
 #: libbrasero-burn/brasero-burn-dialog.c:704
 #: libbrasero-burn/brasero-burn-dialog.c:711
-#: libbrasero-burn/brasero-burn-dialog.c:1604
-#: libbrasero-burn/brasero-medium-properties.c:169 src/brasero-project.c:2369
-#: src/brasero-project.c:2655 src/brasero-project.c:2660
-#: src/brasero-project.c:2744
+#: libbrasero-burn/brasero-burn-dialog.c:1601
+#: libbrasero-burn/brasero-medium-properties.c:169 src/brasero-project.c:205
+#: src/brasero-project.c:2372 src/brasero-project.c:2658
+#: src/brasero-project.c:2663 src/brasero-project.c:2747
 msgid "_Save"
 msgstr "保存(_S)"
 
@@ -959,7 +959,7 @@ msgid "Checking file integrity"
 msgstr "正在检查文件完整性"
 
 #: libbrasero-burn/brasero-burn-dialog.c:1310
-#: libbrasero-burn/brasero-burn-dialog.c:1329
+#: libbrasero-burn/brasero-burn-dialog.c:1326
 msgid "The simulation was successful."
 msgstr "模拟成功。"
 
@@ -971,84 +971,84 @@ msgstr "实际刻录将于10秒内开始。"
 msgid "Burn _Now"
 msgstr "开始刻录(_N)"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1600
+#: libbrasero-burn/brasero-burn-dialog.c:1597
 msgid "Save Current Session"
 msgstr "保存当前区段"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1673
+#: libbrasero-burn/brasero-burn-dialog.c:1670
 msgid "An unknown error occurred."
 msgstr "发生未知错误。"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1682
+#: libbrasero-burn/brasero-burn-dialog.c:1679
 #: libbrasero-burn/brasero-sum-dialog.c:162
 #: libbrasero-burn/brasero-sum-dialog.c:508
 msgid "The file integrity check could not be performed."
 msgstr "文件完整性检查无法执行。"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1683
-#: libbrasero-burn/brasero-burn-dialog.c:1698 src/brasero-app.c:705
+#: libbrasero-burn/brasero-burn-dialog.c:1680
+#: libbrasero-burn/brasero-burn-dialog.c:1695 src/brasero-app.c:705
 msgid "Error while burning."
 msgstr "刻录中发生错误。"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1691
+#: libbrasero-burn/brasero-burn-dialog.c:1688
 msgid "_Save Log"
 msgstr "保存日志(_S)"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1723
+#: libbrasero-burn/brasero-burn-dialog.c:1720
 msgid "Video DVD successfully burned"
 msgstr "视频光盘刻录成功"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1725
+#: libbrasero-burn/brasero-burn-dialog.c:1722
 msgid "(S)VCD successfully burned"
 msgstr "(S)VCD 刻录成功"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1727
+#: libbrasero-burn/brasero-burn-dialog.c:1724
 msgid "Audio CD successfully burned"
 msgstr "音频光盘刻录成功"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1729
-#: libbrasero-burn/brasero-burn-dialog.c:1756
+#: libbrasero-burn/brasero-burn-dialog.c:1726
+#: libbrasero-burn/brasero-burn-dialog.c:1753
 msgid "Image successfully created"
 msgstr "映像文件创建成功"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1733
+#: libbrasero-burn/brasero-burn-dialog.c:1730
 msgid "DVD successfully copied"
 msgstr "DVD 复制成功"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1735
+#: libbrasero-burn/brasero-burn-dialog.c:1732
 msgid "CD successfully copied"
 msgstr "CD 复制成功"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1738
+#: libbrasero-burn/brasero-burn-dialog.c:1735
 msgid "Image of DVD successfully created"
 msgstr "DVD 的映像创建成功"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1740
+#: libbrasero-burn/brasero-burn-dialog.c:1737
 msgid "Image of CD successfully created"
 msgstr "CD 的映像创建成功"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1745
+#: libbrasero-burn/brasero-burn-dialog.c:1742
 msgid "Image successfully burned to DVD"
 msgstr "成功刻录映像到 DVD"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1747
+#: libbrasero-burn/brasero-burn-dialog.c:1744
 msgid "Image successfully burned to CD"
 msgstr "成功刻录映像到 CD"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1752
+#: libbrasero-burn/brasero-burn-dialog.c:1749
 msgid "Data DVD successfully burned"
 msgstr "数据 DVD 刻录成功"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1754
+#: libbrasero-burn/brasero-burn-dialog.c:1751
 msgid "Data CD successfully burned"
 msgstr "数据 CD 刻录成功"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1813
+#: libbrasero-burn/brasero-burn-dialog.c:1810
 #, c-format
 msgid "Copy #%i has been burned successfully."
 msgstr "副本 #%i 刻录成功。"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1821
+#: libbrasero-burn/brasero-burn-dialog.c:1818
 msgid ""
 "Another copy will start as soon as you insert a new writable disc. If you do "
 "not want to burn another copy, press \"Cancel\"."
@@ -1056,41 +1056,41 @@ msgstr ""
 "当您插入一张新的可写光盘的时候，新的复制进程将开始。如果您不想刻录另以张盘，"
 "请按下取消(Cancel)。"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1892
+#: libbrasero-burn/brasero-burn-dialog.c:1889
 msgid "Make _More Copies"
 msgstr "制作更多副本(_M)"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1901
+#: libbrasero-burn/brasero-burn-dialog.c:1898
 msgid "Create Co_ver"
 msgstr "创建封面(_V)"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2068
+#: libbrasero-burn/brasero-burn-dialog.c:2065
 msgid "There are some files left to burn"
 msgstr "仍有一些文件没有刻录"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2074
+#: libbrasero-burn/brasero-burn-dialog.c:2071
 msgid "There are some more videos left to burn"
 msgstr "仍有一些视频没有刻录"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2078
+#: libbrasero-burn/brasero-burn-dialog.c:2075
 msgid "There are some more songs left to burn"
 msgstr "仍有一些曲目没有刻录"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2385
+#: libbrasero-burn/brasero-burn-dialog.c:2382
 #: libbrasero-burn/brasero-tool-dialog.c:402
 msgid "Do you really want to quit?"
 msgstr "您确定要退出吗？"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2389
+#: libbrasero-burn/brasero-burn-dialog.c:2386
 #: libbrasero-burn/brasero-tool-dialog.c:408
 msgid "Interrupting the process may make disc unusable."
 msgstr "中断操作可能使光盘无法使用。"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2392
+#: libbrasero-burn/brasero-burn-dialog.c:2389
 msgid "C_ontinue Burning"
 msgstr "继续刻录(_O)"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2396
+#: libbrasero-burn/brasero-burn-dialog.c:2393
 msgid "_Cancel Burning"
 msgstr "取消进行中的刻录(_C)"
 
@@ -1100,62 +1100,62 @@ msgid ""
 "file."
 msgstr "如果您不想写入为映像文件，请插入一张可写 CD 或 DVD 光盘。"
 
-#: libbrasero-burn/brasero-burn-options.c:300 src/brasero-project.c:1571
+#: libbrasero-burn/brasero-burn-options.c:299 src/brasero-project.c:1571
 msgid "Create _Image"
 msgstr "创建映像(_I)"
 
 #. Translators: This is a verb, an action
-#: libbrasero-burn/brasero-burn-options.c:304
+#: libbrasero-burn/brasero-burn-options.c:302
 msgid "_Copy"
 msgstr "复制(_C)"
 
-#: libbrasero-burn/brasero-burn-options.c:307
+#: libbrasero-burn/brasero-burn-options.c:304
 msgid "Make _Several Copies"
 msgstr "制作多份副本(_S)"
 
 #. Translators: This is a verb, an action
-#: libbrasero-burn/brasero-burn-options.c:310 src/brasero-project.c:1501
+#: libbrasero-burn/brasero-burn-options.c:307 src/brasero-project.c:1501
 msgid "_Burn"
 msgstr "刻录(_B)"
 
-#: libbrasero-burn/brasero-burn-options.c:313 src/brasero-project.c:1498
+#: libbrasero-burn/brasero-burn-options.c:309 src/brasero-project.c:1498
 msgid "Burn _Several Copies"
 msgstr "刻录多份副本(_S)"
 
-#: libbrasero-burn/brasero-burn-options.c:428 src/brasero-project.c:945
+#: libbrasero-burn/brasero-burn-options.c:422 src/brasero-project.c:945
 msgid "Would you like to burn the selection of files across several media?"
 msgstr "您想要刻录从多个媒体中选择的这些文件吗？"
 
-#: libbrasero-burn/brasero-burn-options.c:429
-#: libbrasero-burn/brasero-burn-options.c:445
+#: libbrasero-burn/brasero-burn-options.c:423
+#: libbrasero-burn/brasero-burn-options.c:439
 msgid "The data size is too large for the disc even with the overburn option."
 msgstr "即使使用超刻(overburn)，对于此光盘而言数据量仍然太大。"
 
-#: libbrasero-burn/brasero-burn-options.c:434 src/brasero-project.c:950
+#: libbrasero-burn/brasero-burn-options.c:428 src/brasero-project.c:950
 msgid "_Burn Several Discs"
 msgstr "刻录多张光盘(_B)"
 
-#: libbrasero-burn/brasero-burn-options.c:436 src/brasero-project.c:952
+#: libbrasero-burn/brasero-burn-options.c:430 src/brasero-project.c:952
 msgid "Burn the selection of files across several media"
 msgstr "刻录从多个媒体中选择的文件"
 
-#: libbrasero-burn/brasero-burn-options.c:444 src/brasero-project.c:960
+#: libbrasero-burn/brasero-burn-options.c:438 src/brasero-project.c:960
 msgid "Please choose another CD or DVD or insert a new one."
 msgstr "请选择另外的 CD 或 DVD 或插入一张新光盘。"
 
-#: libbrasero-burn/brasero-burn-options.c:456 src/brasero-project.c:1001
+#: libbrasero-burn/brasero-burn-options.c:450 src/brasero-project.c:1001
 msgid "No track information (artist, title, ...) will be written to the disc."
 msgstr "轨道信息(艺人、标题等)将不会被写入光盘。"
 
-#: libbrasero-burn/brasero-burn-options.c:457 src/brasero-project.c:1002
+#: libbrasero-burn/brasero-burn-options.c:451 src/brasero-project.c:1002
 msgid "This is not supported by the current active burning backend."
 msgstr "当前激活的刻录后端不支持该操作。"
 
-#: libbrasero-burn/brasero-burn-options.c:468
+#: libbrasero-burn/brasero-burn-options.c:462
 msgid "Please add files."
 msgstr "请添加文件。"
 
-#: libbrasero-burn/brasero-burn-options.c:469
+#: libbrasero-burn/brasero-burn-options.c:463
 #: libbrasero-burn/brasero-track-data.c:673
 #: libbrasero-burn/brasero-track-data-cfg.c:2399
 #: libbrasero-burn/brasero-track-stream.c:400 src/brasero-project.c:1252
@@ -1163,64 +1163,64 @@ msgstr "请添加文件。"
 msgid "There are no files to write to disc"
 msgstr "没有要写入光盘的文件"
 
-#: libbrasero-burn/brasero-burn-options.c:474
+#: libbrasero-burn/brasero-burn-options.c:468
 msgid "Please add songs."
 msgstr "请添加曲目。"
 
-#: libbrasero-burn/brasero-burn-options.c:475 src/brasero-project.c:1243
+#: libbrasero-burn/brasero-burn-options.c:469 src/brasero-project.c:1243
 msgid "There are no songs to write to disc"
 msgstr "无曲目写入光盘"
 
-#: libbrasero-burn/brasero-burn-options.c:480
+#: libbrasero-burn/brasero-burn-options.c:474
 msgid "Please add videos."
 msgstr "请添加视频。"
 
-#: libbrasero-burn/brasero-burn-options.c:481
+#: libbrasero-burn/brasero-burn-options.c:475
 msgid "There are no videos to write to disc"
 msgstr "无视频写入光盘"
 
-#: libbrasero-burn/brasero-burn-options.c:492
+#: libbrasero-burn/brasero-burn-options.c:486
 msgid "There is no inserted disc to copy."
 msgstr "没有插入的光盘供复制。"
 
-#: libbrasero-burn/brasero-burn-options.c:500
+#: libbrasero-burn/brasero-burn-options.c:494
 msgid "Please select a disc image."
 msgstr "请选择映像。"
 
-#: libbrasero-burn/brasero-burn-options.c:501
+#: libbrasero-burn/brasero-burn-options.c:495
 msgid "There is no selected disc image."
 msgstr "未选择光盘映像。"
 
 #. Translators: this is a disc image not a picture
 #. Translators: this is a disc image, not a picture
-#: libbrasero-burn/brasero-burn-options.c:510
+#: libbrasero-burn/brasero-burn-options.c:504
 #: libbrasero-burn/brasero-src-image.c:171
 msgctxt "disc"
 msgid "Please select another image."
 msgstr "请选择另一映像。"
 
-#: libbrasero-burn/brasero-burn-options.c:511
+#: libbrasero-burn/brasero-burn-options.c:505
 msgid "It doesn't appear to be a valid disc image or a valid cue file."
 msgstr "好像它不是一个有效的映像或 cue 文件。"
 
-#: libbrasero-burn/brasero-burn-options.c:519
+#: libbrasero-burn/brasero-burn-options.c:513
 msgid "Please insert a disc that is not copy protected."
 msgstr "请插入没有复制保护的光盘。"
 
-#: libbrasero-burn/brasero-burn-options.c:520
-#: libbrasero-burn/brasero-burn-options.c:1208 src/brasero-project.c:1420
+#: libbrasero-burn/brasero-burn-options.c:514
+#: libbrasero-burn/brasero-burn-options.c:1202 src/brasero-project.c:1420
 msgid "All required applications and libraries are not installed."
 msgstr "所有需要的程序和库没有被安装。"
 
-#: libbrasero-burn/brasero-burn-options.c:526 src/brasero-project.c:995
+#: libbrasero-burn/brasero-burn-options.c:520 src/brasero-project.c:995
 msgid "Please replace the disc with a supported CD or DVD."
 msgstr "请用支持的 CD 或 DVD 片更换该光盘。"
 
-#: libbrasero-burn/brasero-burn-options.c:534 src/brasero-project.c:970
+#: libbrasero-burn/brasero-burn-options.c:528 src/brasero-project.c:970
 msgid "Would you like to burn beyond the disc's reported capacity?"
 msgstr "您打算以超过光盘报告的容量来刻录吗？"
 
-#: libbrasero-burn/brasero-burn-options.c:535
+#: libbrasero-burn/brasero-burn-options.c:529
 msgid ""
 "The data size is too large for the disc and you must remove files from the "
 "selection otherwise.\n"
@@ -1233,79 +1233,79 @@ msgstr ""
 "盘无法被正确识别，需要使用超刻(Overburn)功能。\n"
 "注意：该选项可能导致刻盘失败。"
 
-#: libbrasero-burn/brasero-burn-options.c:542 src/brasero-project.c:977
+#: libbrasero-burn/brasero-burn-options.c:536 src/brasero-project.c:977
 msgid "_Overburn"
 msgstr "超刻(_O)"
 
-#: libbrasero-burn/brasero-burn-options.c:544 src/brasero-project.c:979
+#: libbrasero-burn/brasero-burn-options.c:538 src/brasero-project.c:979
 msgid "Burn beyond the disc's reported capacity"
 msgstr "以超过光盘报告的容量刻录"
 
-#: libbrasero-burn/brasero-burn-options.c:553
+#: libbrasero-burn/brasero-burn-options.c:547
 msgid ""
 "The drive that holds the source disc will also be the one used to record."
 msgstr "目前内有源光盘的光驱将同样作为刻录的光驱。"
 
-#: libbrasero-burn/brasero-burn-options.c:554
+#: libbrasero-burn/brasero-burn-options.c:548
 msgid ""
 "A new writable disc will be required once the currently loaded one has been "
 "copied."
 msgstr "一旦当前载入的光盘已复制完毕，将需要一张新的可写光盘"
 
-#: libbrasero-burn/brasero-burn-options.c:641
+#: libbrasero-burn/brasero-burn-options.c:635
 msgid "Select a disc to write to"
 msgstr "请选择要写入的光盘"
 
-#: libbrasero-burn/brasero-burn-options.c:721
-#: libbrasero-burn/brasero-burn-options.c:739
-#: libbrasero-burn/brasero-burn-options.c:856
+#: libbrasero-burn/brasero-burn-options.c:715
+#: libbrasero-burn/brasero-burn-options.c:733
+#: libbrasero-burn/brasero-burn-options.c:850
 msgid "Disc Burning Setup"
 msgstr "光盘刻录设置"
 
-#: libbrasero-burn/brasero-burn-options.c:748 src/brasero-project.c:1519
+#: libbrasero-burn/brasero-burn-options.c:742 src/brasero-project.c:1519
 msgid "Video Options"
 msgstr "视频选项"
 
-#: libbrasero-burn/brasero-burn-options.c:779 src/brasero-data-disc.c:620
+#: libbrasero-burn/brasero-burn-options.c:773 src/brasero-data-disc.c:620
 msgid ""
 "Do you want to create a disc from the contents of the image or with the "
 "image file inside?"
 msgstr "您是想创建一张光盘来刻录这个映像的内容还是把这个映像文件刻录？"
 
 #. Translators: %s is the name of the image
-#: libbrasero-burn/brasero-burn-options.c:788
+#: libbrasero-burn/brasero-burn-options.c:782
 #, c-format
 msgid ""
 "There is only one selected file (\"%s\"). It is the image of a disc and its "
 "contents can be burned."
 msgstr "只选择了一个文件(“%s”)。该文件为光盘映像，其内容可以被刻录。"
 
-#: libbrasero-burn/brasero-burn-options.c:793
+#: libbrasero-burn/brasero-burn-options.c:787
 msgid "Burn as _File"
 msgstr "作为文件来刻录(_F)"
 
-#: libbrasero-burn/brasero-burn-options.c:795
+#: libbrasero-burn/brasero-burn-options.c:789
 msgid "Burn _Contents…"
 msgstr "刻录内容(_C)…"
 
-#: libbrasero-burn/brasero-burn-options.c:874
+#: libbrasero-burn/brasero-burn-options.c:868
 msgid "Image Burning Setup"
 msgstr "映像刻录设置"
 
 #. pack everything
-#: libbrasero-burn/brasero-burn-options.c:882
+#: libbrasero-burn/brasero-burn-options.c:876
 msgid "Select a disc image to write"
 msgstr "选择一个光盘映像以刻录"
 
-#: libbrasero-burn/brasero-burn-options.c:902
+#: libbrasero-burn/brasero-burn-options.c:896
 msgid "Copy CD/DVD"
 msgstr "复制 CD/DVD"
 
-#: libbrasero-burn/brasero-burn-options.c:908
+#: libbrasero-burn/brasero-burn-options.c:902
 msgid "Select disc to copy"
 msgstr "选择要复制的光盘"
 
-#: libbrasero-burn/brasero-burn-options.c:1202 src/brasero-project.c:1414
+#: libbrasero-burn/brasero-burn-options.c:1196 src/brasero-project.c:1414
 msgid "Please install the following manually and try again:"
 msgstr "请手动安装以下内容然后重新尝试："
 
@@ -1629,13 +1629,14 @@ msgstr "点此选择光盘映像(_I)"
 msgid "Select Disc Image"
 msgstr "选择光盘映像"
 
-#: libbrasero-burn/brasero-src-image.c:423 src/brasero-project-manager.c:752
-#: src/brasero-project-manager.c:855
+#: libbrasero-burn/brasero-src-image.c:423 src/brasero-audio-disc.c:161
+#: src/brasero-data-disc.c:121 src/brasero-project-manager.c:752
+#: src/brasero-project-manager.c:855 src/brasero-video-disc.c:101
 msgid "_Open"
 msgstr "打开(_O)"
 
-#: libbrasero-burn/brasero-src-image.c:446 src/brasero-file-chooser.c:257
-#: src/brasero-project.c:2218 src/brasero-project-name.c:160
+#: libbrasero-burn/brasero-src-image.c:446 src/brasero-file-chooser.c:227
+#: src/brasero-project.c:2217 src/brasero-project-name.c:160
 msgid "All files"
 msgstr "全部文件"
 
@@ -1742,7 +1743,7 @@ msgstr "重新检查(_A)"
 
 #: libbrasero-burn/brasero-sum-dialog.c:163 src/brasero-data-disc.c:222
 #: src/brasero-eject-dialog.c:102 src/brasero-playlist.c:412
-#: src/brasero-project.c:2631
+#: src/brasero-project.c:2634
 msgid "An unknown error occurred"
 msgstr "发生一个未知错误"
 
@@ -3364,6 +3365,10 @@ msgstr "清除最近的项目(_R)"
 msgid "Clear the list of recently opened projects"
 msgstr "清除最近打开项目的列表"
 
+#: src/brasero-app.c:158
+msgid "_Quit"
+msgstr "退出(_Q)"
+
 #: src/brasero-app.c:159
 msgid "Quit Brasero"
 msgstr "退出 Brasero"
@@ -3375,6 +3380,11 @@ msgstr "内容(_C)"
 #: src/brasero-app.c:163
 msgid "Display help"
 msgstr "显示帮助"
+
+#: src/brasero-app.c:168 src/brasero-plugin-manager-ui.c:565
+#: src/brasero-plugin-manager-ui.c:944
+msgid "_About"
+msgstr "关于(_A)"
 
 #: src/brasero-app.c:168
 msgid "About"
@@ -3498,7 +3508,7 @@ msgstr "您要清除最近打开项目的列表吗？"
 msgid "This will remove all recently opened projects from the history."
 msgstr "这会从历史移除所有最近打开的项目。"
 
-#: src/brasero-app.c:1880 src/brasero-project-type-chooser.c:564
+#: src/brasero-app.c:1880 src/brasero-project-type-chooser.c:563
 msgid "_Clear History"
 msgstr "清除历史(_C)"
 
@@ -3649,6 +3659,12 @@ msgstr "编辑信息(_E)"
 #: src/brasero-audio-disc.c:165
 msgid "Edit the track information (start, end, author, etc.)"
 msgstr "编辑轨道信息(开始、结束、作者等)"
+
+#: src/brasero-audio-disc.c:169 src/brasero-data-disc.c:129
+#: src/brasero-playlist.c:741 src/brasero-project.c:2388
+#: src/brasero-split-dialog.c:1240 src/brasero-video-disc.c:109
+msgid "_Remove"
+msgstr "删除(_R)"
 
 #: src/brasero-audio-disc.c:169 src/brasero-data-disc.c:129
 #: src/brasero-project.c:218
@@ -3992,16 +4008,16 @@ msgstr "弹出(_E)"
 msgid "Eject Disc"
 msgstr "弹出光盘"
 
-#: src/brasero-file-chooser.c:264 src/brasero-project.c:2223
+#: src/brasero-file-chooser.c:234 src/brasero-project.c:2222
 msgid "Audio files"
 msgstr "音频文件"
 
-#: src/brasero-file-chooser.c:272 src/brasero-project.c:2232
+#: src/brasero-file-chooser.c:242 src/brasero-project.c:2231
 msgid "Movies"
 msgstr "电影"
 
 #. Translators: this is an image, a picture, not a "Disc Image"
-#: src/brasero-file-chooser.c:282 src/brasero-project.c:2243
+#: src/brasero-file-chooser.c:252 src/brasero-project.c:2242
 #: src/brasero-project-name.c:166
 msgctxt "picture"
 msgid "Image files"
@@ -4080,31 +4096,31 @@ msgstr "预览(_R)"
 msgid "Display video, audio and image preview"
 msgstr "显示视频，音频和图片预览"
 
-#: src/brasero-layout.c:110
+#: src/brasero-layout.c:109
 msgid "_Show Side Panel"
 msgstr "显示侧边栏(_S)"
 
-#: src/brasero-layout.c:111
+#: src/brasero-layout.c:110
 msgid "Show a side pane along the project"
 msgstr "在项目边显示侧边栏"
 
-#: src/brasero-layout.c:128
+#: src/brasero-layout.c:126
 msgid "_Horizontal Layout"
 msgstr "水平布局(_H)"
 
-#: src/brasero-layout.c:129
+#: src/brasero-layout.c:127
 msgid "Set a horizontal layout"
 msgstr "设置水平布局"
 
-#: src/brasero-layout.c:133
+#: src/brasero-layout.c:131
 msgid "_Vertical Layout"
 msgstr "垂直布局(_V)"
 
-#: src/brasero-layout.c:134
+#: src/brasero-layout.c:132
 msgid "Set a vertical layout"
 msgstr "设置垂直布局"
 
-#: src/brasero-layout.c:1199
+#: src/brasero-layout.c:1197
 msgid "Click to close the side pane"
 msgstr "单击以关闭侧边栏"
 
@@ -4188,15 +4204,10 @@ msgstr[0] "%d 首歌曲"
 msgid "Select Playlist"
 msgstr "选择播放列表"
 
-#: src/brasero-playlist.c:729 src/brasero-project.c:2199
-#: src/brasero-project.c:2380
+#: src/brasero-playlist.c:729 src/brasero-project.c:2198
+#: src/brasero-project.c:2383
 msgid "_Add"
 msgstr "添加(_A)"
-
-#: src/brasero-playlist.c:741 src/brasero-project.c:2385
-#: src/brasero-split-dialog.c:1240
-msgid "_Remove"
-msgstr "删除(_R)"
 
 #: src/brasero-playlist.c:775
 msgid "Playlists"
@@ -4222,10 +4233,6 @@ msgstr "已启用"
 #, c-format
 msgid "Copyright %s"
 msgstr "版权 %s"
-
-#: src/brasero-plugin-manager-ui.c:565 src/brasero-plugin-manager-ui.c:944
-msgid "_About"
-msgstr "关于(_A)"
 
 #: src/brasero-plugin-manager-ui.c:570 src/brasero-plugin-manager-ui.c:948
 msgid "C_onfigure"
@@ -4278,7 +4285,7 @@ msgid "_Remove Files"
 msgstr "删除文件(_R)"
 
 #. Translators: "empty" is a verb here
-#: src/brasero-project.c:222 src/brasero-project.c:2309
+#: src/brasero-project.c:222 src/brasero-project.c:2308
 msgid "E_mpty Project"
 msgstr "清空项目(_E)"
 
@@ -4335,49 +4342,49 @@ msgstr "开始刻录选定的内容"
 msgid "Please add songs to the project."
 msgstr "请添加歌曲到项目中。"
 
-#: src/brasero-project.c:1890 src/brasero-project.c:1923
+#: src/brasero-project.c:1889 src/brasero-project.c:1922
 msgid "Do you really want to create a new project and discard the current one?"
 msgstr "您确定要创建新项目并放弃当前项目吗?"
 
-#: src/brasero-project.c:1895
+#: src/brasero-project.c:1894
 msgid "If you choose to create a new empty project, all changes will be lost."
 msgstr "如果您选择创建一个新的空项目，所有的改变都将丢失。"
 
-#: src/brasero-project.c:1898
+#: src/brasero-project.c:1897
 msgid "_Discard Changes"
 msgstr "放弃修改(_D)"
 
-#: src/brasero-project.c:1905
+#: src/brasero-project.c:1904
 msgid "Do you want to discard the file selection or add it to the new project?"
 msgstr "你想要放弃这个文件或者将它添加到一个新的项目中吗？"
 
-#: src/brasero-project.c:1910 src/brasero-project.c:1928
+#: src/brasero-project.c:1909 src/brasero-project.c:1927
 msgid ""
 "If you choose to create a new empty project, the file selection will be "
 "discarded."
 msgstr "如果您选择创建一个新的空项目，所有的选择都将丢失。"
 
-#: src/brasero-project.c:1912
+#: src/brasero-project.c:1911
 msgid "_Discard File Selection"
 msgstr "放弃文件选择(_D)"
 
-#: src/brasero-project.c:1916
+#: src/brasero-project.c:1915
 msgid "_Keep File Selection"
 msgstr "保持文件选择(_K)"
 
-#: src/brasero-project.c:1930
+#: src/brasero-project.c:1929
 msgid "_Discard Project"
 msgstr "放弃项目(_D)"
 
-#: src/brasero-project.c:2181
+#: src/brasero-project.c:2180
 msgid "Select Files"
 msgstr "选择文件"
 
-#: src/brasero-project.c:2298
+#: src/brasero-project.c:2297
 msgid "Do you really want to empty the current project?"
 msgstr "您确定要清空当前项目吗?"
 
-#: src/brasero-project.c:2303
+#: src/brasero-project.c:2302
 msgid ""
 "Emptying a project will remove all files already added. All the work will be "
 "lost. Note that files will not be deleted from their own location, just no "
@@ -4387,65 +4394,65 @@ msgstr ""
 "的位置删除，只是不再列在这里。"
 
 #. Translators: %s is the name of the project
-#: src/brasero-project.c:2452
+#: src/brasero-project.c:2455
 #, c-format
 msgid "Brasero — %s (Data Disc)"
 msgstr "Brasero - %s (数据光盘)"
 
 #. Translators: %s is the name of the project
-#: src/brasero-project.c:2455
+#: src/brasero-project.c:2458
 #, c-format
 msgid "Brasero — %s (Audio Disc)"
 msgstr "Brasero - %s (音乐光盘)"
 
 #. Translators: %s is the name of the project
-#: src/brasero-project.c:2458
+#: src/brasero-project.c:2461
 #, c-format
 msgid "Brasero — %s (Video Disc)"
 msgstr "Brasero - %s (视频光盘)"
 
-#: src/brasero-project.c:2630 src/brasero-project.c:2934
+#: src/brasero-project.c:2633 src/brasero-project.c:2937
 msgid "Your project has not been saved."
 msgstr "您的项目没有保存。"
 
-#: src/brasero-project.c:2644
+#: src/brasero-project.c:2647
 msgid "Save the changes of current project before closing?"
 msgstr "关闭前保存当前项目的改变？"
 
-#: src/brasero-project.c:2649 src/brasero-project.c:2939
+#: src/brasero-project.c:2652 src/brasero-project.c:2942
 msgid "If you don't save, changes will be permanently lost."
 msgstr "如果您不保存，改变将永久丢失。"
 
-#: src/brasero-project.c:2653 src/brasero-project.c:2659
-#: src/brasero-project.c:2942
+#: src/brasero-project.c:2656 src/brasero-project.c:2662
+#: src/brasero-project.c:2945
 msgid "Cl_ose Without Saving"
 msgstr "关闭而不保存(_O)"
 
-#: src/brasero-project.c:2740
+#: src/brasero-project.c:2743
 msgid "Save Current Project"
 msgstr "保存当前项目"
 
-#: src/brasero-project.c:2758
+#: src/brasero-project.c:2761
 msgid "Save project as a Brasero audio project"
 msgstr "保存项目为 Brasero 音频项目"
 
-#: src/brasero-project.c:2759
+#: src/brasero-project.c:2762
 msgid "Save project as a plain text list"
 msgstr "保存项目为纯文件清单"
 
-#: src/brasero-project.c:2762
+#: src/brasero-project.c:2765
 msgid "Save project as a PLS playlist"
 msgstr "保存项目为 PLS 播放列表"
 
-#: src/brasero-project.c:2763
+#: src/brasero-project.c:2766
 msgid "Save project as an M3U playlist"
 msgstr "保存项目为 M3U 播放列表"
 
-#: src/brasero-project.c:2764
+#: src/brasero-project.c:2767
 msgid "Save project as an XSPF playlist"
 msgstr "保存项目为 XSPF 播放列表"
 
-#: src/brasero-project.c:2765
+#: src/brasero-project.c:2768
 msgid "Save project as an iriver playlist"
 msgstr "保存项目为 iriver 播放列表"
 
@@ -4682,11 +4689,11 @@ msgstr "载入最后没有保存或刻录的项目"
 msgid "No recently used project"
 msgstr "没有最近使用过的项目"
 
-#: src/brasero-project-type-chooser.c:493
+#: src/brasero-project-type-chooser.c:492
 msgid "Create a new project:"
 msgstr "创建一个新项目："
 
-#: src/brasero-project-type-chooser.c:528
+#: src/brasero-project-type-chooser.c:527
 msgid "Recent projects:"
 msgstr "最近项目："
 
