@@ -1,3 +1,4 @@
+/* -*- Mode: C; indent-tabs-mode: nil; c-basic-offset: 2; tab-width: 2 -*- */
 /* eggtreemultidnd.c
  * Copyright (C) 2001  Red Hat, Inc.
  *
