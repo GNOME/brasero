@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: brasero\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/brasero/-/work_items\n"
-"POT-Creation-Date: 2026-12-07 05:43+0000\n"
-"PO-Revision-Date: 2026-12-07 21:15+0200\n"
+"POT-Creation-Date: 2026-12-12 21:05+0000\n"
+"PO-Revision-Date: 2026-12-15 16:59+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -316,8 +316,8 @@ msgstr "Диск готовий для використання."
 
 #. buttons
 #: libbrasero-burn/brasero-blank-dialog.c:271
-#: libbrasero-burn/brasero-burn-dialog.c:1418
-#: libbrasero-burn/brasero-burn-dialog.c:1695
+#: libbrasero-burn/brasero-burn-dialog.c:1415
+#: libbrasero-burn/brasero-burn-dialog.c:1692
 #: libbrasero-burn/brasero-medium-properties.c:99
 #: libbrasero-burn/brasero-sum-dialog.c:141
 #: libbrasero-burn/brasero-sum-dialog.c:220
@@ -419,7 +419,7 @@ msgid "Merging data is impossible with this disc"
 msgstr "Об'єднання даних на цьому диску неможливе"
 
 #: libbrasero-burn/brasero-burn.c:1614
-#: libbrasero-burn/brasero-burn-dialog.c:2118
+#: libbrasero-burn/brasero-burn-dialog.c:2115
 #: plugins/cdrkit/burn-genisoimage.c:203 plugins/cdrkit/burn-wodim.c:117
 #: plugins/cdrtools/burn-cdrecord.c:117 plugins/cdrtools/burn-mkisofs.c:202
 #: plugins/growisofs/burn-growisofs.c:196
@@ -429,21 +429,21 @@ msgstr "Бракує вільного місця на диску."
 
 #. Translators: %s is the name of a missing application
 #: libbrasero-burn/brasero-burn.c:1697
-#: libbrasero-burn/brasero-burn-options.c:1161 src/brasero-project.c:1362
+#: libbrasero-burn/brasero-burn-options.c:1155 src/brasero-project.c:1362
 #, c-format
 msgid "%s (application)"
 msgstr "%s (програма)"
 
 #. Translators: %s is the name of a missing library
 #: libbrasero-burn/brasero-burn.c:1702
-#: libbrasero-burn/brasero-burn-options.c:1166 src/brasero-project.c:1367
+#: libbrasero-burn/brasero-burn-options.c:1160 src/brasero-project.c:1367
 #, c-format
 msgid "%s (library)"
 msgstr "%s (бібліотека)"
 
 #. Translators: %s is the name of a missing GStreamer plugin
 #: libbrasero-burn/brasero-burn.c:1706
-#: libbrasero-burn/brasero-burn-options.c:1170 src/brasero-project.c:1371
+#: libbrasero-burn/brasero-burn-options.c:1164 src/brasero-project.c:1371
 #, c-format
 msgid "%s (GStreamer plugin)"
 msgstr "%s (модуль GStreamer)"
@@ -649,7 +649,7 @@ msgid "Please insert a rewritable disc holding data."
 msgstr "Вставте диск з можливістю перезапису, що містить дані."
 
 #: libbrasero-burn/brasero-burn-dialog.c:500
-#: libbrasero-burn/brasero-burn-options.c:491
+#: libbrasero-burn/brasero-burn-options.c:485
 msgid "Please insert a disc holding data."
 msgstr "Вставте диск з даними."
 
@@ -718,9 +718,9 @@ msgstr ""
 "Вставте CD чи DVD з можливістю запису, що має не менше %i МБ вільного місця."
 
 #: libbrasero-burn/brasero-burn-dialog.c:550
-#: libbrasero-burn/brasero-burn-dialog.c:2103
-#: libbrasero-burn/brasero-burn-dialog.c:2117
-#: libbrasero-burn/brasero-burn-options.c:450 src/brasero-project.c:988
+#: libbrasero-burn/brasero-burn-dialog.c:2100
+#: libbrasero-burn/brasero-burn-dialog.c:2114
+#: libbrasero-burn/brasero-burn-options.c:444 src/brasero-project.c:988
 msgid "Please insert a writable CD or DVD."
 msgstr "Вставте диск CD чи DVD для запису."
 
@@ -820,10 +820,10 @@ msgstr "З_берегти теперішню адресу"
 #: libbrasero-burn/brasero-burn-dialog.c:810
 #: libbrasero-burn/brasero-burn-dialog.c:954
 #: libbrasero-burn/brasero-burn-dialog.c:1008
-#: libbrasero-burn/brasero-burn-dialog.c:1380
-#: libbrasero-burn/brasero-burn-dialog.c:1603
-#: libbrasero-burn/brasero-burn-dialog.c:2499
-#: libbrasero-burn/brasero-burn-options.c:600
+#: libbrasero-burn/brasero-burn-dialog.c:1377
+#: libbrasero-burn/brasero-burn-dialog.c:1600
+#: libbrasero-burn/brasero-burn-dialog.c:2496
+#: libbrasero-burn/brasero-burn-options.c:594
 #: libbrasero-burn/brasero-drive-properties.c:366
 #: libbrasero-burn/brasero-medium-properties.c:168
 #: libbrasero-burn/brasero-src-image.c:422
@@ -833,8 +833,8 @@ msgstr "З_берегти теперішню адресу"
 #: src/brasero-data-disc.c:1912 src/brasero-eject-dialog.c:184
 #: src/brasero-multi-song-props.c:339 src/brasero-playlist.c:611
 #: src/brasero-project.c:1487 src/brasero-project.c:1567
-#: src/brasero-project.c:2184 src/brasero-project.c:2654
-#: src/brasero-project.c:2743 src/brasero-project.c:2943
+#: src/brasero-project.c:2183 src/brasero-project.c:2657
+#: src/brasero-project.c:2746 src/brasero-project.c:2946
 #: src/brasero-project-manager.c:751 src/brasero-project-name.c:155
 #: src/brasero-song-properties.c:293 src/brasero-split-dialog.c:175
 #: src/brasero-split-dialog.c:957 src/brasero-split-dialog.c:1045
@@ -856,10 +856,10 @@ msgstr "Каталог для файлу образу"
 
 #: libbrasero-burn/brasero-burn-dialog.c:704
 #: libbrasero-burn/brasero-burn-dialog.c:711
-#: libbrasero-burn/brasero-burn-dialog.c:1604
-#: libbrasero-burn/brasero-medium-properties.c:169 src/brasero-project.c:2369
-#: src/brasero-project.c:2655 src/brasero-project.c:2660
-#: src/brasero-project.c:2744
+#: libbrasero-burn/brasero-burn-dialog.c:1601
+#: libbrasero-burn/brasero-medium-properties.c:169 src/brasero-project.c:205
+#: src/brasero-project.c:2372 src/brasero-project.c:2658
+#: src/brasero-project.c:2663 src/brasero-project.c:2747
 msgid "_Save"
 msgstr "З_берегти"
 
@@ -989,7 +989,7 @@ msgid "Checking file integrity"
 msgstr "Перевірка цілісності"
 
 #: libbrasero-burn/brasero-burn-dialog.c:1310
-#: libbrasero-burn/brasero-burn-dialog.c:1329
+#: libbrasero-burn/brasero-burn-dialog.c:1326
 msgid "The simulation was successful."
 msgstr "Симуляція завершилась успішно."
 
@@ -1001,84 +1001,84 @@ msgstr "Запис диска почнеться за 10 секунд."
 msgid "Burn _Now"
 msgstr "Записати _зараз"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1600
+#: libbrasero-burn/brasero-burn-dialog.c:1597
 msgid "Save Current Session"
 msgstr "Зберегти поточний сеанс"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1673
+#: libbrasero-burn/brasero-burn-dialog.c:1670
 msgid "An unknown error occurred."
 msgstr "Невідома помилка."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1682
+#: libbrasero-burn/brasero-burn-dialog.c:1679
 #: libbrasero-burn/brasero-sum-dialog.c:162
 #: libbrasero-burn/brasero-sum-dialog.c:508
 msgid "The file integrity check could not be performed."
 msgstr "Не вдається перевірити цілісність файлів."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1683
-#: libbrasero-burn/brasero-burn-dialog.c:1698 src/brasero-app.c:705
+#: libbrasero-burn/brasero-burn-dialog.c:1680
+#: libbrasero-burn/brasero-burn-dialog.c:1695 src/brasero-app.c:705
 msgid "Error while burning."
 msgstr "Помилка під час запису."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1691
+#: libbrasero-burn/brasero-burn-dialog.c:1688
 msgid "_Save Log"
 msgstr "З_берегти журнал"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1723
+#: libbrasero-burn/brasero-burn-dialog.c:1720
 msgid "Video DVD successfully burned"
 msgstr "Відео DVD успішно записано"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1725
+#: libbrasero-burn/brasero-burn-dialog.c:1722
 msgid "(S)VCD successfully burned"
 msgstr "(S)VCD успішно записано"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1727
+#: libbrasero-burn/brasero-burn-dialog.c:1724
 msgid "Audio CD successfully burned"
 msgstr "Звуковий компакт-диск успішно записано"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1729
-#: libbrasero-burn/brasero-burn-dialog.c:1756
+#: libbrasero-burn/brasero-burn-dialog.c:1726
+#: libbrasero-burn/brasero-burn-dialog.c:1753
 msgid "Image successfully created"
 msgstr "Образ успішно створено"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1733
+#: libbrasero-burn/brasero-burn-dialog.c:1730
 msgid "DVD successfully copied"
 msgstr "DVD успішно скопійовано"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1735
+#: libbrasero-burn/brasero-burn-dialog.c:1732
 msgid "CD successfully copied"
 msgstr "CD успішно скопійовано"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1738
+#: libbrasero-burn/brasero-burn-dialog.c:1735
 msgid "Image of DVD successfully created"
 msgstr "Образ DVD успішно створено."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1740
+#: libbrasero-burn/brasero-burn-dialog.c:1737
 msgid "Image of CD successfully created"
 msgstr "Образ CD успішно створено"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1745
+#: libbrasero-burn/brasero-burn-dialog.c:1742
 msgid "Image successfully burned to DVD"
 msgstr "Образ успішно записано на DVD"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1747
+#: libbrasero-burn/brasero-burn-dialog.c:1744
 msgid "Image successfully burned to CD"
 msgstr "Образ успішно записано на CD"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1752
+#: libbrasero-burn/brasero-burn-dialog.c:1749
 msgid "Data DVD successfully burned"
 msgstr "DVD з даними успішно записано"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1754
+#: libbrasero-burn/brasero-burn-dialog.c:1751
 msgid "Data CD successfully burned"
 msgstr "CD з даними успішно записано"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1813
+#: libbrasero-burn/brasero-burn-dialog.c:1810
 #, c-format
 msgid "Copy #%i has been burned successfully."
 msgstr "Копію #%i успішно записано."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1821
+#: libbrasero-burn/brasero-burn-dialog.c:1818
 msgid ""
 "Another copy will start as soon as you insert a new writable disc. If you do "
 "not want to burn another copy, press \"Cancel\"."
@@ -1086,41 +1086,41 @@ msgstr ""
 "Запис іншої копії почнеться одразу, коли буде вставлено новий диск для "
 "запису. Якщо не потрібно створювати ще одну копію, натисніть «Скасувати»."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1892
+#: libbrasero-burn/brasero-burn-dialog.c:1889
 msgid "Make _More Copies"
 msgstr "Створити _ще копії"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1901
+#: libbrasero-burn/brasero-burn-dialog.c:1898
 msgid "Create Co_ver"
 msgstr "Створити об_кладинку"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2068
+#: libbrasero-burn/brasero-burn-dialog.c:2065
 msgid "There are some files left to burn"
 msgstr "Залишилося записати декілька файлів"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2074
+#: libbrasero-burn/brasero-burn-dialog.c:2071
 msgid "There are some more videos left to burn"
 msgstr "Залишилося записати декілька відео"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2078
+#: libbrasero-burn/brasero-burn-dialog.c:2075
 msgid "There are some more songs left to burn"
 msgstr "Залишилося записати декілька пісень"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2385
+#: libbrasero-burn/brasero-burn-dialog.c:2382
 #: libbrasero-burn/brasero-tool-dialog.c:402
 msgid "Do you really want to quit?"
 msgstr "Дійсно вийти?"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2389
+#: libbrasero-burn/brasero-burn-dialog.c:2386
 #: libbrasero-burn/brasero-tool-dialog.c:408
 msgid "Interrupting the process may make disc unusable."
 msgstr "Переривання процесу може призвести до псування диска."
 
-#: libbrasero-burn/brasero-burn-dialog.c:2392
+#: libbrasero-burn/brasero-burn-dialog.c:2389
 msgid "C_ontinue Burning"
 msgstr "_Продовжити запис"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2396
+#: libbrasero-burn/brasero-burn-dialog.c:2393
 msgid "_Cancel Burning"
 msgstr "_Скасувати запис"
 
@@ -1131,66 +1131,66 @@ msgid ""
 msgstr ""
 "Вставте диск CD чи DVD для запису, якщо не хочете записати образ у файл."
 
-#: libbrasero-burn/brasero-burn-options.c:300 src/brasero-project.c:1571
+#: libbrasero-burn/brasero-burn-options.c:299 src/brasero-project.c:1571
 msgid "Create _Image"
 msgstr "Створення _образу"
 
 #. Translators: This is a verb, an action
-#: libbrasero-burn/brasero-burn-options.c:304
+#: libbrasero-burn/brasero-burn-options.c:302
 msgid "_Copy"
 msgstr "_Копіювати"
 
-#: libbrasero-burn/brasero-burn-options.c:307
+#: libbrasero-burn/brasero-burn-options.c:304
 msgid "Make _Several Copies"
 msgstr "Створити _кілька копій"
 
 #. Translators: This is a verb, an action
-#: libbrasero-burn/brasero-burn-options.c:310 src/brasero-project.c:1501
+#: libbrasero-burn/brasero-burn-options.c:307 src/brasero-project.c:1501
 msgid "_Burn"
 msgstr "_Записати"
 
-#: libbrasero-burn/brasero-burn-options.c:313 src/brasero-project.c:1498
+#: libbrasero-burn/brasero-burn-options.c:309 src/brasero-project.c:1498
 msgid "Burn _Several Copies"
 msgstr "_Запис кількох дисків"
 
-#: libbrasero-burn/brasero-burn-options.c:428 src/brasero-project.c:945
+#: libbrasero-burn/brasero-burn-options.c:422 src/brasero-project.c:945
 msgid "Would you like to burn the selection of files across several media?"
 msgstr "Бажаєте записати обрані файли на декілька носіїв?"
 
-#: libbrasero-burn/brasero-burn-options.c:429
-#: libbrasero-burn/brasero-burn-options.c:445
+#: libbrasero-burn/brasero-burn-options.c:423
+#: libbrasero-burn/brasero-burn-options.c:439
 msgid "The data size is too large for the disc even with the overburn option."
 msgstr ""
 "Розмір проєкту надто великий для цього диску, навіть при використанні запису "
 "у режимі overburn."
 
-#: libbrasero-burn/brasero-burn-options.c:434 src/brasero-project.c:950
+#: libbrasero-burn/brasero-burn-options.c:428 src/brasero-project.c:950
 msgid "_Burn Several Discs"
 msgstr "_Запис декілька дисків"
 
-#: libbrasero-burn/brasero-burn-options.c:436 src/brasero-project.c:952
+#: libbrasero-burn/brasero-burn-options.c:430 src/brasero-project.c:952
 msgid "Burn the selection of files across several media"
 msgstr "Записати обрані файли на декілька дисків"
 
-#: libbrasero-burn/brasero-burn-options.c:444 src/brasero-project.c:960
+#: libbrasero-burn/brasero-burn-options.c:438 src/brasero-project.c:960
 msgid "Please choose another CD or DVD or insert a new one."
 msgstr "Виберіть інший пристрій привод або вставте новий диск."
 
-#: libbrasero-burn/brasero-burn-options.c:456 src/brasero-project.c:1001
+#: libbrasero-burn/brasero-burn-options.c:450 src/brasero-project.c:1001
 msgid "No track information (artist, title, ...) will be written to the disc."
 msgstr ""
 "Інформацію про доріжки (виконавець, композитор та таке інше) не буде "
 "записано на диск."
 
-#: libbrasero-burn/brasero-burn-options.c:457 src/brasero-project.c:1002
+#: libbrasero-burn/brasero-burn-options.c:451 src/brasero-project.c:1002
 msgid "This is not supported by the current active burning backend."
 msgstr "Ця можливість не підтримується поточною системою запису на диск."
 
-#: libbrasero-burn/brasero-burn-options.c:468
+#: libbrasero-burn/brasero-burn-options.c:462
 msgid "Please add files."
 msgstr "Додайте файли до проєкту."
 
-#: libbrasero-burn/brasero-burn-options.c:469
+#: libbrasero-burn/brasero-burn-options.c:463
 #: libbrasero-burn/brasero-track-data.c:673
 #: libbrasero-burn/brasero-track-data-cfg.c:2399
 #: libbrasero-burn/brasero-track-stream.c:400 src/brasero-project.c:1252
@@ -1198,64 +1198,64 @@ msgstr "Додайте файли до проєкту."
 msgid "There are no files to write to disc"
 msgstr "Немає файлів для запису на диск"
 
-#: libbrasero-burn/brasero-burn-options.c:474
+#: libbrasero-burn/brasero-burn-options.c:468
 msgid "Please add songs."
 msgstr "Додайте композиції до проєкту."
 
-#: libbrasero-burn/brasero-burn-options.c:475 src/brasero-project.c:1243
+#: libbrasero-burn/brasero-burn-options.c:469 src/brasero-project.c:1243
 msgid "There are no songs to write to disc"
 msgstr "Немає пісень для запису на диск"
 
-#: libbrasero-burn/brasero-burn-options.c:480
+#: libbrasero-burn/brasero-burn-options.c:474
 msgid "Please add videos."
 msgstr "Додайте відео до проєкту."
 
-#: libbrasero-burn/brasero-burn-options.c:481
+#: libbrasero-burn/brasero-burn-options.c:475
 msgid "There are no videos to write to disc"
 msgstr "Немає відео для запису на диск"
 
-#: libbrasero-burn/brasero-burn-options.c:492
+#: libbrasero-burn/brasero-burn-options.c:486
 msgid "There is no inserted disc to copy."
 msgstr "Носій для копіювання не вставлено."
 
-#: libbrasero-burn/brasero-burn-options.c:500
+#: libbrasero-burn/brasero-burn-options.c:494
 msgid "Please select a disc image."
 msgstr "Виберіть образ диска."
 
-#: libbrasero-burn/brasero-burn-options.c:501
+#: libbrasero-burn/brasero-burn-options.c:495
 msgid "There is no selected disc image."
 msgstr "Не вибрано файл образу диска."
 
 #. Translators: this is a disc image not a picture
 #. Translators: this is a disc image, not a picture
-#: libbrasero-burn/brasero-burn-options.c:510
+#: libbrasero-burn/brasero-burn-options.c:504
 #: libbrasero-burn/brasero-src-image.c:171
 msgctxt "disc"
 msgid "Please select another image."
 msgstr "Виберіть інший образ"
 
-#: libbrasero-burn/brasero-burn-options.c:511
+#: libbrasero-burn/brasero-burn-options.c:505
 msgid "It doesn't appear to be a valid disc image or a valid cue file."
 msgstr "Не є припустимим образом диска чи файлом cue."
 
-#: libbrasero-burn/brasero-burn-options.c:519
+#: libbrasero-burn/brasero-burn-options.c:513
 msgid "Please insert a disc that is not copy protected."
 msgstr "Вставте диск не захищений від копіювання."
 
-#: libbrasero-burn/brasero-burn-options.c:520
-#: libbrasero-burn/brasero-burn-options.c:1208 src/brasero-project.c:1420
+#: libbrasero-burn/brasero-burn-options.c:514
+#: libbrasero-burn/brasero-burn-options.c:1202 src/brasero-project.c:1420
 msgid "All required applications and libraries are not installed."
 msgstr "Усі потрібні програми та бібліотеки не встановлено."
 
-#: libbrasero-burn/brasero-burn-options.c:526 src/brasero-project.c:995
+#: libbrasero-burn/brasero-burn-options.c:520 src/brasero-project.c:995
 msgid "Please replace the disc with a supported CD or DVD."
 msgstr "Замініть диск на підтримуваний CD чи DVD."
 
-#: libbrasero-burn/brasero-burn-options.c:534 src/brasero-project.c:970
+#: libbrasero-burn/brasero-burn-options.c:528 src/brasero-project.c:970
 msgid "Would you like to burn beyond the disc's reported capacity?"
 msgstr "Записати дані понад встановлену ємкість диска?"
 
-#: libbrasero-burn/brasero-burn-options.c:535
+#: libbrasero-burn/brasero-burn-options.c:529
 msgid ""
 "The data size is too large for the disc and you must remove files from the "
 "selection otherwise.\n"
@@ -1269,42 +1269,42 @@ msgstr ""
 "вдається коректно розпізнати, і він потребує вказування параметра overburn.\n"
 "УВАГА: цей режим може призвести до пошкодження диска."
 
-#: libbrasero-burn/brasero-burn-options.c:542 src/brasero-project.c:977
+#: libbrasero-burn/brasero-burn-options.c:536 src/brasero-project.c:977
 msgid "_Overburn"
 msgstr "_Надлишковий запис"
 
-#: libbrasero-burn/brasero-burn-options.c:544 src/brasero-project.c:979
+#: libbrasero-burn/brasero-burn-options.c:538 src/brasero-project.c:979
 msgid "Burn beyond the disc's reported capacity"
 msgstr "Записати дані понад вказану ємкість диска"
 
-#: libbrasero-burn/brasero-burn-options.c:553
+#: libbrasero-burn/brasero-burn-options.c:547
 msgid ""
 "The drive that holds the source disc will also be the one used to record."
 msgstr ""
 "Пристрій з носієм-джерелом буде використовуватись для запису носія-дублікату."
 
-#: libbrasero-burn/brasero-burn-options.c:554
+#: libbrasero-burn/brasero-burn-options.c:548
 msgid ""
 "A new writable disc will be required once the currently loaded one has been "
 "copied."
 msgstr ""
 "По закінченню копіювання поточного носія знадобиться новий записуваний носій."
 
-#: libbrasero-burn/brasero-burn-options.c:641
+#: libbrasero-burn/brasero-burn-options.c:635
 msgid "Select a disc to write to"
 msgstr "Виберіть диск для запису"
 
-#: libbrasero-burn/brasero-burn-options.c:721
-#: libbrasero-burn/brasero-burn-options.c:739
-#: libbrasero-burn/brasero-burn-options.c:856
+#: libbrasero-burn/brasero-burn-options.c:715
+#: libbrasero-burn/brasero-burn-options.c:733
+#: libbrasero-burn/brasero-burn-options.c:850
 msgid "Disc Burning Setup"
 msgstr "Параметри запису диска"
 
-#: libbrasero-burn/brasero-burn-options.c:748 src/brasero-project.c:1519
+#: libbrasero-burn/brasero-burn-options.c:742 src/brasero-project.c:1519
 msgid "Video Options"
 msgstr "Параметри відео"
 
-#: libbrasero-burn/brasero-burn-options.c:779 src/brasero-data-disc.c:620
+#: libbrasero-burn/brasero-burn-options.c:773 src/brasero-data-disc.c:620
 msgid ""
 "Do you want to create a disc from the contents of the image or with the "
 "image file inside?"
@@ -1313,7 +1313,7 @@ msgstr ""
 "звичайний файл?"
 
 #. Translators: %s is the name of the image
-#: libbrasero-burn/brasero-burn-options.c:788
+#: libbrasero-burn/brasero-burn-options.c:782
 #, c-format
 msgid ""
 "There is only one selected file (\"%s\"). It is the image of a disc and its "
@@ -1322,32 +1322,32 @@ msgstr ""
 "Позначено лише один файл («%s»). Цей файл є образом диска, і його вміст "
 "можна записати на диск."
 
-#: libbrasero-burn/brasero-burn-options.c:793
+#: libbrasero-burn/brasero-burn-options.c:787
 msgid "Burn as _File"
 msgstr "Записати як _файл"
 
-#: libbrasero-burn/brasero-burn-options.c:795
+#: libbrasero-burn/brasero-burn-options.c:789
 msgid "Burn _Contents…"
 msgstr "Записати _вміст…"
 
-#: libbrasero-burn/brasero-burn-options.c:874
+#: libbrasero-burn/brasero-burn-options.c:868
 msgid "Image Burning Setup"
 msgstr "Налаштування запису образу"
 
 #. pack everything
-#: libbrasero-burn/brasero-burn-options.c:882
+#: libbrasero-burn/brasero-burn-options.c:876
 msgid "Select a disc image to write"
 msgstr "Виберіть образ диска для запису"
 
-#: libbrasero-burn/brasero-burn-options.c:902
+#: libbrasero-burn/brasero-burn-options.c:896
 msgid "Copy CD/DVD"
 msgstr "Копіювання CD та DVD"
 
-#: libbrasero-burn/brasero-burn-options.c:908
+#: libbrasero-burn/brasero-burn-options.c:902
 msgid "Select disc to copy"
 msgstr "Виберіть диск для копіювання"
 
-#: libbrasero-burn/brasero-burn-options.c:1202 src/brasero-project.c:1414
+#: libbrasero-burn/brasero-burn-options.c:1196 src/brasero-project.c:1414
 msgid "Please install the following manually and try again:"
 msgstr "Встановіть наступні програми вручну та спробуйте ще раз:"
 
@@ -1675,13 +1675,14 @@ msgstr "Натисніть, щоб вибрати _образ диска"
 msgid "Select Disc Image"
 msgstr "Вибір образу диска"
 
-#: libbrasero-burn/brasero-src-image.c:423 src/brasero-project-manager.c:752
-#: src/brasero-project-manager.c:855
+#: libbrasero-burn/brasero-src-image.c:423 src/brasero-audio-disc.c:161
+#: src/brasero-data-disc.c:121 src/brasero-project-manager.c:752
+#: src/brasero-project-manager.c:855 src/brasero-video-disc.c:101
 msgid "_Open"
 msgstr "_Відкрити"
 
-#: libbrasero-burn/brasero-src-image.c:446 src/brasero-file-chooser.c:257
-#: src/brasero-project.c:2218 src/brasero-project-name.c:160
+#: libbrasero-burn/brasero-src-image.c:446 src/brasero-file-chooser.c:227
+#: src/brasero-project.c:2217 src/brasero-project-name.c:160
 msgid "All files"
 msgstr "Усі файли"
 
@@ -1792,7 +1793,7 @@ msgstr "_Перевірити знову"
 
 #: libbrasero-burn/brasero-sum-dialog.c:163 src/brasero-data-disc.c:222
 #: src/brasero-eject-dialog.c:102 src/brasero-playlist.c:412
-#: src/brasero-project.c:2631
+#: src/brasero-project.c:2634
 msgid "An unknown error occurred"
 msgstr "Невідома помилка"
 
@@ -2722,7 +2723,6 @@ msgid "Pick a Color"
 msgstr "Вибір кольору"
 
 #: nautilus/nautilus-burn-extension.c:90 nautilus/nautilus-burn-extension.c:127
-#| msgid "Copy a Disc"
 msgid "Optical Disc"
 msgstr "Оптичний диск"
 
@@ -2760,43 +2760,35 @@ msgid "Write disc image to a CD or DVD"
 msgstr "Записати образ диска на CD чи DVD"
 
 #: nautilus/nautilus-burn-extension.c:576
-#| msgid "Write to Disc"
 msgid "_Write to Disc"
 msgstr "З_аписати на диск"
 
 #: nautilus/nautilus-burn-extension.c:577
 #: nautilus/nautilus-burn-extension.c:618
-#| msgid "Write disc image to a CD or DVD"
 msgid "Write selected files to a CD or DVD"
 msgstr "Записати позначені файли на CD або DVD"
 
 #: nautilus/nautilus-burn-extension.c:584
-#| msgid "_Copy Disc…"
 msgid "_Audio Disc…"
 msgstr "Зв_уковий диск…"
 
 #: nautilus/nautilus-burn-extension.c:585
-#| msgid "Restore the selected files"
 msgid "Create an audio CD from the selected files"
 msgstr "Створити звуковий компакт-диск з позначених файлів"
 
 #: nautilus/nautilus-burn-extension.c:595
-#| msgid "_Write to Disc…"
 msgid "_Video Disc…"
 msgstr "_Відеодиск…"
 
 #: nautilus/nautilus-burn-extension.c:596
-#| msgid "Create a video DVD or an SVCD that is readable on TV readers"
 msgid "Create a video DVD or SVCD from the selected files"
 msgstr "Створити відео-DVD чи SVCD з позначених файлів"
 
 #: nautilus/nautilus-burn-extension.c:605
-#| msgid "_Blank Disc…"
 msgid "_Data Disc…"
 msgstr "_Диск даних…"
 
 #: nautilus/nautilus-burn-extension.c:606
-#| msgid "Write disc image to a CD or DVD"
 msgid "Write selected files to a data CD or DVD"
 msgstr "Записати позначені файли на CD або DVD з даними"
 
@@ -2809,12 +2801,10 @@ msgid "Blank (Rewritable)"
 msgstr "Порожній (перезаписуваний)"
 
 #: nautilus/nautilus-burn-extension.c:682
-#| msgid "_Blank"
 msgid "Blank"
 msgstr "Порожній"
 
 #: nautilus/nautilus-burn-extension.c:684
-#| msgid "Rewritable Blu-ray disc"
 msgid "Rewritable"
 msgstr "Перезаписуваний"
 
@@ -2831,22 +2821,18 @@ msgid "Device"
 msgstr "Пристрій"
 
 #: nautilus/nautilus-burn-extension.c:692
-#| msgid "Split Track"
 msgid "Data Tracks"
 msgstr "Доріжки даних"
 
 #: nautilus/nautilus-burn-extension.c:697
-#| msgid "Audi_o project"
 msgid "Audio Tracks"
 msgstr "Звукові доріжки"
 
 #: nautilus/nautilus-burn-extension.c:702
-#| msgid "I_mport Session"
 msgid "Sessions"
 msgstr "Сеанси"
 
 #: nautilus/nautilus-burn-extension.c:706
-#| msgid "Song Information"
 msgid "Disc Information"
 msgstr "Відомості про диск"
 
@@ -3231,7 +3217,6 @@ msgstr "Записується доріжка %02i"
 
 #: plugins/libburnia/burn-libburn-read.c:450
 #, c-format
-#| msgid "An error occurred while writing to disc"
 msgid "An error occurred while reading the disc"
 msgstr "Під час спроби читання диска сталася помилка"
 
@@ -3240,7 +3225,6 @@ msgid "Libburn Disc Reader"
 msgstr "Зчитувач дисків Libburn"
 
 #: plugins/libburnia/burn-libburn-read.c:603
-#| msgid "Copies any disc to a disc image"
 msgid "Copies any disc to a disc image or stream"
 msgstr "Копіювати будь-який диск до файла образу або потоку даних"
 
@@ -3460,6 +3444,10 @@ msgstr "Очистити _недавні проєкти"
 msgid "Clear the list of recently opened projects"
 msgstr "Спорожнити список недавно відкритих проєктів"
 
+#: src/brasero-app.c:158
+msgid "_Quit"
+msgstr "Ви_йти"
+
 #: src/brasero-app.c:159
 msgid "Quit Brasero"
 msgstr "Залишити Brasero"
@@ -3472,6 +3460,11 @@ msgstr "_Зміст"
 msgid "Display help"
 msgstr "Показати довідку"
 
+#: src/brasero-app.c:168 src/brasero-plugin-manager-ui.c:565
+#: src/brasero-plugin-manager-ui.c:944
+msgid "_About"
+msgstr "_Про програму"
+
 #: src/brasero-app.c:168
 msgid "About"
 msgstr "Про програму"
@@ -3481,7 +3474,6 @@ msgid "Disc Burner"
 msgstr "Запис дисків"
 
 #: src/brasero-app.c:618
-#| msgid "Disc Name:"
 msgid "Disc Name"
 msgstr "Назва диска"
 
@@ -3575,7 +3567,7 @@ msgid "This will remove all recently opened projects from the history."
 msgstr ""
 "Це призведе до вилучення записів усіх раніше відкритих проєктів з журналу."
 
-#: src/brasero-app.c:1880 src/brasero-project-type-chooser.c:564
+#: src/brasero-app.c:1880 src/brasero-project-type-chooser.c:563
 msgid "_Clear History"
 msgstr "О_чистити журнал"
 
@@ -3728,6 +3720,12 @@ msgstr "Змінити _інформацію…"
 #: src/brasero-audio-disc.c:165
 msgid "Edit the track information (start, end, author, etc.)"
 msgstr "Змінити інформацію про композицію (початок, кінець, автор, тощо.)"
+
+#: src/brasero-audio-disc.c:169 src/brasero-data-disc.c:129
+#: src/brasero-playlist.c:741 src/brasero-project.c:2388
+#: src/brasero-split-dialog.c:1240 src/brasero-video-disc.c:109
+msgid "_Remove"
+msgstr "В_илучити"
 
 #: src/brasero-audio-disc.c:169 src/brasero-data-disc.c:129
 #: src/brasero-project.c:218
@@ -4078,16 +4076,16 @@ msgstr "Вит_ягти"
 msgid "Eject Disc"
 msgstr "Витягти диск"
 
-#: src/brasero-file-chooser.c:264 src/brasero-project.c:2223
+#: src/brasero-file-chooser.c:234 src/brasero-project.c:2222
 msgid "Audio files"
 msgstr "Звукові файли"
 
-#: src/brasero-file-chooser.c:272 src/brasero-project.c:2232
+#: src/brasero-file-chooser.c:242 src/brasero-project.c:2231
 msgid "Movies"
 msgstr "Відеофайли"
 
 #. Translators: this is an image, a picture, not a "Disc Image"
-#: src/brasero-file-chooser.c:282 src/brasero-project.c:2243
+#: src/brasero-file-chooser.c:252 src/brasero-project.c:2242
 #: src/brasero-project-name.c:166
 msgctxt "picture"
 msgid "Image files"
@@ -4170,31 +4168,31 @@ msgstr "_Попередній перегляд"
 msgid "Display video, audio and image preview"
 msgstr "Показувати зразки відео, звуку та зображень"
 
-#: src/brasero-layout.c:110
+#: src/brasero-layout.c:109
 msgid "_Show Side Panel"
 msgstr "_Бічна панель"
 
-#: src/brasero-layout.c:111
+#: src/brasero-layout.c:110
 msgid "Show a side pane along the project"
 msgstr "Показати чи сховати бічну панель"
 
-#: src/brasero-layout.c:128
+#: src/brasero-layout.c:126
 msgid "_Horizontal Layout"
 msgstr "_Горизонтальне розміщення"
 
-#: src/brasero-layout.c:129
+#: src/brasero-layout.c:127
 msgid "Set a horizontal layout"
 msgstr "Встановити горизонтальне розташування"
 
-#: src/brasero-layout.c:133
+#: src/brasero-layout.c:131
 msgid "_Vertical Layout"
 msgstr "_Вертикальне розміщення"
 
-#: src/brasero-layout.c:134
+#: src/brasero-layout.c:132
 msgid "Set a vertical layout"
 msgstr "Встановити вертикальне розташування"
 
-#: src/brasero-layout.c:1199
+#: src/brasero-layout.c:1197
 msgid "Click to close the side pane"
 msgstr "Натисніть, щоб сховати бокову панель"
 
@@ -4281,15 +4279,10 @@ msgstr[2] "%d пісень"
 msgid "Select Playlist"
 msgstr "Виберіть список відтворення"
 
-#: src/brasero-playlist.c:729 src/brasero-project.c:2199
-#: src/brasero-project.c:2380
+#: src/brasero-playlist.c:729 src/brasero-project.c:2198
+#: src/brasero-project.c:2383
 msgid "_Add"
 msgstr "_Додати"
-
-#: src/brasero-playlist.c:741 src/brasero-project.c:2385
-#: src/brasero-split-dialog.c:1240
-msgid "_Remove"
-msgstr "В_илучити"
 
 #: src/brasero-playlist.c:775
 msgid "Playlists"
@@ -4315,10 +4308,6 @@ msgstr "Увімкнено"
 #, c-format
 msgid "Copyright %s"
 msgstr "Авторські права %s"
-
-#: src/brasero-plugin-manager-ui.c:565 src/brasero-plugin-manager-ui.c:944
-msgid "_About"
-msgstr "_Про програму"
 
 #: src/brasero-plugin-manager-ui.c:570 src/brasero-plugin-manager-ui.c:948
 msgid "C_onfigure"
@@ -4371,7 +4360,7 @@ msgid "_Remove Files"
 msgstr "В_илучити файли"
 
 #. Translators: "empty" is a verb here
-#: src/brasero-project.c:222 src/brasero-project.c:2309
+#: src/brasero-project.c:222 src/brasero-project.c:2308
 msgid "E_mpty Project"
 msgstr "О_чистити проєкт"
 
@@ -4435,51 +4424,51 @@ msgstr "Почати процес запису обраного вмісту"
 msgid "Please add songs to the project."
 msgstr "Додайте композиції у проєкт."
 
-#: src/brasero-project.c:1890 src/brasero-project.c:1923
+#: src/brasero-project.c:1889 src/brasero-project.c:1922
 msgid ""
 "Do you really want to create a new project and discard the current one?"
 msgstr "Дійсно створити новий проєкт та відхилити поточний?"
 
-#: src/brasero-project.c:1895
+#: src/brasero-project.c:1894
 msgid "If you choose to create a new empty project, all changes will be lost."
 msgstr "Якщо створити новий проєкт, всі зміни буде втрачено."
 
-#: src/brasero-project.c:1898
+#: src/brasero-project.c:1897
 msgid "_Discard Changes"
 msgstr "_Відкинути зміни"
 
-#: src/brasero-project.c:1905
+#: src/brasero-project.c:1904
 msgid ""
 "Do you want to discard the file selection or add it to the new project?"
 msgstr "Скасувати виділення файлів та додати їх до нового проєкту?"
 
-#: src/brasero-project.c:1910 src/brasero-project.c:1928
+#: src/brasero-project.c:1909 src/brasero-project.c:1927
 msgid ""
 "If you choose to create a new empty project, the file selection will be "
 "discarded."
 msgstr "Якщо створити новий проєкт, всі зміни буде втрачено."
 
-#: src/brasero-project.c:1912
+#: src/brasero-project.c:1911
 msgid "_Discard File Selection"
 msgstr "_Відкинути виділення файлів"
 
-#: src/brasero-project.c:1916
+#: src/brasero-project.c:1915
 msgid "_Keep File Selection"
 msgstr "З_берегти поточне виділення"
 
-#: src/brasero-project.c:1930
+#: src/brasero-project.c:1929
 msgid "_Discard Project"
 msgstr "_Відхилити проєкт"
 
-#: src/brasero-project.c:2181
+#: src/brasero-project.c:2180
 msgid "Select Files"
 msgstr "Вибрати файли"
 
-#: src/brasero-project.c:2298
+#: src/brasero-project.c:2297
 msgid "Do you really want to empty the current project?"
 msgstr "Дійсно очистити поточний проєкт?"
 
-#: src/brasero-project.c:2303
+#: src/brasero-project.c:2302
 msgid ""
 "Emptying a project will remove all files already added. All the work will be "
 "lost. Note that files will not be deleted from their own location, just no "
@@ -4489,65 +4478,65 @@ msgstr ""
 "вилучено з проєкту (але вони не будуть вилучені з вашого комп'ютера."
 
 #. Translators: %s is the name of the project
-#: src/brasero-project.c:2452
+#: src/brasero-project.c:2455
 #, c-format
 msgid "Brasero — %s (Data Disc)"
 msgstr "Brasero — %s (диск з даними)"
 
 #. Translators: %s is the name of the project
-#: src/brasero-project.c:2455
+#: src/brasero-project.c:2458
 #, c-format
 msgid "Brasero — %s (Audio Disc)"
 msgstr "Brasero — %s (звуковий компакт-диск)"
 
 #. Translators: %s is the name of the project
-#: src/brasero-project.c:2458
+#: src/brasero-project.c:2461
 #, c-format
 msgid "Brasero — %s (Video Disc)"
 msgstr "Brasero — %s (відеодиск)"
 
-#: src/brasero-project.c:2630 src/brasero-project.c:2934
+#: src/brasero-project.c:2633 src/brasero-project.c:2937
 msgid "Your project has not been saved."
 msgstr "Не вдається зберегти проєкт."
 
-#: src/brasero-project.c:2644
+#: src/brasero-project.c:2647
 msgid "Save the changes of current project before closing?"
 msgstr "Зберегти зміни у теперішньому проєкті перед закриттям?"
 
-#: src/brasero-project.c:2649 src/brasero-project.c:2939
+#: src/brasero-project.c:2652 src/brasero-project.c:2942
 msgid "If you don't save, changes will be permanently lost."
 msgstr "Якщо ви не збережете, всі зміни будуть втрачені остаточно."
 
-#: src/brasero-project.c:2653 src/brasero-project.c:2659
-#: src/brasero-project.c:2942
+#: src/brasero-project.c:2656 src/brasero-project.c:2662
+#: src/brasero-project.c:2945
 msgid "Cl_ose Without Saving"
 msgstr "_Закрити без збереження"
 
-#: src/brasero-project.c:2740
+#: src/brasero-project.c:2743
 msgid "Save Current Project"
 msgstr "Зберегти поточний проєкт"
 
-#: src/brasero-project.c:2758
+#: src/brasero-project.c:2761
 msgid "Save project as a Brasero audio project"
 msgstr "Зберегти проєкт Brasero для звукового диска"
 
-#: src/brasero-project.c:2759
+#: src/brasero-project.c:2762
 msgid "Save project as a plain text list"
 msgstr "Зберегти текстовий список файлів проєкту"
 
-#: src/brasero-project.c:2762
+#: src/brasero-project.c:2765
 msgid "Save project as a PLS playlist"
 msgstr "Зберегти список відтворення у форматі PLS"
 
-#: src/brasero-project.c:2763
+#: src/brasero-project.c:2766
 msgid "Save project as an M3U playlist"
 msgstr "Зберегти список відтворення у форматі M3U"
 
-#: src/brasero-project.c:2764
+#: src/brasero-project.c:2767
 msgid "Save project as an XSPF playlist"
 msgstr "Зберегти список відтворення у форматі XSPF"
 
-#: src/brasero-project.c:2765
+#: src/brasero-project.c:2768
 msgid "Save project as an iriver playlist"
 msgstr "Зберегти список відтворення у форматі iriver"
 
@@ -4802,11 +4791,11 @@ msgstr ""
 msgid "No recently used project"
 msgstr "Немає недавно відкритих проєктів"
 
-#: src/brasero-project-type-chooser.c:493
+#: src/brasero-project-type-chooser.c:492
 msgid "Create a new project:"
 msgstr "Створити новий проєкт:"
 
-#: src/brasero-project-type-chooser.c:528
+#: src/brasero-project-type-chooser.c:527
 msgid "Recent projects:"
 msgstr "Недавні проєкти:"
 
