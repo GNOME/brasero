@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-media is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_VOLUME_H_
@@ -48,14 +48,12 @@ G_BEGIN_DECLS
 typedef struct _BraseroVolumeClass BraseroVolumeClass;
 typedef struct _BraseroVolume BraseroVolume;
 
-struct _BraseroVolumeClass
-{
-	BraseroMediumClass parent_class;
+struct _BraseroVolumeClass {
+  BraseroMediumClass parent_class;
 };
 
-struct _BraseroVolume
-{
-	BraseroMedium parent_instance;
+struct _BraseroVolume {
+  BraseroMedium parent_instance;
 };
 
 GType brasero_volume_get_type (void) G_GNUC_CONST;
@@ -74,18 +72,18 @@ brasero_volume_is_mounted (BraseroVolume *volume);
 
 gchar *
 brasero_volume_get_mount_point (BraseroVolume *volume,
-				GError **error);
+                                GError       **error);
 
 gboolean
 brasero_volume_umount (BraseroVolume *volume,
-		       gboolean wait,
-		       GError **error);
+                       gboolean       wait,
+                       GError       **error);
 
 gboolean
 brasero_volume_mount (BraseroVolume *volume,
-		      GtkWindow *parent_window,
-		      gboolean wait,
-		      GError **error);
+                      GtkWindow     *parent_window,
+                      gboolean       wait,
+                      GError       **error);
 
 void
 brasero_volume_cancel_current_operation (BraseroVolume *volume);

@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BURN_PLUGIN_H_
@@ -48,16 +48,16 @@ typedef struct _BraseroPluginClass BraseroPluginClass;
 typedef struct _BraseroPlugin BraseroPlugin;
 
 struct _BraseroPluginClass {
-	GTypeModuleClass parent_class;
+  GTypeModuleClass parent_class;
 
-	/* Signals */
-	void	(* loaded)	(BraseroPlugin *plugin);
-	void	(* activated)	(BraseroPlugin *plugin,
-			                  gboolean active);
+  /* Signals */
+  void (* loaded)      (BraseroPlugin *plugin);
+  void (* activated)   (BraseroPlugin *plugin,
+                        gboolean       active);
 };
 
 struct _BraseroPlugin {
-	GTypeModule parent_instance;
+  GTypeModule parent_instance;
 };
 
 GType brasero_plugin_get_type (void) G_GNUC_CONST;
@@ -71,24 +71,24 @@ brasero_plugin_get_gtype (BraseroPlugin *self);
 
 typedef struct _BraseroPluginConfOption BraseroPluginConfOption;
 typedef enum {
-	BRASERO_PLUGIN_OPTION_NONE	= 0,
-	BRASERO_PLUGIN_OPTION_BOOL,
-	BRASERO_PLUGIN_OPTION_INT,
-	BRASERO_PLUGIN_OPTION_STRING,
-	BRASERO_PLUGIN_OPTION_CHOICE
+  BRASERO_PLUGIN_OPTION_NONE      = 0,
+  BRASERO_PLUGIN_OPTION_BOOL,
+  BRASERO_PLUGIN_OPTION_INT,
+  BRASERO_PLUGIN_OPTION_STRING,
+  BRASERO_PLUGIN_OPTION_CHOICE
 } BraseroPluginConfOptionType;
 
 typedef enum {
-	BRASERO_PLUGIN_RUN_NEVER		= 0,
+  BRASERO_PLUGIN_RUN_NEVER                = 0,
 
-	/* pre-process initial track */
-	BRASERO_PLUGIN_RUN_PREPROCESSING	= 1,
+  /* pre-process initial track */
+  BRASERO_PLUGIN_RUN_PREPROCESSING        = 1,
 
-	/* run before final image/disc is created */
-	BRASERO_PLUGIN_RUN_BEFORE_TARGET	= 1 << 1,
+  /* run before final image/disc is created */
+  BRASERO_PLUGIN_RUN_BEFORE_TARGET        = 1 << 1,
 
-	/* run after final image/disc is created: post-processing */
-	BRASERO_PLUGIN_RUN_AFTER_TARGET		= 1 << 2,
+  /* run after final image/disc is created: post-processing */
+  BRASERO_PLUGIN_RUN_AFTER_TARGET         = 1 << 2,
 } BraseroPluginProcessFlag;
 
 G_END_DECLS

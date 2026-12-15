@@ -2,22 +2,22 @@
 /*
  * Brasero
  * Copyright (C) Philippe Rouquier 2005-2009 <bonfire-app@wanadoo.fr>
- * 
+ *
  *  Brasero is free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
  *  the Free Software Foundation; either version 2 of the License, or
  *  (at your option) any later version.
- * 
+ *
  * brasero is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  * See the GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with brasero.  If not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_MULTI_SONG_PROPS_H_
@@ -42,14 +42,12 @@ G_BEGIN_DECLS
 typedef struct _BraseroMultiSongPropsClass BraseroMultiSongPropsClass;
 typedef struct _BraseroMultiSongProps BraseroMultiSongProps;
 
-struct _BraseroMultiSongPropsClass
-{
-	GtkDialogClass parent_class;
+struct _BraseroMultiSongPropsClass {
+  GtkDialogClass parent_class;
 };
 
-struct _BraseroMultiSongProps
-{
-	GtkDialog parent_instance;
+struct _BraseroMultiSongProps {
+  GtkDialog parent_instance;
 };
 
 GType brasero_multi_song_props_get_type (void) G_GNUC_CONST;
@@ -59,19 +57,19 @@ brasero_multi_song_props_new (void);
 
 void
 brasero_multi_song_props_set_show_gap (BraseroMultiSongProps *props,
-				       gboolean show);
+                                       gboolean               show);
 
 void
 brasero_multi_song_props_set_rename_callback (BraseroMultiSongProps *props,
-					      GtkTreeSelection *selection,
-					      gint column_num,
-					      BraseroRenameCallback callback);
+                                              GtkTreeSelection      *selection,
+                                              gint                   column_num,
+                                              BraseroRenameCallback  callback);
 void
 brasero_multi_song_props_get_properties (BraseroMultiSongProps *props,
-					 gchar **artist,
-					 gchar **composer,
-					 gchar **isrc,
-					 gint64 *gap);
+                                         gchar                **artist,
+                                         gchar                **composer,
+                                         gchar                **isrc,
+                                         gint64                *gap);
 
 G_END_DECLS
 

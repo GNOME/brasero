@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_BURN_OPTIONS_H_
@@ -51,14 +51,12 @@ G_BEGIN_DECLS
 typedef struct _BraseroBurnOptionsClass BraseroBurnOptionsClass;
 typedef struct _BraseroBurnOptions BraseroBurnOptions;
 
-struct _BraseroBurnOptionsClass
-{
-	GtkDialogClass parent_class;
+struct _BraseroBurnOptionsClass {
+  GtkDialogClass parent_class;
 };
 
-struct _BraseroBurnOptions
-{
-	GtkDialog parent_instance;
+struct _BraseroBurnOptions {
+  GtkDialog parent_instance;
 };
 
 GType brasero_burn_options_get_type (void) G_GNUC_CONST;
@@ -68,7 +66,7 @@ brasero_burn_options_new (BraseroSessionCfg *session);
 
 void
 brasero_burn_options_add_options (BraseroBurnOptions *dialog,
-				  GtkWidget *options);
+                                  GtkWidget          *options);
 
 G_END_DECLS
 

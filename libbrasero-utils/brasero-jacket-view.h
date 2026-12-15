@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-misc is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_JACKET_VIEW_H_
@@ -40,26 +40,26 @@
 G_BEGIN_DECLS
 
 typedef enum {
-	BRASERO_JACKET_FRONT		= 0,
-	BRASERO_JACKET_BACK		= 1,
+  BRASERO_JACKET_FRONT            = 0,
+  BRASERO_JACKET_BACK             = 1,
 } BraseroJacketSide;
 
-#define COVER_HEIGHT_FRONT_MM		120.0
-#define COVER_WIDTH_FRONT_MM		120.0
-#define COVER_WIDTH_FRONT_INCH		4.724
-#define COVER_HEIGHT_FRONT_INCH		4.724
+#define COVER_HEIGHT_FRONT_MM           120.0
+#define COVER_WIDTH_FRONT_MM            120.0
+#define COVER_WIDTH_FRONT_INCH          4.724
+#define COVER_HEIGHT_FRONT_INCH         4.724
 
-#define COVER_HEIGHT_BACK_MM		118.0
-#define COVER_WIDTH_BACK_MM		150.0
-#define COVER_HEIGHT_BACK_INCH		4.646
-#define COVER_WIDTH_BACK_INCH		5.906
+#define COVER_HEIGHT_BACK_MM            118.0
+#define COVER_WIDTH_BACK_MM             150.0
+#define COVER_HEIGHT_BACK_INCH          4.646
+#define COVER_WIDTH_BACK_INCH           5.906
 
-#define COVER_HEIGHT_SIDE_MM		COVER_HEIGHT_BACK_MM
-#define COVER_WIDTH_SIDE_MM		6.0
-#define COVER_HEIGHT_SIDE_INCH		COVER_HEIGHT_BACK_INCH
-#define COVER_WIDTH_SIDE_INCH		0.236
+#define COVER_HEIGHT_SIDE_MM            COVER_HEIGHT_BACK_MM
+#define COVER_WIDTH_SIDE_MM             6.0
+#define COVER_HEIGHT_SIDE_INCH          COVER_HEIGHT_BACK_INCH
+#define COVER_WIDTH_SIDE_INCH           0.236
 
-#define COVER_TEXT_MARGIN		/*1.*/0.03 //0.079
+#define COVER_TEXT_MARGIN               /*1.*/ 0.03 /*0.079 */
 
 #define BRASERO_TYPE_JACKET_VIEW             (brasero_jacket_view_get_type ())
 #define BRASERO_JACKET_VIEW(obj)             (G_TYPE_CHECK_INSTANCE_CAST ((obj), BRASERO_TYPE_JACKET_VIEW, BraseroJacketView))
@@ -71,14 +71,12 @@ typedef enum {
 typedef struct _BraseroJacketViewClass BraseroJacketViewClass;
 typedef struct _BraseroJacketView BraseroJacketView;
 
-struct _BraseroJacketViewClass
-{
-	GtkContainerClass parent_class;
+struct _BraseroJacketViewClass {
+  GtkContainerClass parent_class;
 };
 
-struct _BraseroJacketView
-{
-	GtkContainer parent_instance;
+struct _BraseroJacketView {
+  GtkContainer parent_instance;
 };
 
 GType brasero_jacket_view_get_type (void) G_GNUC_CONST;
@@ -88,34 +86,34 @@ brasero_jacket_view_new (void);
 
 void
 brasero_jacket_view_add_default_tag (BraseroJacketView *self,
-				     GtkTextTag *tag);
+                                     GtkTextTag        *tag);
 
 void
 brasero_jacket_view_set_side (BraseroJacketView *view,
-			      BraseroJacketSide side);
+                              BraseroJacketSide  side);
 
 void
-brasero_jacket_view_set_color (BraseroJacketView *view,
-			       BraseroJacketColorStyle style,
-			       GdkColor *color,
-			       GdkColor *color2);
+brasero_jacket_view_set_color (BraseroJacketView      *view,
+                               BraseroJacketColorStyle style,
+                               GdkColor               *color,
+                               GdkColor               *color2);
 
 const gchar *
 brasero_jacket_view_get_image (BraseroJacketView *self);
 
 const gchar *
-brasero_jacket_view_set_image (BraseroJacketView *view,
-			       BraseroJacketImageStyle style,
-			       const gchar *path);
+brasero_jacket_view_set_image (BraseroJacketView      *view,
+                               BraseroJacketImageStyle style,
+                               const gchar            *path);
 
 void
 brasero_jacket_view_configure_background (BraseroJacketView *view);
 
 guint
 brasero_jacket_view_print (BraseroJacketView *view,
-			   GtkPrintContext *context,
-			   gdouble x,
-			   gdouble y);
+                           GtkPrintContext   *context,
+                           gdouble            x,
+                           gdouble            y);
 
 GtkTextBuffer *
 brasero_jacket_view_get_active_buffer (BraseroJacketView *view);
@@ -128,7 +126,7 @@ brasero_jacket_view_get_side_buffer (BraseroJacketView *view);
 
 GtkTextAttributes *
 brasero_jacket_view_get_attributes (BraseroJacketView *view,
-				    GtkTextIter *iter);
+                                    GtkTextIter       *iter);
 
 G_END_DECLS
 

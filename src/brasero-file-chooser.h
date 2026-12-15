@@ -20,9 +20,9 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef BRASERO_FILE_CHOOSER_H
@@ -37,17 +37,17 @@ G_BEGIN_DECLS
 
 #define BRASERO_TYPE_FILE_CHOOSER         (brasero_file_chooser_get_type ())
 #define BRASERO_FILE_CHOOSER(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), BRASERO_TYPE_FILE_CHOOSER, BraseroFileChooser))
-#define BRASERO_FILE_CHOOSER_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), BRASERO_TYPE_FILE_CHOOSER, BraseroFileChooserClass))
+#define BRASERO_FILE_CHOOSER_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST ((k), BRASERO_TYPE_FILE_CHOOSER, BraseroFileChooserClass))
 #define BRASERO_IS_FILE_CHOOSER(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), BRASERO_TYPE_FILE_CHOOSER))
 #define BRASERO_IS_FILE_CHOOSER_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), BRASERO_TYPE_FILE_CHOOSER))
 #define BRASERO_FILE_CHOOSER_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), BRASERO_TYPE_FILE_CHOOSER, BraseroFileChooserClass))
 
 typedef struct {
-	GtkAlignment parent;
+  GtkAlignment parent;
 } BraseroFileChooser;
 
 typedef struct {
-	GtkAlignmentClass parent_class;
+  GtkAlignmentClass parent_class;
 } BraseroFileChooserClass;
 
 GType brasero_file_chooser_get_type (void);
@@ -55,7 +55,7 @@ GtkWidget *brasero_file_chooser_new (void);
 
 void
 brasero_file_chooser_customize (GtkWidget *widget,
-				gpointer null_data);
+                                gpointer   null_data);
 
 G_END_DECLS
 

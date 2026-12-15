@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifdef HAVE_CONFIG_H
@@ -62,58 +62,56 @@ G_BEGIN_DECLS
 typedef struct _BraseroDataProjectClass BraseroDataProjectClass;
 typedef struct _BraseroDataProject BraseroDataProject;
 
-struct _BraseroDataProjectClass
-{
+struct _BraseroDataProjectClass {
 #ifdef BUILD_INOTIFY
-	BraseroFileMonitorClass parent_class;
+  BraseroFileMonitorClass parent_class;
 #else
-	GObjectClass parent_class;
+  GObjectClass parent_class;
 #endif
 
-	/* virtual functions */
+  /* virtual functions */
 
-	/**
-	 * num_nodes is the number of nodes that were at the root of the 
-	 * project.
-	 */
-	void		(*reset)		(BraseroDataProject *project,
-						 guint num_nodes);
+  /**
+   * num_nodes is the number of nodes that were at the root of the
+   * project.
+   */
+  void (*reset)                (BraseroDataProject *project,
+                                guint               num_nodes);
 
-	/* NOTE: node_added is also called when there is a moved node;
-	 * in this case a node_removed is first called and then the
-	 * following function is called (mostly to match GtkTreeModel
-	 * API). To detect such a case look at uri which will then be
-	 * set to NULL.
-	 * NULL uri can also happen when it's a created directory.
-	 * if return value is FALSE, node was invalidated during call */
-	gboolean	(*node_added)		(BraseroDataProject *project,
-						 BraseroFileNode *node,
-						 const gchar *uri);
+  /* NOTE: node_added is also called when there is a moved node;
+   * in this case a node_removed is first called and then the
+   * following function is called (mostly to match GtkTreeModel
+   * API). To detect such a case look at uri which will then be
+   * set to NULL.
+   * NULL uri can also happen when it's a created directory.
+   * if return value is FALSE, node was invalidated during call */
+  gboolean (*node_added)           (BraseroDataProject *project,
+                                    BraseroFileNode    *node,
+                                    const gchar        *uri);
 
-	/* This is more an unparent signal. It shouldn't be assumed that the
-	 * node was destroyed or not destroyed. Like the above function, it is
-	 * also called when a node is moved. */
-	void		(*node_removed)		(BraseroDataProject *project,
-						 BraseroFileNode *former_parent,
-						 guint former_position,
-						 BraseroFileNode *node);
+  /* This is more an unparent signal. It shouldn't be assumed that the
+   * node was destroyed or not destroyed. Like the above function, it is
+   * also called when a node is moved. */
+  void (*node_removed)         (BraseroDataProject *project,
+                                BraseroFileNode    *former_parent,
+                                guint               former_position,
+                                BraseroFileNode    *node);
 
-	void		(*node_changed)		(BraseroDataProject *project,
-						 BraseroFileNode *node);
-	void		(*node_reordered)	(BraseroDataProject *project,
-						 BraseroFileNode *parent,
-						 gint *new_order);
+  void (*node_changed)         (BraseroDataProject *project,
+                                BraseroFileNode    *node);
+  void (*node_reordered)       (BraseroDataProject *project,
+                                BraseroFileNode    *parent,
+                                gint               *new_order);
 
-	void		(*uri_removed)		(BraseroDataProject *project,
-						 const gchar *uri);
+  void (*uri_removed)          (BraseroDataProject *project,
+                                const gchar        *uri);
 };
 
-struct _BraseroDataProject
-{
+struct _BraseroDataProject {
 #ifdef BUILD_INOTIFY
-	BraseroFileMonitor parent_instance;
+  BraseroFileMonitor parent_instance;
 #else
-	GObject parent_instance;
+  GObject parent_instance;
 #endif
 };
 
@@ -126,20 +124,20 @@ goffset
 brasero_data_project_get_sectors (BraseroDataProject *project);
 
 goffset
-brasero_data_project_improve_image_size_accuracy (goffset blocks,
-						  guint64 dir_num,
-						  BraseroImageFS fs_type);
+brasero_data_project_improve_image_size_accuracy (goffset        blocks,
+                                                  guint64        dir_num,
+                                                  BraseroImageFS fs_type);
 goffset
 brasero_data_project_get_folder_sectors (BraseroDataProject *project,
-					 BraseroFileNode *node);
+                                         BraseroFileNode    *node);
 
 gboolean
 brasero_data_project_get_contents (BraseroDataProject *project,
-				   GSList **grafts,
-				   GSList **unreadable,
-				   gboolean hidden_nodes,
-				   gboolean joliet_compat,
-				   gboolean append_slash);
+                                   GSList            **grafts,
+                                   GSList            **unreadable,
+                                   gboolean            hidden_nodes,
+                                   gboolean            joliet_compat,
+                                   gboolean            append_slash);
 
 gboolean
 brasero_data_project_is_empty (BraseroDataProject *project);
@@ -155,112 +153,112 @@ brasero_data_project_is_joliet_compliant (BraseroDataProject *project);
 
 guint
 brasero_data_project_load_contents (BraseroDataProject *project,
-				    GSList *grafts,
-				    GSList *excluded);
+                                    GSList             *grafts,
+                                    GSList             *excluded);
 
 BraseroFileNode *
 brasero_data_project_add_hidden_node (BraseroDataProject *project,
-				      const gchar *uri,
-				      const gchar *name,
-				      BraseroFileNode *parent);
+                                      const gchar        *uri,
+                                      const gchar        *name,
+                                      BraseroFileNode    *parent);
 
 BraseroFileNode *
 brasero_data_project_add_loading_node (BraseroDataProject *project,
-				       const gchar *uri,
-				       BraseroFileNode *parent);
+                                       const gchar        *uri,
+                                       BraseroFileNode    *parent);
 BraseroFileNode *
 brasero_data_project_add_node_from_info (BraseroDataProject *project,
-					 const gchar *uri,
-					 GFileInfo *info,
-					 BraseroFileNode *parent);
+                                         const gchar        *uri,
+                                         GFileInfo          *info,
+                                         BraseroFileNode    *parent);
 BraseroFileNode *
 brasero_data_project_add_empty_directory (BraseroDataProject *project,
-					  const gchar *name,
-					  BraseroFileNode *parent);
+                                          const gchar        *name,
+                                          BraseroFileNode    *parent);
 BraseroFileNode *
 brasero_data_project_add_imported_session_file (BraseroDataProject *project,
-						GFileInfo *info,
-						BraseroFileNode *parent);
+                                                GFileInfo          *info,
+                                                BraseroFileNode    *parent);
 
 void
 brasero_data_project_remove_node (BraseroDataProject *project,
-				  BraseroFileNode *node);
+                                  BraseroFileNode    *node);
 void
 brasero_data_project_destroy_node (BraseroDataProject *self,
-				   BraseroFileNode *node);
+                                   BraseroFileNode    *node);
 
 gboolean
 brasero_data_project_node_loaded (BraseroDataProject *project,
-				  BraseroFileNode *node,
-				  const gchar *uri,
-				  GFileInfo *info);
+                                  BraseroFileNode    *node,
+                                  const gchar        *uri,
+                                  GFileInfo          *info);
 void
 brasero_data_project_node_reloaded (BraseroDataProject *project,
-				    BraseroFileNode *node,
-				    const gchar *uri,
-				    GFileInfo *info);
+                                    BraseroFileNode    *node,
+                                    const gchar        *uri,
+                                    GFileInfo          *info);
 void
 brasero_data_project_directory_node_loaded (BraseroDataProject *project,
-					    BraseroFileNode *parent);
+                                            BraseroFileNode    *parent);
 
 gboolean
 brasero_data_project_rename_node (BraseroDataProject *project,
-				  BraseroFileNode *node,
-				  const gchar *name);
+                                  BraseroFileNode    *node,
+                                  const gchar        *name);
 
 gboolean
 brasero_data_project_move_node (BraseroDataProject *project,
-				BraseroFileNode *node,
-				BraseroFileNode *parent);
+                                BraseroFileNode    *node,
+                                BraseroFileNode    *parent);
 
 void
 brasero_data_project_restore_uri (BraseroDataProject *project,
-				  const gchar *uri);
+                                  const gchar        *uri);
 void
 brasero_data_project_exclude_uri (BraseroDataProject *project,
-				  const gchar *uri);
+                                  const gchar        *uri);
 
 guint
 brasero_data_project_reference_new (BraseroDataProject *project,
-				    BraseroFileNode *node);
+                                    BraseroFileNode    *node);
 void
 brasero_data_project_reference_free (BraseroDataProject *project,
-				     guint reference);
+                                     guint               reference);
 BraseroFileNode *
 brasero_data_project_reference_get (BraseroDataProject *project,
-				    guint reference);
+                                    guint               reference);
 
 BraseroFileNode *
 brasero_data_project_get_root (BraseroDataProject *project);
 
 gchar *
 brasero_data_project_node_to_uri (BraseroDataProject *project,
-				  BraseroFileNode *node);
+                                  BraseroFileNode    *node);
 gchar *
 brasero_data_project_node_to_path (BraseroDataProject *self,
-				   BraseroFileNode *node);
+                                   BraseroFileNode    *node);
 
 void
 brasero_data_project_set_sort_function (BraseroDataProject *project,
-					GtkSortType sort_type,
-					GCompareFunc sort_func);
+                                        GtkSortType         sort_type,
+                                        GCompareFunc        sort_func);
 
 BraseroFileNode *
 brasero_data_project_watch_path (BraseroDataProject *project,
-				 const gchar *path);
+                                 const gchar        *path);
 
 BraseroBurnResult
 brasero_data_project_span (BraseroDataProject *project,
-			   goffset max_sectors,
-			   gboolean append_slash,
-			   gboolean joliet,
-			   BraseroTrackData *track);
+                           goffset             max_sectors,
+                           gboolean            append_slash,
+                           gboolean            joliet,
+                           BraseroTrackData   *track);
 BraseroBurnResult
 brasero_data_project_span_again (BraseroDataProject *project);
 
 BraseroBurnResult
 brasero_data_project_span_possible (BraseroDataProject *project,
-				    goffset max_sectors);
+                                    goffset             max_sectors);
 goffset
 brasero_data_project_get_max_space (BraseroDataProject *self);
 

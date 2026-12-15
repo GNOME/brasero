@@ -20,9 +20,9 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef SONG_PROPERTIES_H
@@ -37,17 +37,17 @@ G_BEGIN_DECLS
 
 #define BRASERO_TYPE_SONG_PROPS         (brasero_song_props_get_type ())
 #define BRASERO_SONG_PROPS(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), BRASERO_TYPE_SONG_PROPS, BraseroSongProps))
-#define BRASERO_SONG_PROPS_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), BRASERO_TYPE_SONG_PROPS, BraseroSongPropsClass))
+#define BRASERO_SONG_PROPS_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST ((k), BRASERO_TYPE_SONG_PROPS, BraseroSongPropsClass))
 #define BRASERO_IS_SONG_PROPS(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), BRASERO_TYPE_SONG_PROPS))
 #define BRASERO_IS_SONG_PROPS_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), BRASERO_TYPE_SONG_PROPS))
 #define BRASERO_SONG_PROPS_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), BRASERO_TYPE_SONG_PROPS, BraseroSongPropsClass))
 
 typedef struct {
-	GtkDialog parent;
+  GtkDialog parent;
 } BraseroSongProps;
 
 typedef struct {
-	GtkDialogClass parent_class;
+  GtkDialogClass parent_class;
 } BraseroSongPropsClass;
 
 GType brasero_song_props_get_type (void);
@@ -55,24 +55,24 @@ GtkWidget *brasero_song_props_new (void);
 
 void
 brasero_song_props_get_properties (BraseroSongProps *self,
-				   gchar **artist,
-				   gchar **title,
-				   gchar **composer,
-				   gchar **isrc,
-				   gint64 *start,
-				   gint64 *end,
-				   gint64 *gap);
+                                   gchar           **artist,
+                                   gchar           **title,
+                                   gchar           **composer,
+                                   gchar           **isrc,
+                                   gint64           *start,
+                                   gint64           *end,
+                                   gint64           *gap);
 void
 brasero_song_props_set_properties (BraseroSongProps *self,
-				   gint track_num,
-				   const gchar *artist,
-				   const gchar *title,
-				   const gchar *composer,
-				   const gchar *isrc,
-				   gint64 length,
-				   gint64 start,
-				   gint64 end,
-				   gint64 gap);
+                                   gint              track_num,
+                                   const gchar      *artist,
+                                   const gchar      *title,
+                                   const gchar      *composer,
+                                   const gchar      *isrc,
+                                   gint64            length,
+                                   gint64            start,
+                                   gint64            end,
+                                   gint64            gap);
 
 G_END_DECLS
 

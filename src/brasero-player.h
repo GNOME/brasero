@@ -20,9 +20,9 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifdef HAVE_CONFIG_H
@@ -40,20 +40,20 @@ G_BEGIN_DECLS
 
 #define BRASERO_TYPE_PLAYER         (brasero_player_get_type ())
 #define BRASERO_PLAYER(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), BRASERO_TYPE_PLAYER, BraseroPlayer))
-#define BRASERO_PLAYER_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), BRASERO_TYPE_PLAYER, BraseroPlayerClass))
+#define BRASERO_PLAYER_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST ((k), BRASERO_TYPE_PLAYER, BraseroPlayerClass))
 #define BRASERO_IS_PLAYER(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), BRASERO_TYPE_PLAYER))
 #define BRASERO_IS_PLAYER_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), BRASERO_TYPE_PLAYER))
 #define BRASERO_PLAYER_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), BRASERO_TYPE_PLAYER, BraseroPlayerClass))
 
 typedef struct {
-	GtkAlignment parent;
+  GtkAlignment parent;
 } BraseroPlayer;
 
 typedef struct {
-	GtkAlignmentClass parent_class;
+  GtkAlignmentClass parent_class;
 
-	void		(*error)	(BraseroPlayer *player);
-	void		(*ready)	(BraseroPlayer *player);
+  void (*error)        (BraseroPlayer *player);
+  void (*ready)        (BraseroPlayer *player);
 } BraseroPlayerClass;
 
 GType brasero_player_get_type (void);
@@ -61,11 +61,11 @@ GtkWidget *brasero_player_new (void);
 
 void
 brasero_player_set_uri (BraseroPlayer *player,
-			const gchar *uri);
+                        const gchar   *uri);
 void
-brasero_player_set_boundaries (BraseroPlayer *player, 
-			       gint64 start,
-			       gint64 end);
+brasero_player_set_boundaries (BraseroPlayer *player,
+                               gint64         start,
+                               gint64         end);
 
 G_END_DECLS
 

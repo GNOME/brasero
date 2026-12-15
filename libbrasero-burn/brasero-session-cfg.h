@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_SESSION_CFG_H_
@@ -48,14 +48,12 @@ G_BEGIN_DECLS
 typedef struct _BraseroSessionCfgClass BraseroSessionCfgClass;
 typedef struct _BraseroSessionCfg BraseroSessionCfg;
 
-struct _BraseroSessionCfgClass
-{
-	BraseroSessionSpanClass parent_class;
+struct _BraseroSessionCfgClass {
+  BraseroSessionSpanClass parent_class;
 };
 
-struct _BraseroSessionCfg
-{
-	BraseroSessionSpan parent_instance;
+struct _BraseroSessionCfg {
+  BraseroSessionSpan parent_instance;
 };
 
 GType brasero_session_cfg_get_type (void) G_GNUC_CONST;
@@ -65,23 +63,23 @@ GType brasero_session_cfg_get_type (void) G_GNUC_CONST;
  */
 
 typedef enum {
-	BRASERO_SESSION_VALID				= 0,
-	BRASERO_SESSION_NO_CD_TEXT			= 1,
-	BRASERO_SESSION_NOT_READY,
-	BRASERO_SESSION_EMPTY,
-	BRASERO_SESSION_NO_INPUT_IMAGE,
-	BRASERO_SESSION_UNKNOWN_IMAGE,
-	BRASERO_SESSION_NO_INPUT_MEDIUM,
-	BRASERO_SESSION_NO_OUTPUT,
-	BRASERO_SESSION_INSUFFICIENT_SPACE,
-	BRASERO_SESSION_OVERBURN_NECESSARY,
-	BRASERO_SESSION_NOT_SUPPORTED,
-	BRASERO_SESSION_DISC_PROTECTED
+  BRASERO_SESSION_VALID                           = 0,
+  BRASERO_SESSION_NO_CD_TEXT                      = 1,
+  BRASERO_SESSION_NOT_READY,
+  BRASERO_SESSION_EMPTY,
+  BRASERO_SESSION_NO_INPUT_IMAGE,
+  BRASERO_SESSION_UNKNOWN_IMAGE,
+  BRASERO_SESSION_NO_INPUT_MEDIUM,
+  BRASERO_SESSION_NO_OUTPUT,
+  BRASERO_SESSION_INSUFFICIENT_SPACE,
+  BRASERO_SESSION_OVERBURN_NECESSARY,
+  BRASERO_SESSION_NOT_SUPPORTED,
+  BRASERO_SESSION_DISC_PROTECTED
 } BraseroSessionError;
 
-#define BRASERO_SESSION_IS_VALID(result_MACRO)					\
-	((result_MACRO) == BRASERO_SESSION_VALID ||				\
-	 (result_MACRO) == BRASERO_SESSION_NO_CD_TEXT)
+#define BRASERO_SESSION_IS_VALID(result_MACRO)                                  \
+        ((result_MACRO) == BRASERO_SESSION_VALID ||                             \
+         (result_MACRO) == BRASERO_SESSION_NO_CD_TEXT)
 
 BraseroSessionCfg *
 brasero_session_cfg_new (void);
@@ -91,16 +89,16 @@ brasero_session_cfg_get_error (BraseroSessionCfg *cfg);
 
 void
 brasero_session_cfg_add_flags (BraseroSessionCfg *cfg,
-			       BraseroBurnFlag flags);
+                               BraseroBurnFlag    flags);
 void
 brasero_session_cfg_remove_flags (BraseroSessionCfg *cfg,
-				  BraseroBurnFlag flags);
+                                  BraseroBurnFlag    flags);
 gboolean
 brasero_session_cfg_is_supported (BraseroSessionCfg *cfg,
-				  BraseroBurnFlag flag);
+                                  BraseroBurnFlag    flag);
 gboolean
 brasero_session_cfg_is_compulsory (BraseroSessionCfg *cfg,
-				   BraseroBurnFlag flag);
+                                   BraseroBurnFlag    flag);
 
 gboolean
 brasero_session_cfg_has_default_output_path (BraseroSessionCfg *cfg);

@@ -2,22 +2,22 @@
 /*
  * brasero
  * Copyright (C) Philippe Rouquier 2007-2008 <bonfire-app@wanadoo.fr>
- * 
+ *
  *  Brasero is free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
  *  the Free Software Foundation; either version 2 of the License, or
  *  (at your option) any later version.
- * 
+ *
  * brasero is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  * See the GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with brasero.  If not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifdef HAVE_CONFIG_H
@@ -46,29 +46,27 @@ G_BEGIN_DECLS
 typedef struct _BraseroPreviewClass BraseroPreviewClass;
 typedef struct _BraseroPreview BraseroPreview;
 
-struct _BraseroPreviewClass
-{
-	GtkAlignmentClass parent_class;
+struct _BraseroPreviewClass {
+  GtkAlignmentClass parent_class;
 };
 
-struct _BraseroPreview
-{
-	GtkAlignment parent_instance;
+struct _BraseroPreview {
+  GtkAlignment parent_instance;
 };
 
 GType brasero_preview_get_type (void) G_GNUC_CONST;
 GtkWidget *brasero_preview_new (void);
 
 void
-brasero_preview_add_source (BraseroPreview *preview,
-			    BraseroURIContainer *source);
+brasero_preview_add_source (BraseroPreview      *preview,
+                            BraseroURIContainer *source);
 
 void
 brasero_preview_hide (BraseroPreview *preview);
 
 void
 brasero_preview_set_enabled (BraseroPreview *self,
-			     gboolean preview);
+                             gboolean        preview);
 
 G_END_DECLS
 

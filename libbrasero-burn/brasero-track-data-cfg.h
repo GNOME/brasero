@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_TRACK_DATA_CFG_H_
@@ -43,23 +43,23 @@ G_BEGIN_DECLS
  */
 
 /* This DND target when moving nodes inside ourselves */
-#define BRASERO_DND_TARGET_DATA_TRACK_REFERENCE_LIST	"GTK_TREE_MODEL_ROW"
+#define BRASERO_DND_TARGET_DATA_TRACK_REFERENCE_LIST    "GTK_TREE_MODEL_ROW"
 
 typedef enum {
-	BRASERO_DATA_TREE_MODEL_NAME		= 0,
-	BRASERO_DATA_TREE_MODEL_URI,
-	BRASERO_DATA_TREE_MODEL_MIME_DESC,
-	BRASERO_DATA_TREE_MODEL_MIME_ICON,
-	BRASERO_DATA_TREE_MODEL_SIZE,
-	BRASERO_DATA_TREE_MODEL_SHOW_PERCENT,
-	BRASERO_DATA_TREE_MODEL_PERCENT,
-	BRASERO_DATA_TREE_MODEL_STYLE,
-	BRASERO_DATA_TREE_MODEL_COLOR,
-	BRASERO_DATA_TREE_MODEL_EDITABLE,
-	BRASERO_DATA_TREE_MODEL_IS_FILE,
-	BRASERO_DATA_TREE_MODEL_IS_LOADING,
-	BRASERO_DATA_TREE_MODEL_IS_IMPORTED,
-	BRASERO_DATA_TREE_MODEL_COL_NUM
+  BRASERO_DATA_TREE_MODEL_NAME            = 0,
+  BRASERO_DATA_TREE_MODEL_URI,
+  BRASERO_DATA_TREE_MODEL_MIME_DESC,
+  BRASERO_DATA_TREE_MODEL_MIME_ICON,
+  BRASERO_DATA_TREE_MODEL_SIZE,
+  BRASERO_DATA_TREE_MODEL_SHOW_PERCENT,
+  BRASERO_DATA_TREE_MODEL_PERCENT,
+  BRASERO_DATA_TREE_MODEL_STYLE,
+  BRASERO_DATA_TREE_MODEL_COLOR,
+  BRASERO_DATA_TREE_MODEL_EDITABLE,
+  BRASERO_DATA_TREE_MODEL_IS_FILE,
+  BRASERO_DATA_TREE_MODEL_IS_LOADING,
+  BRASERO_DATA_TREE_MODEL_IS_IMPORTED,
+  BRASERO_DATA_TREE_MODEL_COL_NUM
 } BraseroTrackDataCfgColumn;
 
 
@@ -73,14 +73,12 @@ typedef enum {
 typedef struct _BraseroTrackDataCfgClass BraseroTrackDataCfgClass;
 typedef struct _BraseroTrackDataCfg BraseroTrackDataCfg;
 
-struct _BraseroTrackDataCfgClass
-{
-	BraseroTrackDataClass parent_class;
+struct _BraseroTrackDataCfgClass {
+  BraseroTrackDataClass parent_class;
 };
 
-struct _BraseroTrackDataCfg
-{
-	BraseroTrackData parent_instance;
+struct _BraseroTrackDataCfg {
+  BraseroTrackData parent_instance;
 };
 
 GType brasero_track_data_cfg_get_type (void) G_GNUC_CONST;
@@ -90,28 +88,28 @@ brasero_track_data_cfg_new (void);
 
 gboolean
 brasero_track_data_cfg_add (BraseroTrackDataCfg *track,
-			    const gchar *uri,
-			    GtkTreePath *parent);
+                            const gchar         *uri,
+                            GtkTreePath         *parent);
 GtkTreePath *
 brasero_track_data_cfg_add_empty_directory (BraseroTrackDataCfg *track,
-					    const gchar *name,
-					    GtkTreePath *parent);
+                                            const gchar         *name,
+                                            GtkTreePath         *parent);
 
 gboolean
 brasero_track_data_cfg_remove (BraseroTrackDataCfg *track,
-			       GtkTreePath *treepath);
+                               GtkTreePath         *treepath);
 gboolean
 brasero_track_data_cfg_rename (BraseroTrackDataCfg *track,
-			       const gchar *newname,
-			       GtkTreePath *treepath);
+                               const gchar         *newname,
+                               GtkTreePath         *treepath);
 
 gboolean
 brasero_track_data_cfg_reset (BraseroTrackDataCfg *track);
 
 gboolean
 brasero_track_data_cfg_load_medium (BraseroTrackDataCfg *track,
-				    BraseroMedium *medium,
-				    GError **error);
+                                    BraseroMedium       *medium,
+                                    GError             **error);
 void
 brasero_track_data_cfg_unload_current_medium (BraseroTrackDataCfg *track);
 
@@ -127,23 +125,23 @@ brasero_track_data_cfg_get_available_media (BraseroTrackDataCfg *track);
 
 void
 brasero_track_data_cfg_dont_filter_uri (BraseroTrackDataCfg *track,
-					const gchar *uri);
+                                        const gchar         *uri);
 
 GSList *
 brasero_track_data_cfg_get_restored_list (BraseroTrackDataCfg *track);
 
 enum  {
-	BRASERO_FILTERED_STOCK_ID_COL,
-	BRASERO_FILTERED_URI_COL,
-	BRASERO_FILTERED_STATUS_COL,
-	BRASERO_FILTERED_FATAL_ERROR_COL,
-	BRASERO_FILTERED_NB_COL,
+  BRASERO_FILTERED_STOCK_ID_COL,
+  BRASERO_FILTERED_URI_COL,
+  BRASERO_FILTERED_STATUS_COL,
+  BRASERO_FILTERED_FATAL_ERROR_COL,
+  BRASERO_FILTERED_NB_COL,
 };
 
 
 void
 brasero_track_data_cfg_restore (BraseroTrackDataCfg *track,
-				GtkTreePath *treepath);
+                                GtkTreePath         *treepath);
 
 GtkTreeModel *
 brasero_track_data_cfg_get_filtered_model (BraseroTrackDataCfg *track);
@@ -155,14 +153,14 @@ brasero_track_data_cfg_get_filtered_model (BraseroTrackDataCfg *track);
 
 BraseroBurnResult
 brasero_track_data_cfg_span (BraseroTrackDataCfg *track,
-			     goffset sectors,
-			     BraseroTrackData *new_track);
+                             goffset              sectors,
+                             BraseroTrackData    *new_track);
 BraseroBurnResult
 brasero_track_data_cfg_span_again (BraseroTrackDataCfg *track);
 
 BraseroBurnResult
 brasero_track_data_cfg_span_possible (BraseroTrackDataCfg *track,
-				      goffset sectors);
+                                      goffset              sectors);
 
 goffset
 brasero_track_data_cfg_span_max_space (BraseroTrackDataCfg *track);
@@ -182,8 +180,8 @@ brasero_track_data_cfg_get_icon_path (BraseroTrackDataCfg *track);
 
 gboolean
 brasero_track_data_cfg_set_icon (BraseroTrackDataCfg *track,
-				 const gchar *icon_path,
-				 GError **error);
+                                 const gchar         *icon_path,
+                                 GError             **error);
 
 G_END_DECLS
 

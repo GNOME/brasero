@@ -20,9 +20,9 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef PROJECT_TYPE_CHOOSER_H
@@ -39,24 +39,24 @@ G_BEGIN_DECLS
 
 #define BRASERO_TYPE_PROJECT_TYPE_CHOOSER         (brasero_project_type_chooser_get_type ())
 #define BRASERO_PROJECT_TYPE_CHOOSER(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), BRASERO_TYPE_PROJECT_TYPE_CHOOSER, BraseroProjectTypeChooser))
-#define BRASERO_PROJECT_TYPE_CHOOSER_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k),BRASERO_TYPE_PROJECT_TYPE_CHOOSER, BraseroProjectTypeChooserClass))
+#define BRASERO_PROJECT_TYPE_CHOOSER_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST ((k), BRASERO_TYPE_PROJECT_TYPE_CHOOSER, BraseroProjectTypeChooserClass))
 #define BRASERO_IS_PROJECT_TYPE_CHOOSER(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), BRASERO_TYPE_PROJECT_TYPE_CHOOSER))
 #define BRASERO_IS_PROJECT_TYPE_CHOOSER_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), BRASERO_TYPE_PROJECT_TYPE_CHOOSER))
 #define BRASERO_PROJECT_TYPE_CHOOSER_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), BRASERO_TYPE_PROJECT_TYPE_CHOOSER, BraseroProjectTypeChooserClass))
 
 typedef struct {
-	GtkBox parent;
+  GtkBox parent;
 } BraseroProjectTypeChooser;
 
 typedef struct {
-	GtkBoxClass parent_class;
+  GtkBoxClass parent_class;
 
-	void	(*last_saved_clicked)	(BraseroProjectTypeChooser *chooser,
-					 const gchar *path);
-	void	(*recent_clicked)	(BraseroProjectTypeChooser *chooser,
-					 const gchar *uri);
-	void	(*chosen)		(BraseroProjectTypeChooser *chooser,
-					 BraseroProjectType type);
+  void (*last_saved_clicked)   (BraseroProjectTypeChooser *chooser,
+                                const gchar               *path);
+  void (*recent_clicked)       (BraseroProjectTypeChooser *chooser,
+                                const gchar               *uri);
+  void (*chosen)               (BraseroProjectTypeChooser *chooser,
+                                BraseroProjectType         type);
 } BraseroProjectTypeChooserClass;
 
 GType brasero_project_type_chooser_get_type (void);
@@ -64,4 +64,4 @@ GtkWidget *brasero_project_type_chooser_new (void);
 
 G_END_DECLS
 
-#endif				/* PROJECT_TYPE_CHOOSER_H */
+#endif                          /* PROJECT_TYPE_CHOOSER_H */

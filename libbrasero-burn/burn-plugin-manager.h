@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_PLUGIN_MANAGER_H_
@@ -49,17 +49,15 @@ G_BEGIN_DECLS
 typedef struct _BraseroPluginManagerClass BraseroPluginManagerClass;
 typedef struct _BraseroPluginManager BraseroPluginManager;
 
-struct _BraseroPluginManagerClass
-{
-	GObjectClass parent_class;
+struct _BraseroPluginManagerClass {
+  GObjectClass parent_class;
 
-	/* <Signals>*/
-	void	(*caps_changed)	(BraseroPluginManager *manager);
+  /* <Signals>*/
+  void (*caps_changed) (BraseroPluginManager *manager);
 };
 
-struct _BraseroPluginManager
-{
-	GObject parent_instance;
+struct _BraseroPluginManager {
+  GObject parent_instance;
 };
 
 GType

@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-misc is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_JACKET_BUFFER_H_
@@ -47,14 +47,12 @@ G_BEGIN_DECLS
 typedef struct _BraseroJacketBufferClass BraseroJacketBufferClass;
 typedef struct _BraseroJacketBuffer BraseroJacketBuffer;
 
-struct _BraseroJacketBufferClass
-{
-	GtkTextBufferClass parent_class;
+struct _BraseroJacketBufferClass {
+  GtkTextBufferClass parent_class;
 };
 
-struct _BraseroJacketBuffer
-{
-	GtkTextBuffer parent_instance;
+struct _BraseroJacketBuffer {
+  GtkTextBuffer parent_instance;
 };
 
 GType brasero_jacket_buffer_get_type (void) G_GNUC_CONST;
@@ -64,26 +62,26 @@ brasero_jacket_buffer_new (void);
 
 void
 brasero_jacket_buffer_add_default_tag (BraseroJacketBuffer *self,
-				       GtkTextTag *tag);
+                                       GtkTextTag          *tag);
 
 void
 brasero_jacket_buffer_get_attributes (BraseroJacketBuffer *self,
-				      GtkTextAttributes *attributes);
+                                      GtkTextAttributes   *attributes);
 
 void
 brasero_jacket_buffer_set_default_text (BraseroJacketBuffer *self,
-					const gchar *default_text);
+                                        const gchar         *default_text);
 
 void
 brasero_jacket_buffer_show_default_text (BraseroJacketBuffer *self,
-					 gboolean show);
+                                         gboolean             show);
 
 gchar *
 brasero_jacket_buffer_get_text (BraseroJacketBuffer *self,
-				GtkTextIter *start,
-				GtkTextIter *end,
-				gboolean invisible_chars,
-				gboolean get_default_text);
+                                GtkTextIter         *start,
+                                GtkTextIter         *end,
+                                gboolean             invisible_chars,
+                                gboolean             get_default_text);
 
 G_END_DECLS
 

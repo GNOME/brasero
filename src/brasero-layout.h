@@ -20,9 +20,9 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef BRASERO_LAYOUT_H
@@ -41,24 +41,24 @@ G_BEGIN_DECLS
 
 #define BRASERO_TYPE_LAYOUT         (brasero_layout_get_type ())
 #define BRASERO_LAYOUT(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), BRASERO_TYPE_LAYOUT, BraseroLayout))
-#define BRASERO_LAYOUT_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), BRASERO_TYPE_LAYOUT, BraseroLayoutClass))
+#define BRASERO_LAYOUT_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST ((k), BRASERO_TYPE_LAYOUT, BraseroLayoutClass))
 #define BRASERO_IS_LAYOUT(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), BRASERO_TYPE_LAYOUT))
 #define BRASERO_IS_LAYOUT_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), BRASERO_TYPE_LAYOUT))
 #define BRASERO_LAYOUT_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), BRASERO_TYPE_LAYOUT, BraseroLayoutClass))
 
 typedef enum {
-	BRASERO_LAYOUT_NONE		= 0,
-	BRASERO_LAYOUT_AUDIO		= 1,
-	BRASERO_LAYOUT_DATA		= 1 << 1,
-	BRASERO_LAYOUT_VIDEO		= 1 << 2
+  BRASERO_LAYOUT_NONE             = 0,
+  BRASERO_LAYOUT_AUDIO            = 1,
+  BRASERO_LAYOUT_DATA             = 1 << 1,
+  BRASERO_LAYOUT_VIDEO            = 1 << 2
 } BraseroLayoutType;
 
 typedef struct {
-	GtkPaned parent;
+  GtkPaned parent;
 } BraseroLayout;
 
 typedef struct {
-	GtkPanedClass parent_class;
+  GtkPanedClass parent_class;
 } BraseroLayoutClass;
 
 GType brasero_layout_get_type (void);
@@ -66,25 +66,25 @@ GtkWidget *brasero_layout_new (void);
 
 void
 brasero_layout_add_project (BraseroLayout *layout,
-			    GtkWidget *project);
+                            GtkWidget     *project);
 void
-brasero_layout_add_preview (BraseroLayout*layout,
-			    GtkWidget *preview);
+brasero_layout_add_preview (BraseroLayout *layout,
+                            GtkWidget     *preview);
 
 void
-brasero_layout_add_source (BraseroLayout *layout,
-			   GtkWidget *child,
-			   const gchar *id,
-			   const gchar *subtitle,
-			   const gchar *icon_name,
-			   BraseroLayoutType types);
+brasero_layout_add_source (BraseroLayout    *layout,
+                           GtkWidget        *child,
+                           const gchar      *id,
+                           const gchar      *subtitle,
+                           const gchar      *icon_name,
+                           BraseroLayoutType types);
 void
-brasero_layout_load (BraseroLayout *layout,
-		     BraseroLayoutType type);
+brasero_layout_load (BraseroLayout    *layout,
+                     BraseroLayoutType type);
 
 void
 brasero_layout_register_ui (BraseroLayout *layout,
-			    GtkUIManager *manager);
+                            GtkUIManager  *manager);
 
 G_END_DECLS
 

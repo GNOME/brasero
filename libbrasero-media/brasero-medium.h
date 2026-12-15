@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-media is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #include <glib-object.h>
@@ -60,14 +60,12 @@ typedef struct _BraseroMedium BraseroMedium;
  **/
 typedef struct _BraseroDrive BraseroDrive;
 
-struct _BraseroMediumClass
-{
-	GObjectClass parent_class;
+struct _BraseroMediumClass {
+  GObjectClass parent_class;
 };
 
-struct _BraseroMedium
-{
-	GObject parent_instance;
+struct _BraseroMedium {
+  GObject parent_instance;
 };
 
 GType brasero_medium_get_type (void) G_GNUC_CONST;
@@ -84,18 +82,18 @@ brasero_medium_get_write_speeds (BraseroMedium *medium);
 
 void
 brasero_medium_get_free_space (BraseroMedium *medium,
-			       goffset *bytes,
-			       goffset *blocks);
+                               goffset       *bytes,
+                               goffset       *blocks);
 
 void
 brasero_medium_get_capacity (BraseroMedium *medium,
-			     goffset *bytes,
-			     goffset *blocks);
+                             goffset       *bytes,
+                             goffset       *blocks);
 
 void
 brasero_medium_get_data_size (BraseroMedium *medium,
-			      goffset *bytes,
-			      goffset *blocks);
+                              goffset       *bytes,
+                              goffset       *blocks);
 
 gint64
 brasero_medium_get_next_writable_address (BraseroMedium *medium);
@@ -123,25 +121,25 @@ brasero_medium_get_track_num (BraseroMedium *medium);
 
 gboolean
 brasero_medium_get_last_data_track_space (BraseroMedium *medium,
-					  goffset *bytes,
-					  goffset *sectors);
+                                          goffset       *bytes,
+                                          goffset       *sectors);
 
 gboolean
 brasero_medium_get_last_data_track_address (BraseroMedium *medium,
-					    goffset *bytes,
-					    goffset *sectors);
+                                            goffset       *bytes,
+                                            goffset       *sectors);
 
 gboolean
 brasero_medium_get_track_space (BraseroMedium *medium,
-				guint num,
-				goffset *bytes,
-				goffset *sectors);
+                                guint          num,
+                                goffset       *bytes,
+                                goffset       *sectors);
 
 gboolean
 brasero_medium_get_track_address (BraseroMedium *medium,
-				  guint num,
-				  goffset *bytes,
-				  goffset *sectors);
+                                  guint          num,
+                                  goffset       *bytes,
+                                  goffset       *sectors);
 
 gboolean
 brasero_medium_can_use_dummy_for_sao (BraseroMedium *medium);

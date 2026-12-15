@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-misc is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_JACKET_BACKGROUND_H_
@@ -38,17 +38,17 @@
 G_BEGIN_DECLS
 
 typedef enum {
-	BRASERO_JACKET_IMAGE_NONE	= 0,
-	BRASERO_JACKET_IMAGE_CENTER	= 1,
-	BRASERO_JACKET_IMAGE_TILE,
-	BRASERO_JACKET_IMAGE_STRETCH
+  BRASERO_JACKET_IMAGE_NONE       = 0,
+  BRASERO_JACKET_IMAGE_CENTER     = 1,
+  BRASERO_JACKET_IMAGE_TILE,
+  BRASERO_JACKET_IMAGE_STRETCH
 } BraseroJacketImageStyle;
 
 typedef enum {
-	BRASERO_JACKET_COLOR_NONE	= 0,
-	BRASERO_JACKET_COLOR_SOLID	= 1,
-	BRASERO_JACKET_COLOR_HGRADIENT,
-	BRASERO_JACKET_COLOR_VGRADIENT
+  BRASERO_JACKET_COLOR_NONE       = 0,
+  BRASERO_JACKET_COLOR_SOLID      = 1,
+  BRASERO_JACKET_COLOR_HGRADIENT,
+  BRASERO_JACKET_COLOR_VGRADIENT
 } BraseroJacketColorStyle;
 
 #define BRASERO_TYPE_JACKET_BACKGROUND             (brasero_jacket_background_get_type ())
@@ -61,14 +61,12 @@ typedef enum {
 typedef struct _BraseroJacketBackgroundClass BraseroJacketBackgroundClass;
 typedef struct _BraseroJacketBackground BraseroJacketBackground;
 
-struct _BraseroJacketBackgroundClass
-{
-	GtkDialogClass parent_class;
+struct _BraseroJacketBackgroundClass {
+  GtkDialogClass parent_class;
 };
 
-struct _BraseroJacketBackground
-{
-	GtkDialog parent_instance;
+struct _BraseroJacketBackground {
+  GtkDialog parent_instance;
 };
 
 GType brasero_jacket_background_get_type (void) G_GNUC_CONST;
@@ -87,25 +85,25 @@ brasero_jacket_background_get_image_path (BraseroJacketBackground *back);
 
 void
 brasero_jacket_background_get_color (BraseroJacketBackground *back,
-				     GdkColor *color,
-				     GdkColor *color2);
+                                     GdkColor                *color,
+                                     GdkColor                *color2);
 
 void
 brasero_jacket_background_set_color_style (BraseroJacketBackground *back,
-					   BraseroJacketColorStyle style);
+                                           BraseroJacketColorStyle  style);
 
 void
 brasero_jacket_background_set_image_style (BraseroJacketBackground *back,
-					   BraseroJacketImageStyle style);
+                                           BraseroJacketImageStyle  style);
 
 void
 brasero_jacket_background_set_image_path (BraseroJacketBackground *back,
-					  const gchar *path);
+                                          const gchar             *path);
 
 void
 brasero_jacket_background_set_color (BraseroJacketBackground *back,
-				     GdkColor *color,
-				     GdkColor *color2);
+                                     GdkColor                *color,
+                                     GdkColor                *color2);
 G_END_DECLS
 
 #endif /* _BRASERO_JACKET_BACKGROUND_H_ */

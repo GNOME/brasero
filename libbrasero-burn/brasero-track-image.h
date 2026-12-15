@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BURN_TRACK_IMAGE_H_
@@ -48,22 +48,20 @@ G_BEGIN_DECLS
 typedef struct _BraseroTrackImageClass BraseroTrackImageClass;
 typedef struct _BraseroTrackImage BraseroTrackImage;
 
-struct _BraseroTrackImageClass
-{
-	BraseroTrackClass parent_class;
+struct _BraseroTrackImageClass {
+  BraseroTrackClass parent_class;
 
-	BraseroBurnResult	(*set_source)		(BraseroTrackImage *track,
-							 const gchar *image,
-							 const gchar *toc,
-							 BraseroImageFormat format);
+  BraseroBurnResult (*set_source)           (BraseroTrackImage *track,
+                                             const gchar       *image,
+                                             const gchar       *toc,
+                                             BraseroImageFormat format);
 
-	BraseroBurnResult       (*set_block_num)	(BraseroTrackImage *track,
-							 goffset blocks);
+  BraseroBurnResult (*set_block_num)        (BraseroTrackImage *track,
+                                             goffset            blocks);
 };
 
-struct _BraseroTrackImage
-{
-	BraseroTrack parent_instance;
+struct _BraseroTrackImage {
+  BraseroTrack parent_instance;
 };
 
 GType brasero_track_image_get_type (void) G_GNUC_CONST;
@@ -73,21 +71,21 @@ brasero_track_image_new (void);
 
 BraseroBurnResult
 brasero_track_image_set_source (BraseroTrackImage *track,
-				const gchar *image,
-				const gchar *toc,
-				BraseroImageFormat format);
+                                const gchar       *image,
+                                const gchar       *toc,
+                                BraseroImageFormat format);
 
 BraseroBurnResult
 brasero_track_image_set_block_num (BraseroTrackImage *track,
-				   goffset blocks);
+                                   goffset            blocks);
 
 gchar *
 brasero_track_image_get_source (BraseroTrackImage *track,
-				gboolean uri);
+                                gboolean           uri);
 
 gchar *
 brasero_track_image_get_toc_source (BraseroTrackImage *track,
-				    gboolean uri);
+                                    gboolean           uri);
 
 BraseroImageFormat
 brasero_track_image_get_format (BraseroTrackImage *track);

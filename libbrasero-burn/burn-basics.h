@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BURN_BASICS_H
@@ -39,11 +39,11 @@
 
 G_BEGIN_DECLS
 
-#define BRASERO_BURN_TMP_FILE_NAME		"brasero_tmp_XXXXXX"
+#define BRASERO_BURN_TMP_FILE_NAME              "brasero_tmp_XXXXXX"
 
-#define BRASERO_MD5_FILE			".checksum.md5"
-#define BRASERO_SHA1_FILE			".checksum.sha1"
-#define BRASERO_SHA256_FILE			".checksum.sha256"
+#define BRASERO_MD5_FILE                        ".checksum.md5"
+#define BRASERO_SHA1_FILE                       ".checksum.sha1"
+#define BRASERO_SHA256_FILE                     ".checksum.sha256"
 
 #define BRASERO_BURN_FLAG_ALL 0xFFFF
 
@@ -57,8 +57,8 @@ gchar *
 brasero_string_get_uri (const gchar *uri);
 
 gboolean
-brasero_check_flags_for_drive (BraseroDrive *drive,
-			       BraseroBurnFlag flags);
+brasero_check_flags_for_drive (BraseroDrive   *drive,
+                               BraseroBurnFlag flags);
 
 void
 brasero_burn_play_sound (const gchar *event_id,

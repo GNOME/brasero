@@ -21,9 +21,9 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef PROJECT_H
@@ -45,19 +45,19 @@ G_BEGIN_DECLS
 
 #define BRASERO_TYPE_PROJECT         (brasero_project_get_type ())
 #define BRASERO_PROJECT(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), BRASERO_TYPE_PROJECT, BraseroProject))
-#define BRASERO_PROJECT_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), BRASERO_TYPE_PROJECT, BraseroProjectClass))
+#define BRASERO_PROJECT_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST ((k), BRASERO_TYPE_PROJECT, BraseroProjectClass))
 #define BRASERO_IS_PROJECT(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), BRASERO_TYPE_PROJECT))
 #define BRASERO_IS_PROJECT_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), BRASERO_TYPE_PROJECT))
 #define BRASERO_PROJECT_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), BRASERO_TYPE_PROJECT, BraseroProjectClass))
 
 typedef struct {
-	GtkBox parent;
+  GtkBox parent;
 } BraseroProject;
 
 typedef struct {
-	GtkBoxClass parent_class;
+  GtkBoxClass parent_class;
 
-	void	(*add_pressed)	(BraseroProject *project);
+  void (*add_pressed)  (BraseroProject *project);
 } BraseroProjectClass;
 
 GType brasero_project_get_type (void);
@@ -65,7 +65,7 @@ GtkWidget *brasero_project_new (void);
 
 BraseroBurnResult
 brasero_project_confirm_switch (BraseroProject *project,
-				gboolean keep_files);
+                                gboolean        keep_files);
 
 void
 brasero_project_set_audio (BraseroProject *project);
@@ -77,19 +77,19 @@ void
 brasero_project_set_none (BraseroProject *project);
 
 void
-brasero_project_set_source (BraseroProject *project,
-			    BraseroURIContainer *source);
+brasero_project_set_source (BraseroProject      *project,
+                            BraseroURIContainer *source);
 
 BraseroProjectType
 brasero_project_convert_to_data (BraseroProject *project);
 
 BraseroProjectType
 brasero_project_convert_to_stream (BraseroProject *project,
-				   gboolean is_video);
+                                   gboolean        is_video);
 
 BraseroProjectType
-brasero_project_open_session (BraseroProject *project,
-			      BraseroSessionCfg *session);
+brasero_project_open_session (BraseroProject    *project,
+                              BraseroSessionCfg *session);
 
 gboolean
 brasero_project_save_project (BraseroProject *project);
@@ -98,13 +98,13 @@ brasero_project_save_project_as (BraseroProject *project);
 
 gboolean
 brasero_project_save_session (BraseroProject *project,
-			      const gchar *uri,
-			      gchar **saved_uri,
-			      gboolean show_cancel);
+                              const gchar    *uri,
+                              gchar         **saved_uri,
+                              gboolean        show_cancel);
 
 void
 brasero_project_register_ui (BraseroProject *project,
-			     GtkUIManager *manager);
+                             GtkUIManager   *manager);
 
 void
 brasero_project_create_audio_cover (BraseroProject *project);

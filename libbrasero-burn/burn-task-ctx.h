@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BURN_TASK_CTX_H_
@@ -46,34 +46,32 @@ G_BEGIN_DECLS
 #define BRASERO_TASK_CTX_GET_CLASS(obj)   (G_TYPE_INSTANCE_GET_CLASS ((obj), BRASERO_TYPE_TASK_CTX, BraseroTaskCtxClass))
 
 typedef enum {
-	BRASERO_TASK_ACTION_NONE		= 0,
-	BRASERO_TASK_ACTION_ERASE,
-	BRASERO_TASK_ACTION_NORMAL,
-	BRASERO_TASK_ACTION_CHECKSUM,
+  BRASERO_TASK_ACTION_NONE                = 0,
+  BRASERO_TASK_ACTION_ERASE,
+  BRASERO_TASK_ACTION_NORMAL,
+  BRASERO_TASK_ACTION_CHECKSUM,
 } BraseroTaskAction;
 
 typedef struct _BraseroTaskCtxClass BraseroTaskCtxClass;
 typedef struct _BraseroTaskCtx BraseroTaskCtx;
 
-struct _BraseroTaskCtxClass
-{
-	GObjectClass parent_class;
+struct _BraseroTaskCtxClass {
+  GObjectClass parent_class;
 
-	void			(* finished)		(BraseroTaskCtx *ctx,
-							 BraseroBurnResult retval,
-							 GError *error);
+  void (* finished)            (BraseroTaskCtx   *ctx,
+                                BraseroBurnResult retval,
+                                GError           *error);
 
-	/* signals */
-	void			(*progress_changed)	(BraseroTaskCtx *task,
-							 gdouble fraction,
-							 glong remaining_time);
-	void			(*action_changed)	(BraseroTaskCtx *task,
-							 BraseroBurnAction action);
+  /* signals */
+  void (*progress_changed)     (BraseroTaskCtx *task,
+                                gdouble         fraction,
+                                glong           remaining_time);
+  void (*action_changed)       (BraseroTaskCtx   *task,
+                                BraseroBurnAction action);
 };
 
-struct _BraseroTaskCtx
-{
-	GObject parent_instance;
+struct _BraseroTaskCtx {
+  GObject parent_instance;
 };
 
 GType brasero_task_ctx_get_type (void) G_GNUC_CONST;
@@ -83,11 +81,11 @@ brasero_task_ctx_reset (BraseroTaskCtx *ctx);
 
 void
 brasero_task_ctx_set_fake (BraseroTaskCtx *ctx,
-			   gboolean fake);
+                           gboolean        fake);
 
 void
 brasero_task_ctx_set_dangerous (BraseroTaskCtx *ctx,
-				gboolean value);
+                                gboolean        value);
 
 guint
 brasero_task_ctx_get_dangerous (BraseroTaskCtx *ctx);
@@ -104,11 +102,11 @@ brasero_task_ctx_get_action (BraseroTaskCtx *ctx);
 
 BraseroBurnResult
 brasero_task_ctx_get_stored_tracks (BraseroTaskCtx *ctx,
-				    GSList **tracks);
+                                    GSList        **tracks);
 
 BraseroBurnResult
 brasero_task_ctx_get_current_track (BraseroTaskCtx *ctx,
-				    BraseroTrack **track);
+                                    BraseroTrack  **track);
 
 /**
  * Used to give job results and tell when a job has finished
@@ -116,7 +114,7 @@ brasero_task_ctx_get_current_track (BraseroTaskCtx *ctx,
 
 BraseroBurnResult
 brasero_task_ctx_add_track (BraseroTaskCtx *ctx,
-			    BraseroTrack *track);
+                            BraseroTrack   *track);
 
 BraseroBurnResult
 brasero_task_ctx_next_track (BraseroTaskCtx *ctx);
@@ -125,9 +123,9 @@ BraseroBurnResult
 brasero_task_ctx_finished (BraseroTaskCtx *ctx);
 
 BraseroBurnResult
-brasero_task_ctx_error (BraseroTaskCtx *ctx,
-			BraseroBurnResult retval,
-			GError *error);
+brasero_task_ctx_error (BraseroTaskCtx   *ctx,
+                        BraseroBurnResult retval,
+                        GError           *error);
 
 /**
  * Used to start progress reporting and starts an internal timer to keep track
@@ -136,7 +134,7 @@ brasero_task_ctx_error (BraseroTaskCtx *ctx,
 
 BraseroBurnResult
 brasero_task_ctx_start_progress (BraseroTaskCtx *ctx,
-				 gboolean force);
+                                 gboolean        force);
 
 void
 brasero_task_ctx_report_progress (BraseroTaskCtx *ctx);
@@ -150,31 +148,31 @@ brasero_task_ctx_stop_progress (BraseroTaskCtx *ctx);
 
 BraseroBurnResult
 brasero_task_ctx_set_rate (BraseroTaskCtx *ctx,
-			   gint64 rate);
+                           gint64          rate);
 
 BraseroBurnResult
 brasero_task_ctx_set_written_session (BraseroTaskCtx *ctx,
-				      gint64 written);
+                                      gint64          written);
 BraseroBurnResult
 brasero_task_ctx_set_written_track (BraseroTaskCtx *ctx,
-				    gint64 written);
+                                    gint64          written);
 BraseroBurnResult
 brasero_task_ctx_reset_progress (BraseroTaskCtx *ctx);
 BraseroBurnResult
 brasero_task_ctx_set_progress (BraseroTaskCtx *ctx,
-			       gdouble progress);
+                               gdouble         progress);
 BraseroBurnResult
-brasero_task_ctx_set_current_action (BraseroTaskCtx *ctx,
-				     BraseroBurnAction action,
-				     const gchar *string,
-				     gboolean force);
+brasero_task_ctx_set_current_action (BraseroTaskCtx   *ctx,
+                                     BraseroBurnAction action,
+                                     const gchar      *string,
+                                     gboolean          force);
 BraseroBurnResult
 brasero_task_ctx_set_use_average (BraseroTaskCtx *ctx,
-				  gboolean use_average);
+                                  gboolean        use_average);
 BraseroBurnResult
 brasero_task_ctx_set_output_size_for_current_track (BraseroTaskCtx *ctx,
-						    goffset sectors,
-						    goffset bytes);
+                                                    goffset         sectors,
+                                                    goffset         bytes);
 
 /**
  * task progress for library
@@ -182,27 +180,27 @@ brasero_task_ctx_set_output_size_for_current_track (BraseroTaskCtx *ctx,
 
 BraseroBurnResult
 brasero_task_ctx_get_rate (BraseroTaskCtx *ctx,
-			   guint64 *rate);
+                           guint64        *rate);
 BraseroBurnResult
 brasero_task_ctx_get_remaining_time (BraseroTaskCtx *ctx,
-				     long *remaining);
+                                     long           *remaining);
 BraseroBurnResult
 brasero_task_ctx_get_session_output_size (BraseroTaskCtx *ctx,
-					  goffset *blocks,
-					  goffset *bytes);
+                                          goffset        *blocks,
+                                          goffset        *bytes);
 BraseroBurnResult
 brasero_task_ctx_get_written (BraseroTaskCtx *ctx,
-			      goffset *written);
+                              goffset        *written);
 BraseroBurnResult
-brasero_task_ctx_get_current_action_string (BraseroTaskCtx *ctx,
-					    BraseroBurnAction action,
-					    gchar **string);
+brasero_task_ctx_get_current_action_string (BraseroTaskCtx   *ctx,
+                                            BraseroBurnAction action,
+                                            gchar           **string);
 BraseroBurnResult
-brasero_task_ctx_get_progress (BraseroTaskCtx *ctx, 
-			       gdouble *progress);
+brasero_task_ctx_get_progress (BraseroTaskCtx *ctx,
+                               gdouble        *progress);
 BraseroBurnResult
-brasero_task_ctx_get_current_action (BraseroTaskCtx *ctx,
-				     BraseroBurnAction *action);
+brasero_task_ctx_get_current_action (BraseroTaskCtx    *ctx,
+                                     BraseroBurnAction *action);
 
 G_END_DECLS
 

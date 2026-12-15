@@ -20,9 +20,9 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef BRASERO_LAYOUT_OBJECT_H
@@ -44,25 +44,25 @@ typedef struct _BraseroLayoutObject BraseroLayoutObject;
 typedef struct _BraseroLayoutIFace BraseroLayoutObjectIFace;
 
 struct _BraseroLayoutIFace {
-	GTypeInterface g_iface;
+  GTypeInterface g_iface;
 
-	void	(*get_proportion)	(BraseroLayoutObject *self,
-					 gint *header,
-					 gint *center,
-					 gint *footer);
-	void	(*set_context)		(BraseroLayoutObject *self,
-					 BraseroLayoutType type);
+  void (*get_proportion)       (BraseroLayoutObject *self,
+                                gint                *header,
+                                gint                *center,
+                                gint                *footer);
+  void (*set_context)          (BraseroLayoutObject *self,
+                                BraseroLayoutType    type);
 };
 
 GType brasero_layout_object_get_type (void);
 
 void brasero_layout_object_get_proportion (BraseroLayoutObject *self,
-					   gint *header,
-					   gint *center,
-					   gint *footer);
+                                           gint                *header,
+                                           gint                *center,
+                                           gint                *footer);
 
 void brasero_layout_object_set_context (BraseroLayoutObject *self,
-					BraseroLayoutType type);
+                                        BraseroLayoutType    type);
 
 G_END_DECLS
 

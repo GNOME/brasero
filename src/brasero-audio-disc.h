@@ -20,9 +20,9 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef AUDIO_DISC_H
@@ -37,17 +37,17 @@ G_BEGIN_DECLS
 
 #define BRASERO_TYPE_AUDIO_DISC         (brasero_audio_disc_get_type ())
 #define BRASERO_AUDIO_DISC(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), BRASERO_TYPE_AUDIO_DISC, BraseroAudioDisc))
-#define BRASERO_AUDIO_DISC_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), BRASERO_TYPE_AUDIO_DISC, BraseroAudioDiscClass))
+#define BRASERO_AUDIO_DISC_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST ((k), BRASERO_TYPE_AUDIO_DISC, BraseroAudioDiscClass))
 #define BRASERO_IS_AUDIO_DISC(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), BRASERO_TYPE_AUDIO_DISC))
 #define BRASERO_IS_AUDIO_DISC_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), BRASERO_TYPE_AUDIO_DISC))
 #define BRASERO_AUDIO_DISC_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), BRASERO_TYPE_AUDIO_DISC, BraseroAudioDiscClass))
 
 typedef struct {
-	GtkBox parent;
+  GtkBox parent;
 } BraseroAudioDisc;
 
 typedef struct {
-	GtkBoxClass parent_class;
+  GtkBoxClass parent_class;
 } BraseroAudioDiscClass;
 
 GType brasero_audio_disc_get_type (void);

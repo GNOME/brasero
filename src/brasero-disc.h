@@ -20,9 +20,9 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef DISC_H
@@ -47,71 +47,73 @@ G_BEGIN_DECLS
 
 
 typedef enum {
-	BRASERO_DISC_OK = 0,
-	BRASERO_DISC_NOT_IN_TREE,
-	BRASERO_DISC_NOT_READY,
-	BRASERO_DISC_LOADING,
-	BRASERO_DISC_BROKEN_SYMLINK,
-	BRASERO_DISC_CANCELLED,
-	BRASERO_DISC_ERROR_SIZE,
-	BRASERO_DISC_ERROR_EMPTY_SELECTION,
-	BRASERO_DISC_ERROR_FILE_NOT_FOUND,
-	BRASERO_DISC_ERROR_UNREADABLE,
-	BRASERO_DISC_ERROR_ALREADY_IN_TREE,
-	BRASERO_DISC_ERROR_JOLIET,
-	BRASERO_DISC_ERROR_FILE_TYPE,
-	BRASERO_DISC_ERROR_THREAD,
-	BRASERO_DISC_ERROR_UNKNOWN
+  BRASERO_DISC_OK = 0,
+  BRASERO_DISC_NOT_IN_TREE,
+  BRASERO_DISC_NOT_READY,
+  BRASERO_DISC_LOADING,
+  BRASERO_DISC_BROKEN_SYMLINK,
+  BRASERO_DISC_CANCELLED,
+  BRASERO_DISC_ERROR_SIZE,
+  BRASERO_DISC_ERROR_EMPTY_SELECTION,
+  BRASERO_DISC_ERROR_FILE_NOT_FOUND,
+  BRASERO_DISC_ERROR_UNREADABLE,
+  BRASERO_DISC_ERROR_ALREADY_IN_TREE,
+  BRASERO_DISC_ERROR_JOLIET,
+  BRASERO_DISC_ERROR_FILE_TYPE,
+  BRASERO_DISC_ERROR_THREAD,
+  BRASERO_DISC_ERROR_UNKNOWN
 } BraseroDiscResult;
 
-typedef struct _BraseroDisc        BraseroDisc;
-typedef struct _BraseroDiscIface   BraseroDiscIface;
+typedef struct _BraseroDisc BraseroDisc;
+typedef struct _BraseroDiscIface BraseroDiscIface;
 
 struct _BraseroDiscIface {
-	GTypeInterface g_iface;
+  GTypeInterface g_iface;
 
-	/* signals */
-	void	(*selection_changed)			(BraseroDisc *disc);
+  /* signals */
+  void (*selection_changed)                    (BraseroDisc *disc);
 
-	/* virtual functions */
-	BraseroDiscResult	(*set_session_contents)	(BraseroDisc *disc,
-							 BraseroBurnSession *session);
+  /* virtual functions */
+  BraseroDiscResult (*set_session_contents) (BraseroDisc        *disc,
+                                             BraseroBurnSession *session);
 
-	BraseroDiscResult	(*add_uri)		(BraseroDisc *disc,
-							 const gchar *uri);
+  BraseroDiscResult (*add_uri)              (BraseroDisc *disc,
+                                             const gchar *uri);
 
-	gboolean		(*is_empty)		(BraseroDisc *disc);
-	gboolean		(*get_selected_uri)	(BraseroDisc *disc,
-							 gchar **uri);
-	gboolean		(*get_boundaries)	(BraseroDisc *disc,
-							 gint64 *start,
-							 gint64 *end);
+  gboolean (*is_empty)             (BraseroDisc *disc);
+  gboolean (*get_selected_uri)     (BraseroDisc *disc,
+                                    gchar      **uri);
+  gboolean (*get_boundaries)       (BraseroDisc *disc,
+                                    gint64      *start,
+                                    gint64      *end);
 
-	void			(*delete_selected)	(BraseroDisc *disc);
-	void			(*clear)		(BraseroDisc *disc);
+  void (*delete_selected)      (BraseroDisc *disc);
+  void (*clear)                (BraseroDisc *disc);
 
-	guint			(*add_ui)		(BraseroDisc *disc,
-							 GtkUIManager *manager,
-							 GtkWidget *message);
+  guint (*add_ui)               (BraseroDisc  *disc,
+                                 GtkUIManager *manager,
+                                 GtkWidget    *message);
 };
 
 GType brasero_disc_get_type (void);
 
 guint
-brasero_disc_add_ui (BraseroDisc *disc,
-		     GtkUIManager *manager,
-		     GtkWidget *message);
+brasero_disc_add_ui (BraseroDisc  *disc,
+                     GtkUIManager *manager,
+                     GtkWidget    *message);
 
 BraseroDiscResult
-brasero_disc_add_uri (BraseroDisc *disc, const gchar *escaped_uri);
+brasero_disc_add_uri (BraseroDisc *disc,
+                      const gchar *escaped_uri);
 
 gboolean
-brasero_disc_get_selected_uri (BraseroDisc *disc, gchar **uri);
+brasero_disc_get_selected_uri (BraseroDisc *disc,
+                               gchar      **uri);
 
 gboolean
 brasero_disc_get_boundaries (BraseroDisc *disc,
-			     gint64 *start,
-			     gint64 *end);
+                             gint64      *start,
+                             gint64      *end);
 
 void
 brasero_disc_delete_selected (BraseroDisc *disc);
@@ -121,12 +123,12 @@ brasero_disc_clear (BraseroDisc *disc);
 
 BraseroDiscResult
 brasero_disc_get_status (BraseroDisc *disc,
-			 gint *remaining,
-			 gchar **current_task);
+                         gint        *remaining,
+                         gchar      **current_task);
 
 BraseroDiscResult
-brasero_disc_set_session_contents (BraseroDisc *disc,
-				   BraseroBurnSession *session);
+brasero_disc_set_session_contents (BraseroDisc        *disc,
+                                   BraseroBurnSession *session);
 
 gboolean
 brasero_disc_is_empty (BraseroDisc *disc);

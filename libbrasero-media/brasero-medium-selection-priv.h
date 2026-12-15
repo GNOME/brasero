@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-media is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_MEDIUM_SELECTION_PRIV_H_
@@ -35,21 +35,21 @@
 
 G_BEGIN_DECLS
 
-typedef gboolean	(*BraseroMediumSelectionFunc)	(BraseroMedium *medium,
-							 gpointer callback_data);
+typedef gboolean (*BraseroMediumSelectionFunc)   (BraseroMedium *medium,
+                                                  gpointer       callback_data);
 
 guint
 brasero_medium_selection_get_media_num (BraseroMediumSelection *selection);
 
 void
-brasero_medium_selection_foreach (BraseroMediumSelection *selection,
-				  BraseroMediumSelectionFunc function,
-				  gpointer callback_data);
+brasero_medium_selection_foreach (BraseroMediumSelection    *selection,
+                                  BraseroMediumSelectionFunc function,
+                                  gpointer                   callback_data);
 
 void
 brasero_medium_selection_update_used_space (BraseroMediumSelection *selection,
-					    BraseroMedium *medium,
-					    guint used_space);
+                                            BraseroMedium          *medium,
+                                            guint                   used_space);
 
 void
 brasero_medium_selection_update_media_string (BraseroMediumSelection *selection);

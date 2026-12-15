@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_DATA_VFS_H_
@@ -39,9 +39,9 @@
 
 G_BEGIN_DECLS
 
-#define BRASERO_SCHEMA_FILTER			"org.gnome.brasero.filter"
-#define BRASERO_PROPS_FILTER_HIDDEN	        "hidden"
-#define BRASERO_PROPS_FILTER_BROKEN	        "broken-sym"
+#define BRASERO_SCHEMA_FILTER                   "org.gnome.brasero.filter"
+#define BRASERO_PROPS_FILTER_HIDDEN             "hidden"
+#define BRASERO_PROPS_FILTER_BROKEN             "broken-sym"
 #define BRASERO_PROPS_FILTER_REPLACE_SYMLINK    "replace-sym"
 
 #define BRASERO_TYPE_DATA_VFS             (brasero_data_vfs_get_type ())
@@ -54,17 +54,15 @@ G_BEGIN_DECLS
 typedef struct _BraseroDataVFSClass BraseroDataVFSClass;
 typedef struct _BraseroDataVFS BraseroDataVFS;
 
-struct _BraseroDataVFSClass
-{
-	BraseroDataSessionClass parent_class;
+struct _BraseroDataVFSClass {
+  BraseroDataSessionClass parent_class;
 
-	void	(*activity_changed)	(BraseroDataVFS *vfs,
-					 gboolean active);
+  void (*activity_changed)     (BraseroDataVFS *vfs,
+                                gboolean        active);
 };
 
-struct _BraseroDataVFS
-{
-	BraseroDataSession parent_instance;
+struct _BraseroDataVFS {
+  BraseroDataSession parent_instance;
 };
 
 GType brasero_data_vfs_get_type (void) G_GNUC_CONST;
@@ -76,16 +74,16 @@ gboolean
 brasero_data_vfs_is_loading_uri (BraseroDataVFS *vfs);
 
 gboolean
-brasero_data_vfs_load_mime (BraseroDataVFS *vfs,
-			    BraseroFileNode *node);
+brasero_data_vfs_load_mime (BraseroDataVFS  *vfs,
+                            BraseroFileNode *node);
 
 gboolean
-brasero_data_vfs_require_node_load (BraseroDataVFS *vfs,
-				    BraseroFileNode *node);
+brasero_data_vfs_require_node_load (BraseroDataVFS  *vfs,
+                                    BraseroFileNode *node);
 
 gboolean
-brasero_data_vfs_require_directory_contents (BraseroDataVFS *vfs,
-					     BraseroFileNode *node);
+brasero_data_vfs_require_directory_contents (BraseroDataVFS  *vfs,
+                                             BraseroFileNode *node);
 
 BraseroFilteredUri *
 brasero_data_vfs_get_filtered_model (BraseroDataVFS *vfs);

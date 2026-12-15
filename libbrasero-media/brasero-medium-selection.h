@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-media is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_MEDIUM_SELECTION_H_
@@ -51,17 +51,16 @@ G_BEGIN_DECLS
 typedef struct _BraseroMediumSelectionClass BraseroMediumSelectionClass;
 typedef struct _BraseroMediumSelection BraseroMediumSelection;
 
-struct _BraseroMediumSelectionClass
-{
-	GtkComboBoxClass parent_class;
+struct _BraseroMediumSelectionClass {
+  GtkComboBoxClass parent_class;
 
-	/* Signals */
-	void		(* medium_changed)		(BraseroMediumSelection *selection,
-							 BraseroMedium *medium);
+  /* Signals */
+  void (* medium_changed)              (BraseroMediumSelection *selection,
+                                        BraseroMedium          *medium);
 
-	/* virtual function */
-	gchar *		(*format_medium_string)		(BraseroMediumSelection *selection,
-							 BraseroMedium *medium);
+  /* virtual function */
+  gchar *         (*format_medium_string)         (BraseroMediumSelection *selection,
+                                                   BraseroMedium          *medium);
 };
 
 /**
@@ -70,25 +69,24 @@ struct _BraseroMediumSelectionClass
  * Rename to: MediumSelection
  */
 
-struct _BraseroMediumSelection
-{
-	GtkComboBox parent_instance;
+struct _BraseroMediumSelection {
+  GtkComboBox parent_instance;
 };
 
 G_MODULE_EXPORT GType brasero_medium_selection_get_type (void) G_GNUC_CONST;
 
-GtkWidget* brasero_medium_selection_new (void);
+GtkWidget * brasero_medium_selection_new (void);
 
 BraseroMedium *
 brasero_medium_selection_get_active (BraseroMediumSelection *selector);
 
 gboolean
 brasero_medium_selection_set_active (BraseroMediumSelection *selector,
-				     BraseroMedium *medium);
+                                     BraseroMedium          *medium);
 
 void
 brasero_medium_selection_show_media_type (BraseroMediumSelection *selector,
-					  BraseroMediaType type);
+                                          BraseroMediaType        type);
 
 G_END_DECLS
 

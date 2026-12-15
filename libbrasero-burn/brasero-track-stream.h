@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-media is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_TRACK_STREAM_H_
@@ -48,26 +48,24 @@ G_BEGIN_DECLS
 typedef struct _BraseroTrackStreamClass BraseroTrackStreamClass;
 typedef struct _BraseroTrackStream BraseroTrackStream;
 
-struct _BraseroTrackStreamClass
-{
-	BraseroTrackClass parent_class;
+struct _BraseroTrackStreamClass {
+  BraseroTrackClass parent_class;
 
-	/* Virtual functions */
-	BraseroBurnResult       (*set_source)		(BraseroTrackStream *track,
-							 const gchar *uri);
+  /* Virtual functions */
+  BraseroBurnResult (*set_source)           (BraseroTrackStream *track,
+                                             const gchar        *uri);
 
-	BraseroBurnResult       (*set_format)		(BraseroTrackStream *track,
-							 BraseroStreamFormat format);
+  BraseroBurnResult (*set_format)           (BraseroTrackStream *track,
+                                             BraseroStreamFormat format);
 
-	BraseroBurnResult       (*set_boundaries)       (BraseroTrackStream *track,
-							 gint64 start,
-							 gint64 end,
-							 gint64 gap);
+  BraseroBurnResult (*set_boundaries)       (BraseroTrackStream *track,
+                                             gint64              start,
+                                             gint64              end,
+                                             gint64              gap);
 };
 
-struct _BraseroTrackStream
-{
-	BraseroTrack parent_instance;
+struct _BraseroTrackStream {
+  BraseroTrack parent_instance;
 };
 
 GType brasero_track_stream_get_type (void) G_GNUC_CONST;
@@ -77,25 +75,25 @@ brasero_track_stream_new (void);
 
 BraseroBurnResult
 brasero_track_stream_set_source (BraseroTrackStream *track,
-				 const gchar *uri);
+                                 const gchar        *uri);
 
 BraseroBurnResult
 brasero_track_stream_set_format (BraseroTrackStream *track,
-				 BraseroStreamFormat format);
+                                 BraseroStreamFormat format);
 
 BraseroBurnResult
 brasero_track_stream_set_boundaries (BraseroTrackStream *track,
-				     gint64 start,
-				     gint64 end,
-				     gint64 gap);
+                                     gint64              start,
+                                     gint64              end,
+                                     gint64              gap);
 
 gchar *
 brasero_track_stream_get_source (BraseroTrackStream *track,
-				 gboolean uri);
+                                 gboolean            uri);
 
 BraseroBurnResult
 brasero_track_stream_get_length (BraseroTrackStream *track,
-				 guint64 *length);
+                                 guint64            *length);
 
 guint64
 brasero_track_stream_get_start (BraseroTrackStream *track);

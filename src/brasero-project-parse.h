@@ -20,9 +20,9 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_PROJECT_PARSE_H_
@@ -36,45 +36,45 @@
 G_BEGIN_DECLS
 
 typedef enum {
-	BRASERO_PROJECT_SAVE_XML			= 0,
-	BRASERO_PROJECT_SAVE_PLAIN			= 1,
-	BRASERO_PROJECT_SAVE_PLAYLIST_PLS		= 2,
-	BRASERO_PROJECT_SAVE_PLAYLIST_M3U		= 3,
-	BRASERO_PROJECT_SAVE_PLAYLIST_XSPF		= 4,
-	BRASERO_PROJECT_SAVE_PLAYLIST_IRIVER_PLA	= 5
+  BRASERO_PROJECT_SAVE_XML                        = 0,
+  BRASERO_PROJECT_SAVE_PLAIN                      = 1,
+  BRASERO_PROJECT_SAVE_PLAYLIST_PLS               = 2,
+  BRASERO_PROJECT_SAVE_PLAYLIST_M3U               = 3,
+  BRASERO_PROJECT_SAVE_PLAYLIST_XSPF              = 4,
+  BRASERO_PROJECT_SAVE_PLAYLIST_IRIVER_PLA        = 5
 } BraseroProjectSave;
 
 typedef enum {
-	BRASERO_PROJECT_TYPE_INVALID,
-	BRASERO_PROJECT_TYPE_COPY,
-	BRASERO_PROJECT_TYPE_ISO,
-	BRASERO_PROJECT_TYPE_AUDIO,
-	BRASERO_PROJECT_TYPE_DATA,
-	BRASERO_PROJECT_TYPE_VIDEO
+  BRASERO_PROJECT_TYPE_INVALID,
+  BRASERO_PROJECT_TYPE_COPY,
+  BRASERO_PROJECT_TYPE_ISO,
+  BRASERO_PROJECT_TYPE_AUDIO,
+  BRASERO_PROJECT_TYPE_DATA,
+  BRASERO_PROJECT_TYPE_VIDEO
 } BraseroProjectType;
 
 gboolean
-brasero_project_open_project_xml (const gchar *uri,
-				  BraseroBurnSession *session,
-				  gboolean warn_user);
+brasero_project_open_project_xml (const gchar        *uri,
+                                  BraseroBurnSession *session,
+                                  gboolean            warn_user);
 
 gboolean
-brasero_project_open_audio_playlist_project (const gchar *uri,
-					     BraseroBurnSession *session,
-					     gboolean warn_user);
+brasero_project_open_audio_playlist_project (const gchar        *uri,
+                                             BraseroBurnSession *session,
+                                             gboolean            warn_user);
 
-gboolean 
+gboolean
 brasero_project_save_project_xml (BraseroBurnSession *session,
-				  const gchar *uri);
+                                  const gchar        *uri);
 
 gboolean
 brasero_project_save_audio_project_plain_text (BraseroBurnSession *session,
-					       const gchar *uri);
+                                               const gchar        *uri);
 
 gboolean
 brasero_project_save_audio_project_playlist (BraseroBurnSession *session,
-					     const gchar *uri,
-					     BraseroProjectSave type);
+                                             const gchar        *uri,
+                                             BraseroProjectSave  type);
 
 G_END_DECLS
 

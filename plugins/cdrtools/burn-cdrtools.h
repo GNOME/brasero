@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BURN_CDRTOOLS_H
@@ -35,17 +35,15 @@
 
 G_BEGIN_DECLS
 
-#define CDRTOOLS_DESCRIPTION		N_("cdrtools burning suite")
+#define CDRTOOLS_DESCRIPTION            N_("cdrtools burning suite")
 
 /**
  * This is a tag to be used to communicate additional information
  * between cdda2wav and cdrecord. It's a string and should be
  * used to tag tracks.
  */
-#define BRASERO_CDRTOOLS_TRACK_INF_FILE	"track::audio::cdrecord::inf_file"
+#define BRASERO_CDRTOOLS_TRACK_INF_FILE "track::audio::cdrecord::inf_file"
 
 G_END_DECLS
 
 #endif /* _BURN_CDRTOOLS_H */
-
- 

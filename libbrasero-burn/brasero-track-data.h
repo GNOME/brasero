@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_TRACK_DATA_H_
@@ -47,8 +47,8 @@ G_BEGIN_DECLS
  * @path the path of the file on the future ISO9660/UDF/... filesystem
  **/
 typedef struct _BraseroGraftPt {
-	gchar *uri;
-	gchar *path;
+  gchar *uri;
+  gchar *path;
 } BraseroGraftPt;
 
 void
@@ -68,38 +68,36 @@ brasero_graft_point_copy (BraseroGraftPt *graft);
 typedef struct _BraseroTrackDataClass BraseroTrackDataClass;
 typedef struct _BraseroTrackData BraseroTrackData;
 
-struct _BraseroTrackDataClass
-{
-	BraseroTrackClass parent_class;
+struct _BraseroTrackDataClass {
+  BraseroTrackClass parent_class;
 
-	/* virtual functions */
+  /* virtual functions */
 
-	/**
-	 * set_source:
-	 * @track: a #BraseroTrackData.
-	 * @grafts: (element-type BraseroBurn.GraftPt) (transfer full): a #GSList of #BraseroGraftPt.
-	 * @unreadable: (element-type utf8) (transfer full) (allow-none): a #GSList of URIs (as strings) or %NULL.
-	 *
-	 * Return value: a #BraseroBurnResult
-	 **/
-	BraseroBurnResult	(*set_source)		(BraseroTrackData *track,
-							 GSList *grafts,
-							 GSList *unreadable);
-	BraseroBurnResult       (*add_fs)		(BraseroTrackData *track,
-							 BraseroImageFS fstype);
+  /**
+   * set_source:
+   * @track: a #BraseroTrackData.
+   * @grafts: (element-type BraseroBurn.GraftPt) (transfer full): a #GSList of #BraseroGraftPt.
+   * @unreadable: (element-type utf8) (transfer full) (allow-none): a #GSList of URIs (as strings) or %NULL.
+   *
+   * Return value: a #BraseroBurnResult
+   **/
+  BraseroBurnResult (*set_source)           (BraseroTrackData *track,
+                                             GSList           *grafts,
+                                             GSList           *unreadable);
+  BraseroBurnResult (*add_fs)               (BraseroTrackData *track,
+                                             BraseroImageFS    fstype);
 
-	BraseroBurnResult       (*rm_fs)		(BraseroTrackData *track,
-							 BraseroImageFS fstype);
+  BraseroBurnResult (*rm_fs)                (BraseroTrackData *track,
+                                             BraseroImageFS    fstype);
 
-	BraseroImageFS		(*get_fs)		(BraseroTrackData *track);
-	GSList*			(*get_grafts)		(BraseroTrackData *track);
-	GSList*			(*get_excluded)		(BraseroTrackData *track);
-	guint64			(*get_file_num)		(BraseroTrackData *track);
+  BraseroImageFS (*get_fs)               (BraseroTrackData *track);
+  GSList *                 (*get_grafts)           (BraseroTrackData *track);
+  GSList *                 (*get_excluded)         (BraseroTrackData *track);
+  guint64 (*get_file_num)         (BraseroTrackData *track);
 };
 
-struct _BraseroTrackData
-{
-	BraseroTrack parent_instance;
+struct _BraseroTrackData {
+  BraseroTrack parent_instance;
 };
 
 GType brasero_track_data_get_type (void) G_GNUC_CONST;
@@ -109,24 +107,24 @@ brasero_track_data_new (void);
 
 BraseroBurnResult
 brasero_track_data_set_source (BraseroTrackData *track,
-			       GSList *grafts,
-			       GSList *unreadable);
+                               GSList           *grafts,
+                               GSList           *unreadable);
 
 BraseroBurnResult
 brasero_track_data_add_fs (BraseroTrackData *track,
-			   BraseroImageFS fstype);
+                           BraseroImageFS    fstype);
 
 BraseroBurnResult
 brasero_track_data_rm_fs (BraseroTrackData *track,
-			  BraseroImageFS fstype);
+                          BraseroImageFS    fstype);
 
 BraseroBurnResult
 brasero_track_data_set_data_blocks (BraseroTrackData *track,
-				    goffset blocks);
+                                    goffset           blocks);
 
 BraseroBurnResult
 brasero_track_data_set_file_num (BraseroTrackData *track,
-				 guint64 number);
+                                 guint64           number);
 
 GSList *
 brasero_track_data_get_grafts (BraseroTrackData *track);
@@ -136,15 +134,15 @@ brasero_track_data_get_excluded_list (BraseroTrackData *track);
 
 BraseroBurnResult
 brasero_track_data_write_to_paths (BraseroTrackData *track,
-                                   const gchar *grafts_path,
-                                   const gchar *excluded_path,
-                                   const gchar *emptydir,
-                                   const gchar *videodir,
-                                   GError **error);
+                                   const gchar      *grafts_path,
+                                   const gchar      *excluded_path,
+                                   const gchar      *emptydir,
+                                   const gchar      *videodir,
+                                   GError          **error);
 
 BraseroBurnResult
 brasero_track_data_get_file_num (BraseroTrackData *track,
-				 guint64 *file_num);
+                                 guint64          *file_num);
 
 BraseroImageFS
 brasero_track_data_get_fs (BraseroTrackData *track);

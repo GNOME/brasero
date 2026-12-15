@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_TRACK_DISC_H_
@@ -49,14 +49,12 @@ G_BEGIN_DECLS
 typedef struct _BraseroTrackDiscClass BraseroTrackDiscClass;
 typedef struct _BraseroTrackDisc BraseroTrackDisc;
 
-struct _BraseroTrackDiscClass
-{
-	BraseroTrackClass parent_class;
+struct _BraseroTrackDiscClass {
+  BraseroTrackClass parent_class;
 };
 
-struct _BraseroTrackDisc
-{
-	BraseroTrack parent_instance;
+struct _BraseroTrackDisc {
+  BraseroTrack parent_instance;
 };
 
 GType brasero_track_disc_get_type (void) G_GNUC_CONST;
@@ -66,14 +64,14 @@ brasero_track_disc_new (void);
 
 BraseroBurnResult
 brasero_track_disc_set_drive (BraseroTrackDisc *track,
-			      BraseroDrive *drive);
+                              BraseroDrive     *drive);
 
 BraseroDrive *
 brasero_track_disc_get_drive (BraseroTrackDisc *track);
 
 BraseroBurnResult
 brasero_track_disc_set_track_num (BraseroTrackDisc *track,
-				  guint num);
+                                  guint             num);
 
 guint
 brasero_track_disc_get_track_num (BraseroTrackDisc *track);

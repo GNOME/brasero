@@ -15,19 +15,19 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
- 
+
 #ifndef _BURN_PLUGIN_REGISTRATION_H
 #define _BURN_PLUGIN_REGISTRATION_H
 
@@ -40,11 +40,12 @@
 G_BEGIN_DECLS
 
 void
-brasero_plugin_set_active (BraseroPlugin *plugin, gboolean active);
+brasero_plugin_set_active (BraseroPlugin *plugin,
+                           gboolean       active);
 
 gboolean
 brasero_plugin_get_active (BraseroPlugin *plugin,
-                           gboolean ignore_errors);
+                           gboolean       ignore_errors);
 
 const gchar *
 brasero_plugin_get_name (BraseroPlugin *plugin);
@@ -72,8 +73,8 @@ brasero_plugin_get_icon_name (BraseroPlugin *plugin);
 
 typedef struct _BraseroPluginError BraseroPluginError;
 struct _BraseroPluginError {
-	BraseroPluginErrorType type;
-	gchar *detail;
+  BraseroPluginErrorType type;
+  gchar *detail;
 };
 
 GSList *
@@ -88,8 +89,8 @@ brasero_plugin_get_compulsory (BraseroPlugin *plugin);
 guint
 brasero_plugin_get_priority (BraseroPlugin *plugin);
 
-/** 
- * This is to find out what are the capacities of a plugin 
+/**
+ * This is to find out what are the capacities of a plugin
  */
 
 BraseroBurnResult
@@ -107,14 +108,14 @@ brasero_plugin_can_convert (BraseroPlugin *plugin);
  */
 
 BraseroPluginConfOption *
-brasero_plugin_get_next_conf_option (BraseroPlugin *plugin,
-				     BraseroPluginConfOption *current);
+brasero_plugin_get_next_conf_option (BraseroPlugin           *plugin,
+                                     BraseroPluginConfOption *current);
 
 BraseroBurnResult
-brasero_plugin_conf_option_get_info (BraseroPluginConfOption *option,
-				     gchar **key,
-				     gchar **description,
-				     BraseroPluginConfOptionType *type);
+brasero_plugin_conf_option_get_info (BraseroPluginConfOption     *option,
+                                     gchar                      **key,
+                                     gchar                      **description,
+                                     BraseroPluginConfOptionType *type);
 
 GSList *
 brasero_plugin_conf_option_bool_get_suboptions (BraseroPluginConfOption *option);
@@ -126,8 +127,8 @@ brasero_plugin_conf_option_int_get_max (BraseroPluginConfOption *option);
 
 
 struct _BraseroPluginChoicePair {
-	gchar *string;
-	guint value;
+  gchar *string;
+  guint value;
 };
 typedef struct _BraseroPluginChoicePair BraseroPluginChoicePair;
 
@@ -137,4 +138,3 @@ brasero_plugin_conf_option_choice_get (BraseroPluginConfOption *option);
 G_END_DECLS
 
 #endif
- 

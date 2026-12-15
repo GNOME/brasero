@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BURN_SESSION_HELPER_H_
@@ -47,9 +47,9 @@ G_BEGIN_DECLS
 
 BraseroBurnResult
 brasero_caps_session_get_image_flags (BraseroTrackType *input,
-                                     BraseroTrackType *output,
-                                     BraseroBurnFlag *supported,
-                                     BraseroBurnFlag *compulsory);
+                                      BraseroTrackType *output,
+                                      BraseroBurnFlag  *supported,
+                                      BraseroBurnFlag  *compulsory);
 
 goffset
 brasero_burn_session_get_available_medium_space (BraseroBurnSession *session);
@@ -69,42 +69,42 @@ brasero_burn_session_is_dest_file (BraseroBurnSession *session);
 gboolean
 brasero_burn_session_same_src_dest_drive (BraseroBurnSession *session);
 
-#define BRASERO_BURN_SESSION_EJECT(session)					\
-(brasero_burn_session_get_flags ((session)) & BRASERO_BURN_FLAG_EJECT)
+#define BRASERO_BURN_SESSION_EJECT(session)                                     \
+        (brasero_burn_session_get_flags ((session)) &BRASERO_BURN_FLAG_EJECT)
 
-#define BRASERO_BURN_SESSION_CHECK_SIZE(session)				\
-(brasero_burn_session_get_flags ((session)) & BRASERO_BURN_FLAG_CHECK_SIZE)
+#define BRASERO_BURN_SESSION_CHECK_SIZE(session)                                \
+        (brasero_burn_session_get_flags ((session)) &BRASERO_BURN_FLAG_CHECK_SIZE)
 
-#define BRASERO_BURN_SESSION_NO_TMP_FILE(session)				\
-(brasero_burn_session_get_flags ((session)) & BRASERO_BURN_FLAG_NO_TMP_FILES)
+#define BRASERO_BURN_SESSION_NO_TMP_FILE(session)                               \
+        (brasero_burn_session_get_flags ((session)) &BRASERO_BURN_FLAG_NO_TMP_FILES)
 
-#define BRASERO_BURN_SESSION_OVERBURN(session)					\
-(brasero_burn_session_get_flags ((session)) & BRASERO_BURN_FLAG_OVERBURN)
+#define BRASERO_BURN_SESSION_OVERBURN(session)                                  \
+        (brasero_burn_session_get_flags ((session)) &BRASERO_BURN_FLAG_OVERBURN)
 
-#define BRASERO_BURN_SESSION_APPEND(session)					\
-(brasero_burn_session_get_flags ((session)) & (BRASERO_BURN_FLAG_APPEND|BRASERO_BURN_FLAG_MERGE))
+#define BRASERO_BURN_SESSION_APPEND(session)                                    \
+        (brasero_burn_session_get_flags ((session)) & (BRASERO_BURN_FLAG_APPEND | BRASERO_BURN_FLAG_MERGE))
 
 BraseroBurnResult
 brasero_burn_session_get_tmp_image (BraseroBurnSession *session,
-				    BraseroImageFormat format,
-				    gchar **image,
-				    gchar **toc,
-				    GError **error);
+                                    BraseroImageFormat  format,
+                                    gchar             **image,
+                                    gchar             **toc,
+                                    GError            **error);
 
 BraseroBurnResult
 brasero_burn_session_get_tmp_file (BraseroBurnSession *session,
-				   const gchar *suffix,
-				   gchar **path,
-				   GError **error);
+                                   const gchar        *suffix,
+                                   gchar             **path,
+                                   GError            **error);
 
 BraseroBurnResult
 brasero_burn_session_get_tmp_dir (BraseroBurnSession *session,
-				  gchar **path,
-				  GError **error);
+                                  gchar             **path,
+                                  GError            **error);
 
 BraseroBurnResult
 brasero_burn_session_get_tmp_image_type_same_src_dest (BraseroBurnSession *session,
-                                                       BraseroTrackType *image_type);
+                                                       BraseroTrackType   *image_type);
 
 /**
  * This is to log a session
@@ -122,12 +122,12 @@ brasero_burn_session_stop (BraseroBurnSession *session);
 
 void
 brasero_burn_session_logv (BraseroBurnSession *session,
-			   const gchar *format,
-			   va_list arg_list) G_GNUC_PRINTF (2, 0);
+                           const gchar        *format,
+                           va_list             arg_list) G_GNUC_PRINTF (2, 0);
 void
 brasero_burn_session_log (BraseroBurnSession *session,
-			  const gchar *format,
-			  ...) G_GNUC_PRINTF (2, 3);
+                          const gchar        *format,
+                          ...) G_GNUC_PRINTF (2, 3);
 
 /**
  * Allow to save a whole session settings/source and restore it later.

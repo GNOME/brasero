@@ -20,9 +20,9 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef BRASERO_URI_CONTAINER_H
@@ -42,19 +42,18 @@ G_BEGIN_DECLS
 typedef struct _BraseroURIContainer BraseroURIContainer;
 
 typedef struct {
-	GTypeInterface g_iface;
+  GTypeInterface g_iface;
 
-	/* signals */
-	void		(*uri_selected)		(BraseroURIContainer *container);
-	void		(*uri_activated)	(BraseroURIContainer *container);
+  /* signals */
+  void (*uri_selected)         (BraseroURIContainer *container);
+  void (*uri_activated)        (BraseroURIContainer *container);
 
-	/* virtual functions */
-	gboolean	(*get_boundaries)	(BraseroURIContainer *container,
-						 gint64 *start,
-						 gint64 *end);
-	gchar*		(*get_selected_uri)	(BraseroURIContainer *container);
-	gchar**		(*get_selected_uris)	(BraseroURIContainer *container);
-
+  /* virtual functions */
+  gboolean (*get_boundaries)       (BraseroURIContainer *container,
+                                    gint64              *start,
+                                    gint64              *end);
+  gchar *          (*get_selected_uri)     (BraseroURIContainer *container);
+  gchar **         (*get_selected_uris)    (BraseroURIContainer *container);
 } BraseroURIContainerIFace;
 
 
@@ -62,8 +61,8 @@ GType brasero_uri_container_get_type (void);
 
 gboolean
 brasero_uri_container_get_boundaries (BraseroURIContainer *container,
-				      gint64 *start,
-				      gint64 *end);
+                                      gint64              *start,
+                                      gint64              *end);
 gchar *
 brasero_uri_container_get_selected_uri (BraseroURIContainer *container);
 gchar **

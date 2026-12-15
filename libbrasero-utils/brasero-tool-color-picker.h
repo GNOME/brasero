@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-misc is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_TOOL_COLOR_PICKER_H_
@@ -47,14 +47,12 @@ G_BEGIN_DECLS
 typedef struct _BraseroToolColorPickerClass BraseroToolColorPickerClass;
 typedef struct _BraseroToolColorPicker BraseroToolColorPicker;
 
-struct _BraseroToolColorPickerClass
-{
-	GtkToolButtonClass parent_class;
+struct _BraseroToolColorPickerClass {
+  GtkToolButtonClass parent_class;
 };
 
-struct _BraseroToolColorPicker
-{
-	GtkToolButton parent_instance;
+struct _BraseroToolColorPicker {
+  GtkToolButton parent_instance;
 };
 
 GType brasero_tool_color_picker_get_type (void) G_GNUC_CONST;
@@ -64,13 +62,13 @@ brasero_tool_color_picker_new (void);
 
 void
 brasero_tool_color_picker_set_text (BraseroToolColorPicker *picker,
-				    const gchar *text);
+                                    const gchar            *text);
 void
 brasero_tool_color_picker_set_color (BraseroToolColorPicker *picker,
-				     GdkColor *color);
+                                     GdkColor               *color);
 void
 brasero_tool_color_picker_get_color (BraseroToolColorPicker *picker,
-				     GdkColor *color);
+                                     GdkColor               *color);
 
 G_END_DECLS
 

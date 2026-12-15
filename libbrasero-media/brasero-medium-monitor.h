@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-media is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_MEDIUM_MONITOR_H_
@@ -49,27 +49,25 @@ typedef struct _BraseroMediumMonitorClass BraseroMediumMonitorClass;
 typedef struct _BraseroMediumMonitor BraseroMediumMonitor;
 
 
-struct _BraseroMediumMonitorClass
-{
-	GObjectClass parent_class;
+struct _BraseroMediumMonitorClass {
+  GObjectClass parent_class;
 
-	/* Signals */
-	void		(* drive_added)		(BraseroMediumMonitor *monitor,
-						 BraseroDrive *drive);
+  /* Signals */
+  void (* drive_added)         (BraseroMediumMonitor *monitor,
+                                BraseroDrive         *drive);
 
-	void		(* drive_removed)	(BraseroMediumMonitor *monitor,
-						 BraseroDrive *drive);
+  void (* drive_removed)       (BraseroMediumMonitor *monitor,
+                                BraseroDrive         *drive);
 
-	void		(* medium_added)	(BraseroMediumMonitor *monitor,
-						 BraseroMedium *medium);
+  void (* medium_added)        (BraseroMediumMonitor *monitor,
+                                BraseroMedium        *medium);
 
-	void		(* medium_removed)	(BraseroMediumMonitor *monitor,
-						 BraseroMedium *medium);
+  void (* medium_removed)      (BraseroMediumMonitor *monitor,
+                                BraseroMedium        *medium);
 };
 
-struct _BraseroMediumMonitor
-{
-	GObject parent_instance;
+struct _BraseroMediumMonitor {
+  GObject parent_instance;
 };
 
 GType brasero_medium_monitor_get_type (void) G_GNUC_CONST;
@@ -78,43 +76,43 @@ BraseroMediumMonitor *
 brasero_medium_monitor_get_default (void);
 
 typedef enum {
-	BRASERO_MEDIA_TYPE_NONE				= 0,
-	BRASERO_MEDIA_TYPE_FILE				= 1,
-	BRASERO_MEDIA_TYPE_DATA				= 1 << 1,
-	BRASERO_MEDIA_TYPE_AUDIO			= 1 << 2,
-	BRASERO_MEDIA_TYPE_WRITABLE			= 1 << 3,
-	BRASERO_MEDIA_TYPE_REWRITABLE			= 1 << 4,
-	BRASERO_MEDIA_TYPE_ANY_IN_BURNER		= 1 << 5,
+  BRASERO_MEDIA_TYPE_NONE                         = 0,
+  BRASERO_MEDIA_TYPE_FILE                         = 1,
+  BRASERO_MEDIA_TYPE_DATA                         = 1 << 1,
+  BRASERO_MEDIA_TYPE_AUDIO                        = 1 << 2,
+  BRASERO_MEDIA_TYPE_WRITABLE                     = 1 << 3,
+  BRASERO_MEDIA_TYPE_REWRITABLE                   = 1 << 4,
+  BRASERO_MEDIA_TYPE_ANY_IN_BURNER                = 1 << 5,
 
-	/* If combined with other flags it will filter.
-	 * if alone all CDs are returned.
-	 * It can't be combined with FILE type. */
-	BRASERO_MEDIA_TYPE_CD					= 1 << 6,
+  /* If combined with other flags it will filter.
+   * if alone all CDs are returned.
+   * It can't be combined with FILE type. */
+  BRASERO_MEDIA_TYPE_CD                                   = 1 << 6,
 
-	BRASERO_MEDIA_TYPE_ALL_BUT_FILE			= 0xFE,
-	BRASERO_MEDIA_TYPE_ALL				= 0xFF
+  BRASERO_MEDIA_TYPE_ALL_BUT_FILE                 = 0xFE,
+  BRASERO_MEDIA_TYPE_ALL                          = 0xFF
 } BraseroMediaType;
 
 typedef enum {
-	BRASERO_DRIVE_TYPE_NONE				= 0,
-	BRASERO_DRIVE_TYPE_FILE				= 1,
-	BRASERO_DRIVE_TYPE_WRITER			= 1 << 1,
-	BRASERO_DRIVE_TYPE_READER			= 1 << 2,
-	BRASERO_DRIVE_TYPE_ALL_BUT_FILE			= 0xFE,
-	BRASERO_DRIVE_TYPE_ALL				= 0xFF
+  BRASERO_DRIVE_TYPE_NONE                         = 0,
+  BRASERO_DRIVE_TYPE_FILE                         = 1,
+  BRASERO_DRIVE_TYPE_WRITER                       = 1 << 1,
+  BRASERO_DRIVE_TYPE_READER                       = 1 << 2,
+  BRASERO_DRIVE_TYPE_ALL_BUT_FILE                 = 0xFE,
+  BRASERO_DRIVE_TYPE_ALL                          = 0xFF
 } BraseroDriveType;
 
 GSList *
 brasero_medium_monitor_get_media (BraseroMediumMonitor *monitor,
-				  BraseroMediaType type);
+                                  BraseroMediaType      type);
 
 GSList *
 brasero_medium_monitor_get_drives (BraseroMediumMonitor *monitor,
-				   BraseroDriveType type);
+                                   BraseroDriveType      type);
 
 BraseroDrive *
 brasero_medium_monitor_get_drive (BraseroMediumMonitor *monitor,
-				  const gchar *device);
+                                  const gchar          *device);
 
 gboolean
 brasero_medium_monitor_is_probing (BraseroMediumMonitor *monitor);

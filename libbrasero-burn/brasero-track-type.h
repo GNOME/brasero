@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BURN_TRACK_TYPE_H
@@ -76,21 +76,21 @@ BraseroImageFS
 brasero_track_type_get_data_fs (const BraseroTrackType *type);
 
 void
-brasero_track_type_set_stream_format (BraseroTrackType *type,
-				      BraseroStreamFormat format);
+brasero_track_type_set_stream_format (BraseroTrackType   *type,
+                                      BraseroStreamFormat format);
 void
-brasero_track_type_set_image_format (BraseroTrackType *type,
-				     BraseroImageFormat format);
+brasero_track_type_set_image_format (BraseroTrackType  *type,
+                                     BraseroImageFormat format);
 void
 brasero_track_type_set_medium_type (BraseroTrackType *type,
-				    BraseroMedia media);
+                                    BraseroMedia      media);
 void
 brasero_track_type_set_data_fs (BraseroTrackType *type,
-				BraseroImageFS fs_type);
+                                BraseroImageFS    fs_type);
 
 gboolean
 brasero_track_type_equal (const BraseroTrackType *type_A,
-			  const BraseroTrackType *type_B);
+                          const BraseroTrackType *type_B);
 
 G_END_DECLS
 

@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-burn is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _BRASERO_FILTERED_URI_H_
@@ -38,12 +38,12 @@
 G_BEGIN_DECLS
 
 typedef enum {
-	BRASERO_FILTER_NONE			= 0,
-	BRASERO_FILTER_HIDDEN			= 1,
-	BRASERO_FILTER_UNREADABLE,
-	BRASERO_FILTER_BROKEN_SYM,
-	BRASERO_FILTER_RECURSIVE_SYM,
-	BRASERO_FILTER_UNKNOWN,
+  BRASERO_FILTER_NONE                     = 0,
+  BRASERO_FILTER_HIDDEN                   = 1,
+  BRASERO_FILTER_UNREADABLE,
+  BRASERO_FILTER_BROKEN_SYM,
+  BRASERO_FILTER_RECURSIVE_SYM,
+  BRASERO_FILTER_UNKNOWN,
 } BraseroFilterStatus;
 
 #define BRASERO_TYPE_FILTERED_URI             (brasero_filtered_uri_get_type ())
@@ -56,14 +56,12 @@ typedef enum {
 typedef struct _BraseroFilteredUriClass BraseroFilteredUriClass;
 typedef struct _BraseroFilteredUri BraseroFilteredUri;
 
-struct _BraseroFilteredUriClass
-{
-	GtkListStoreClass parent_class;
+struct _BraseroFilteredUriClass {
+  GtkListStoreClass parent_class;
 };
 
-struct _BraseroFilteredUri
-{
-	GtkListStore parent_instance;
+struct _BraseroFilteredUri {
+  GtkListStore parent_instance;
 };
 
 GType brasero_filtered_uri_get_type (void) G_GNUC_CONST;
@@ -73,29 +71,29 @@ brasero_filtered_uri_new (void);
 
 gchar *
 brasero_filtered_uri_restore (BraseroFilteredUri *filtered,
-			      GtkTreePath *treepath);
+                              GtkTreePath        *treepath);
 
 BraseroFilterStatus
 brasero_filtered_uri_lookup_restored (BraseroFilteredUri *filtered,
-				      const gchar *uri);
+                                      const gchar        *uri);
 
 GSList *
 brasero_filtered_uri_get_restored_list (BraseroFilteredUri *filtered);
 
 void
 brasero_filtered_uri_filter (BraseroFilteredUri *filtered,
-			     const gchar *uri,
-			     BraseroFilterStatus status);
+                             const gchar        *uri,
+                             BraseroFilterStatus status);
 void
 brasero_filtered_uri_dont_filter (BraseroFilteredUri *filtered,
-				  const gchar *uri);
+                                  const gchar        *uri);
 
 void
 brasero_filtered_uri_clear (BraseroFilteredUri *filtered);
 
 void
 brasero_filtered_uri_remove_with_children (BraseroFilteredUri *filtered,
-					   const gchar *uri);
+                                           const gchar        *uri);
 
 G_END_DECLS
 

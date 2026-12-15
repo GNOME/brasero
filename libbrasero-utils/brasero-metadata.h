@@ -15,17 +15,17 @@
  * you may extend this exception to your version of the code, but you are not
  * obligated to do so. If you do not wish to do so, delete this exception
  * statement from your version.
- * 
+ *
  * Libbrasero-misc is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Library General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
- * 	The Free Software Foundation, Inc.,
- * 	51 Franklin Street, Fifth Floor
- * 	Boston, MA  02110-1301, USA.
+ *  The Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor
+ *  Boston, MA  02110-1301, USA.
  */
 
 #ifndef _METADATA_H
@@ -42,52 +42,52 @@
 G_BEGIN_DECLS
 
 typedef enum {
-	BRASERO_METADATA_FLAG_NONE			= 0,
-	BRASERO_METADATA_FLAG_SILENCES			= 1 << 1,
-	BRASERO_METADATA_FLAG_MISSING			= 1 << 2,
-	BRASERO_METADATA_FLAG_THUMBNAIL			= 1 << 3
+  BRASERO_METADATA_FLAG_NONE                      = 0,
+  BRASERO_METADATA_FLAG_SILENCES                  = 1 << 1,
+  BRASERO_METADATA_FLAG_MISSING                   = 1 << 2,
+  BRASERO_METADATA_FLAG_THUMBNAIL                 = 1 << 3
 } BraseroMetadataFlag;
 
 #define BRASERO_TYPE_METADATA         (brasero_metadata_get_type ())
 #define BRASERO_METADATA(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), BRASERO_TYPE_METADATA, BraseroMetadata))
-#define BRASERO_METADATA_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), BRASERO_TYPE_METADATA, BraseroMetadataClass))
+#define BRASERO_METADATA_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST ((k), BRASERO_TYPE_METADATA, BraseroMetadataClass))
 #define BRASERO_IS_METADATA(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), BRASERO_TYPE_METADATA))
 #define BRASERO_IS_METADATA_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), BRASERO_TYPE_METADATA))
 #define BRASERO_METADATA_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), BRASERO_TYPE_METADATA, BraseroMetadataClass))
 
 typedef struct {
-	gint64 start;
-	gint64 end;
+  gint64 start;
+  gint64 end;
 } BraseroMetadataSilence;
 
 typedef struct {
-	gchar *uri;
-	gchar *type;
-	gchar *title;
-	gchar *artist;
-	gchar *album;
-	gchar *genre;
-	gchar *composer;
-	gchar *musicbrainz_id;
-	gchar *isrc;
-	guint64 len;
+  gchar *uri;
+  gchar *type;
+  gchar *title;
+  gchar *artist;
+  gchar *album;
+  gchar *genre;
+  gchar *composer;
+  gchar *musicbrainz_id;
+  gchar *isrc;
+  guint64 len;
 
-	gint channels;
-	gint rate;
+  gint channels;
+  gint rate;
 
-	GSList *silences;
+  GSList *silences;
 
-	GdkPixbuf *snapshot;
+  GdkPixbuf *snapshot;
 
-	guint is_seekable:1;
-	guint has_audio:1;
-	guint has_video:1;
-	guint has_dts:1;
+  guint is_seekable:1;
+  guint has_audio:1;
+  guint has_video:1;
+  guint has_dts:1;
 } BraseroMetadataInfo;
 
 void
 brasero_metadata_info_copy (BraseroMetadataInfo *dest,
-			    BraseroMetadataInfo *src);
+                            BraseroMetadataInfo *src);
 void
 brasero_metadata_info_clear (BraseroMetadataInfo *info);
 void
@@ -97,17 +97,16 @@ typedef struct _BraseroMetadataClass BraseroMetadataClass;
 typedef struct _BraseroMetadata BraseroMetadata;
 
 struct _BraseroMetadataClass {
-	GObjectClass parent_class;
+  GObjectClass parent_class;
 
-	void		(*completed)	(BraseroMetadata *meta,
-					 const GError *error);
-	void		(*progress)	(BraseroMetadata *meta,
-					 gdouble progress);
-
+  void (*completed)    (BraseroMetadata *meta,
+                        const GError    *error);
+  void (*progress)     (BraseroMetadata *meta,
+                        gdouble          progress);
 };
 
 struct _BraseroMetadata {
-	GObject parent;
+  GObject parent;
 };
 
 GType brasero_metadata_get_type (void) G_GNUC_CONST;
@@ -115,22 +114,22 @@ GType brasero_metadata_get_type (void) G_GNUC_CONST;
 BraseroMetadata *brasero_metadata_new (void);
 
 gboolean
-brasero_metadata_get_info_async (BraseroMetadata *metadata,
-				 const gchar *uri,
-				 BraseroMetadataFlag flags);
+brasero_metadata_get_info_async (BraseroMetadata    *metadata,
+                                 const gchar        *uri,
+                                 BraseroMetadataFlag flags);
 
 void
 brasero_metadata_cancel (BraseroMetadata *metadata);
 
 gboolean
-brasero_metadata_set_uri (BraseroMetadata *metadata,
-			  BraseroMetadataFlag flags,
-			  const gchar *uri,
-			  GError **error);
+brasero_metadata_set_uri (BraseroMetadata    *metadata,
+                          BraseroMetadataFlag flags,
+                          const gchar        *uri,
+                          GError            **error);
 
 void
 brasero_metadata_wait (BraseroMetadata *metadata,
-		       GCancellable *cancel);
+                       GCancellable    *cancel);
 void
 brasero_metadata_increase_listener_number (BraseroMetadata *metadata);
 
@@ -144,16 +143,16 @@ BraseroMetadataFlag
 brasero_metadata_get_flags (BraseroMetadata *metadata);
 
 gboolean
-brasero_metadata_get_result (BraseroMetadata *metadata,
-			     BraseroMetadataInfo *info,
-			     GError **error);
+brasero_metadata_get_result (BraseroMetadata     *metadata,
+                             BraseroMetadataInfo *info,
+                             GError             **error);
 
-typedef int	(*BraseroMetadataGetXidCb)	(gpointer user_data);
+typedef int (*BraseroMetadataGetXidCb)      (gpointer user_data);
 
 void
-brasero_metadata_set_get_xid_callback (BraseroMetadata *metadata,
+brasero_metadata_set_get_xid_callback (BraseroMetadata        *metadata,
                                        BraseroMetadataGetXidCb callback,
-                                       gpointer user_data);
+                                       gpointer                user_data);
 G_END_DECLS
 
-#endif				/* METADATA_H */
+#endif                          /* METADATA_H */
