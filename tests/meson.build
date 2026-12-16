@@ -24,6 +24,7 @@ test_env = [
     'GSETTINGS_SCHEMA_DIR=' + meson.project_build_root() / 'data',
     'BRASERO_PLUGIN_DIRECTORY=' + meson.project_build_root() / 'plugins' / 'libburnia',
     'LD_LIBRARY_PATH=' + meson.project_build_root() / 'libbrasero-burn:' + meson.project_build_root() / 'libbrasero-media:' + meson.project_build_root() / 'libbrasero-utils',
+    'NO_AT_BRIDGE=1',
 ]
 
 if xvfb_run.found()
