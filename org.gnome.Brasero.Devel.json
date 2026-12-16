@@ -31,6 +31,7 @@
         "*.la",
         "*.a"
     ],
+    "rename-appdata-file": "org.gnome.Brasero.metainfo.xml",
     "rename-desktop-file": "org.gnome.Brasero.desktop",
     "rename-icon": "brasero",
     "copy-icon": true,
@@ -114,6 +115,19 @@
         {
             "name": "brasero",
             "buildsystem": "meson",
+            "config-opts": [
+                "-Dnautilus=disabled"
+            ],
+            "build-options": {
+                "test-args": [
+                    "--socket=wayland",
+                    "--socket=session-bus",
+                    "--share=ipc"
+                ]
+            },
+            "post-install": [
+                "desktop-file-edit --set-key=DBusActivatable --set-value=false /app/share/applications/org.gnome.Brasero.desktop"
+            ],
             "sources": [
                 {
                     "type": "dir",
