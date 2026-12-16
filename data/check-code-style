@@ -33,12 +33,12 @@ else
     if ! git rev-parse --verify "$BASE_REF" >/dev/null 2>&1; then
         BASE_REF="HEAD~1"
     fi
-    mapfile -t FILES < <(git diff --name-only --diff-filter=ACMR "$BASE_REF"...HEAD -- '*.c')
+    mapfile -t FILES < <(git diff --name-only --diff-filter=ACMR "$BASE_REF"...HEAD -- '*.c' '*.h' '*.h.in')
 fi
 
 for FILE in "${FILES[@]}"; do
     [ -f "$FILE" ] || continue
-    "$UNCRUSTIFY" -q -c "data/uncrustify.cfg" -f "$FILE" -o "$FILE".uncrustify
+    "$UNCRUSTIFY" -q -l C -c "data/uncrustify.cfg" -f "$FILE" -o "$FILE".uncrustify
     "$LINEUP_PARAMETERS" "$FILE".uncrustify > "$FILE.temp" && mv "$FILE".temp "$FILE".uncrustify
     diff -urN "$FILE" "$FILE".uncrustify | \
         sed -e "1s|--- |--- a/|" -e "2s|+++ |+++ b/|" >> "$patch" || true

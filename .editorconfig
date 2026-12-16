@@ -1,0 +1,15 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{c,h,h.in}]
+indent_style = space
+indent_size = 2
+
+[{meson.build,meson_options.txt,*.py}]
+indent_style = space
+indent_size = 4

@@ -71,10 +71,10 @@ Brasero uses [Uncrustify](https://github.com/uncrustify/uncrustify) together wit
 
 ### Checking Code Style Locally
 
-The CI pipeline runs `data/check-code-style` on modified `.c` files. Before submitting a merge request, you can run the check locally (requires `uncrustify`, `python3`, and `diffutils`):
+The CI pipeline runs `data/check-code-style` on modified `.c`, `.h`, and `.h.in` files. Before submitting a merge request, you can run the check locally (requires `uncrustify`, `python3`, and `diffutils`):
 
 ```bash
-# Check .c files changed relative to origin/master (or HEAD~1)
+# Check .c, .h, and .h.in files changed relative to origin/master (or HEAD~1)
 ./data/check-code-style
 
 # Or check specific files
