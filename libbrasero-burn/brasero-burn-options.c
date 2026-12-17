@@ -37,9 +37,6 @@
 #include <glib/gi18n-lib.h>
 
 #include <gdk/gdk.h>
-#ifdef GDK_WINDOWING_X11
-#include <gdk/gdkx.h>
-#endif
 #include <gtk/gtk.h>
 
 #include "burn-basics.h"
@@ -1098,31 +1095,21 @@ brasero_burn_options_install_missing (BraseroPluginErrorType  type,
   GCancellable *cancel;
   BraseroPK *package;
   gboolean res;
-  int xid = 0;
-
-  /* Get the xid */
-  if (GTK_IS_WIDGET (user_data)) {
-    GdkWindow *window = gtk_widget_get_window (GTK_WIDGET (user_data));
-#ifdef GDK_WINDOWING_X11
-    if (window && GDK_IS_X11_WINDOW (window))
-      xid = gdk_x11_window_get_xid (window);
-#endif
-  }
 
   package = brasero_pk_new ();
   cancel = g_cancellable_new ();
   priv->cancel = cancel;
   switch (type) {
     case BRASERO_PLUGIN_ERROR_MISSING_APP:
-      res = brasero_pk_install_missing_app (package, detail, xid, cancel);
+      res = brasero_pk_install_missing_app (package, detail, cancel);
       break;
 
     case BRASERO_PLUGIN_ERROR_MISSING_LIBRARY:
-      res = brasero_pk_install_missing_library (package, detail, xid, cancel);
+      res = brasero_pk_install_missing_library (package, detail, cancel);
       break;
 
     case BRASERO_PLUGIN_ERROR_MISSING_GSTREAMER_PLUGIN:
-      res = brasero_pk_install_gstreamer_plugin (package, detail, xid, cancel);
+      res = brasero_pk_install_gstreamer_plugin (package, detail, cancel);
       break;
 
     default:
@@ -1202,7 +1189,7 @@ brasero_burn_options_response (GtkDialog       *dialog,
   if (result == BRASERO_BURN_OK)
     return;
 
-  string = g_string_new (_("Please install the following manually and try again:"));
+  string = g_string_new (_("Please install the following manually, restart Brasero, and try again:"));
   brasero_session_foreach_plugin_error (BRASERO_BURN_SESSION (priv->session),
                                         brasero_burn_options_list_missing,
                                         string);

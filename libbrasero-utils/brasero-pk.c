@@ -33,15 +33,12 @@
 #  include <config.h>
 #endif
 
-#include <sys/utsname.h>
 #include <string.h>
 
 #include <glib.h>
 #include <gdk/gdk.h>
 
 #include <gst/gst.h>
-#include <gst/pbutils/install-plugins.h>
-#include <gst/pbutils/missing-plugins.h>
 
 #include "brasero-misc.h"
 #include "brasero-pk.h"
@@ -143,23 +140,27 @@ brasero_pk_connect (BraseroPK *package)
   priv = brasero_pk_get_instance_private (package);
 
   /* check dbus connections, exit if not valid */
+  g_clear_object (&priv->connection);
   priv->connection = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, &error);
   if (priv->connection == NULL) {
     BRASERO_UTILS_LOG ("%s", error->message);
+    g_error_free (error);
     return FALSE;
   }
 
   /* get a connection */
+  g_clear_object (&priv->proxy);
   priv->proxy = g_dbus_proxy_new_sync (priv->connection,
                                        G_DBUS_PROXY_FLAGS_NONE,
                                        NULL,
                                        "org.freedesktop.PackageKit",
                                        "/org/freedesktop/PackageKit",
-                                       "org.freedesktop.PackageKit.Modify",
+                                       "org.freedesktop.PackageKit.Modify2",
                                        NULL,
                                        &error);
   if (priv->proxy == NULL) {
-    BRASERO_UTILS_LOG ("Cannot connect to session service");
+    BRASERO_UTILS_LOG ("Cannot connect to session service: %s", error->message);
+    g_error_free (error);
     return FALSE;
   }
 
@@ -169,97 +170,29 @@ brasero_pk_connect (BraseroPK *package)
   return TRUE;
 }
 
-#if 0
-
-/**
- * This would be the proper way to do it except
- * it has two faults:
- * - it cannot be cancelled
- * - it does not work for elements
- **/
-
-static void
-brasero_pk_install_gst_plugin_result (GstInstallPluginsReturn res,
-                                      gpointer                user_data)
-{
-  BraseroPKPrivate *priv = brasero_pk_get_instance_private (user_data);
-
-  switch (res) {
-    case GST_INSTALL_PLUGINS_SUCCESS:
-      priv->res = TRUE;
-      break;
-
-    case GST_INSTALL_PLUGINS_PARTIAL_SUCCESS:
-    case GST_INSTALL_PLUGINS_USER_ABORT:
-
-    case GST_INSTALL_PLUGINS_NOT_FOUND:
-    case GST_INSTALL_PLUGINS_ERROR:
-    case GST_INSTALL_PLUGINS_CRASHED:
-    default:
-      priv->res = FALSE;
-      break;
-  }
-
-  g_main_loop_quit (priv->loop);
-}
-
-gboolean
-brasero_pk_install_gstreamer_plugin (BraseroPK    *package,
-                                     const gchar  *element_name,
-                                     int           xid,
-                                     GCancellable *cancel)
-{
-  GstInstallPluginsContext *context;
-  GPtrArray *gst_plugins = NULL;
-  GstInstallPluginsReturn status;
-  gboolean res = FALSE;
-  gchar *detail;
-
-  /* The problem with this is that we can't
-   * cancel a search */
-  gst_plugins = g_ptr_array_new ();
-  detail = gst_missing_element_installer_detail_new (element_name);
-  g_ptr_array_add (gst_plugins, detail);
-  g_ptr_array_add (gst_plugins, NULL);
-
-  context = gst_install_plugins_context_new ();
-  gst_install_plugins_context_set_xid (context, xid);
-  status = gst_install_plugins_async ((const gchar * const *)gst_plugins->pdata,
-                                      context,
-                                      brasero_pk_install_gst_plugin_result,
-                                      package);
-
-  if (status == GST_INSTALL_PLUGINS_STARTED_OK)
-    res = brasero_pk_wait_for_call_end (package, cancel);
-
-  gst_install_plugins_context_free (context);
-  g_strfreev ((gchar **)gst_plugins->pdata);
-  g_ptr_array_free (gst_plugins, FALSE);
-
-  return res;
-}
-
-#endif
-
 static gboolean
 brasero_pk_install_file_requirement (BraseroPK    *package,
                                      GPtrArray    *missing_files,
-                                     int           xid,
                                      GCancellable *cancel)
 {
   BraseroPKPrivate *priv;
+  GVariantBuilder platform_data;
 
   priv = brasero_pk_get_instance_private (package);
+  priv->res = FALSE;
 
   if (!brasero_pk_connect (package))
     return FALSE;
 
+  g_variant_builder_init (&platform_data, G_VARIANT_TYPE ("a{sv}"));
+
   g_dbus_proxy_call (priv->proxy,
                      "InstallProvideFiles",
-                     g_variant_new ("(u^ass)",
-                                    xid,
+                     g_variant_new ("(^asssa{sv})",
                                     missing_files->pdata,
-                                    "hide-confirm-search,hide-finished,hide-warning"),
+                                    "hide-confirm-search,hide-finished,hide-warning",
+                                    "org.gnome.Brasero.desktop",
+                                    &platform_data),
                      G_DBUS_CALL_FLAGS_NONE,
                      -1,
                      cancel,
@@ -272,17 +205,16 @@ brasero_pk_install_file_requirement (BraseroPK    *package,
 gboolean
 brasero_pk_install_missing_app (BraseroPK    *package,
                                 const gchar  *file_name,
-                                int           xid,
                                 GCancellable *cancel)
 {
   gchar *path;
   gboolean res;
   GPtrArray *missing_files;
 
-  path = g_build_path (G_DIR_SEPARATOR_S,
-                       "/usr/bin/",
-                       file_name,
-                       NULL);
+  if (g_path_is_absolute (file_name))
+    path = g_strdup (file_name);
+  else
+    path = g_build_filename (SYSTEM_BINDIR, file_name, NULL);
 
   if (g_slist_find_custom (already_tested, path, (GCompareFunc)g_strcmp0)) {
     g_free (path);
@@ -294,7 +226,7 @@ brasero_pk_install_missing_app (BraseroPK    *package,
   g_ptr_array_add (missing_files, path);
   g_ptr_array_add (missing_files, NULL);
 
-  res = brasero_pk_install_file_requirement (package, missing_files, xid, cancel);
+  res = brasero_pk_install_file_requirement (package, missing_files, cancel);
 
   g_strfreev ((gchar **)missing_files->pdata);
   g_ptr_array_free (missing_files, FALSE);
@@ -302,47 +234,19 @@ brasero_pk_install_missing_app (BraseroPK    *package,
   return res;
 }
 
-/**
- * pk_gst_get_arch_suffix:
- *
- * Return value: something other than blank if we are running on 64 bit.
- **/
-static gboolean
-pk_gst_is_x64_arch (void)
-{
-  gint retval;
-  struct utsname buf;
-
-  retval = uname (&buf);
-
-  /* did we get valid value? */
-  if (retval != 0 || buf.machine[0] == '\0') {
-    g_warning ("PackageKit: cannot get machine type");
-    return FALSE;
-  }
-
-  /* 64 bit machines */
-  if (g_strcmp0 (buf.machine, "x86_64") == 0)
-    return TRUE;
-
-  /* 32 bit machines and unrecognized arch */
-  return FALSE;
-}
-
 gboolean
 brasero_pk_install_missing_library (BraseroPK    *package,
                                     const gchar  *library_name,
-                                    int           xid,
                                     GCancellable *cancel)
 {
   gchar *path;
   gboolean res;
   GPtrArray *missing_files;
 
-  if (pk_gst_is_x64_arch ())
-    path = g_strdup_printf ("/usr/lib64/%s", library_name);
+  if (g_path_is_absolute (library_name))
+    path = g_strdup (library_name);
   else
-    path = g_strdup_printf ("/usr/lib/%s", library_name);
+    path = g_build_filename (SYSTEM_LIBDIR, library_name, NULL);
 
   if (g_slist_find_custom (already_tested, path, (GCompareFunc)g_strcmp0)) {
     g_free (path);
@@ -354,7 +258,7 @@ brasero_pk_install_missing_library (BraseroPK    *package,
   g_ptr_array_add (missing_files, path);
   g_ptr_array_add (missing_files, NULL);
 
-  res = brasero_pk_install_file_requirement (package, missing_files, xid, cancel);
+  res = brasero_pk_install_file_requirement (package, missing_files, cancel);
 
   g_strfreev ((gchar **)missing_files->pdata);
   g_ptr_array_free (missing_files, FALSE);
@@ -365,9 +269,9 @@ brasero_pk_install_missing_library (BraseroPK    *package,
 gboolean
 brasero_pk_install_gstreamer_plugin (BraseroPK    *package,
                                      const gchar  *element_name,
-                                     int           xid,
                                      GCancellable *cancel)
 {
+  gchar *filename;
   gchar *resource;
   const gchar *name;
   BraseroPKPrivate *priv;
@@ -375,21 +279,19 @@ brasero_pk_install_gstreamer_plugin (BraseroPK    *package,
 
   priv = brasero_pk_get_instance_private (package);
 
-  /* The whole function is gross but it works:
-   * - on fedora */
-
-  /* This is a special case for ffmpeg plugin. It
-   * comes as a single library for all elements
-   * so we have to workaround this */
-  if (!strncmp (element_name, "ff", 2))
-    name = "ffmpeg";
+  /* Some GStreamer plugins bundle multiple elements under a single library name */
+  if (!strncmp (element_name, "avenc_", 6) ||
+      !strncmp (element_name, "avdec_", 6))
+    name = "libav";
+  else if (!strcmp (element_name, "rgvolume") ||
+           !strcmp (element_name, "rganalysis"))
+    name = "replaygain";
   else
     name = element_name;
 
-  if (pk_gst_is_x64_arch ())
-    resource = g_strdup_printf ("/usr/lib64/gstreamer-0.10/libgst%s.so", name);
-  else
-    resource = g_strdup_printf ("/usr/lib/gstreamer-0.10/libgst%s.so", name);
+  filename = g_strdup_printf ("libgst%s.so", name);
+  resource = g_build_filename (GST_PLUGINS_DIR, filename, NULL);
+  g_free (filename);
 
   if (g_slist_find_custom (already_tested, resource, (GCompareFunc)g_strcmp0)) {
     g_free (resource);
@@ -401,7 +303,7 @@ brasero_pk_install_gstreamer_plugin (BraseroPK    *package,
   g_ptr_array_add (missing_files, resource);
   g_ptr_array_add (missing_files, NULL);
 
-  priv->res = brasero_pk_install_file_requirement (package, missing_files, xid, cancel);
+  priv->res = brasero_pk_install_file_requirement (package, missing_files, cancel);
 
   if (priv->res)
     priv->res = gst_update_registry ();

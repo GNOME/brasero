@@ -39,9 +39,6 @@
 #include <gio/gio.h>
 
 #include <gtk/gtk.h>
-#ifdef GDK_WINDOWING_X11
-#include <gdk/gdkx.h>
-#endif
 
 #include <gst/gst.h>
 
@@ -1301,34 +1298,22 @@ brasero_project_install_missing (BraseroPluginErrorType  type,
   BraseroProjectPrivate *priv = brasero_project_get_instance_private (project);
   GCancellable *cancel;
   BraseroPK *package;
-  GtkWidget *parent;
   gboolean res;
-  int xid = 0;
-
-  /* Get the xid */
-  parent = gtk_widget_get_toplevel (GTK_WIDGET (project));
-  if (parent) {
-    GdkWindow *window = gtk_widget_get_window (parent);
-#ifdef GDK_WINDOWING_X11
-    if (window && GDK_IS_X11_WINDOW (window))
-      xid = gdk_x11_window_get_xid (window);
-#endif
-  }
 
   package = brasero_pk_new ();
   cancel = g_cancellable_new ();
   priv->cancel = cancel;
   switch (type) {
     case BRASERO_PLUGIN_ERROR_MISSING_APP:
-      res = brasero_pk_install_missing_app (package, detail, xid, cancel);
+      res = brasero_pk_install_missing_app (package, detail, cancel);
       break;
 
     case BRASERO_PLUGIN_ERROR_MISSING_LIBRARY:
-      res = brasero_pk_install_missing_library (package, detail, xid, cancel);
+      res = brasero_pk_install_missing_library (package, detail, cancel);
       break;
 
     case BRASERO_PLUGIN_ERROR_MISSING_GSTREAMER_PLUGIN:
-      res = brasero_pk_install_gstreamer_plugin (package, detail, xid, cancel);
+      res = brasero_pk_install_gstreamer_plugin (package, detail, cancel);
       break;
 
     default:
@@ -1419,7 +1404,7 @@ brasero_project_check_plugins_not_ready (BraseroProject     *project,
   if (result == BRASERO_BURN_OK)
     return result;
 
-  string = g_string_new (_("Please install the following manually and try again:"));
+  string = g_string_new (_("Please install the following manually, restart Brasero, and try again:"));
   brasero_session_foreach_plugin_error (session,
                                         brasero_project_list_missing,
                                         string);

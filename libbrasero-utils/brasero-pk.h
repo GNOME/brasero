@@ -61,17 +61,14 @@ BraseroPK *brasero_pk_new (void);
 gboolean
 brasero_pk_install_gstreamer_plugin (BraseroPK    *package,
                                      const gchar  *element_name,
-                                     int           xid,
                                      GCancellable *cancel);
 gboolean
 brasero_pk_install_missing_app (BraseroPK    *package,
                                 const gchar  *file_name,
-                                int           xid,
                                 GCancellable *cancel);
 gboolean
 brasero_pk_install_missing_library (BraseroPK    *package,
                                     const gchar  *library_name,
-                                    int           xid,
                                     GCancellable *cancel);
 
 G_END_DECLS

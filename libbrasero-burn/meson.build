@@ -60,7 +60,6 @@ libbrasero_burn = library(
     conf.get('BUILD_INOTIFY') ? inotify_sources : [],
     dependencies: [
         gdk3,
-        gdk_x11_3,
         gio2,
         glib2,
         gmodule2,

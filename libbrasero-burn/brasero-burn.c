@@ -1840,7 +1840,7 @@ brasero_burn_check_session_consistency (BraseroBurn       *burn,
     if (result != BRASERO_BURN_CANCEL) {
       GString *string;
 
-      string = g_string_new (_("Please install the following required applications and libraries manually and try again:"));
+      string = g_string_new (_("Please install the following required applications and libraries manually, restart Brasero, and try again:"));
       brasero_session_foreach_plugin_error (priv->session,
                                             brasero_burn_list_missing,
                                             string);

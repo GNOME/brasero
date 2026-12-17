@@ -166,6 +166,16 @@ conf_lib.merge_from(conf)
 conf.set_quoted('BRASERO_DATADIR', prefix / datadir / 'brasero')
 conf.set_quoted('BRASERO_PLUGIN_DIRECTORY', prefix / plugindir)
 
+system_bindir = glib2.get_variable('bindir', default_value: prefix / bindir)
+system_libdir = glib2.get_variable('libdir', default_value: prefix / libdir)
+gst_plugins_dir = gstreamer1.get_variable(
+    'pluginsdir',
+    default_value: system_libdir / 'gstreamer-1.0',
+)
+conf.set_quoted('SYSTEM_BINDIR', system_bindir)
+conf.set_quoted('SYSTEM_LIBDIR', system_libdir)
+conf.set_quoted('GST_PLUGINS_DIR', gst_plugins_dir)
+
 has_inotify = cc.has_header('sys/inotify.h', required: host_machine.system() == 'linux')
 conf.set('BUILD_INOTIFY', has_inotify)
 

@@ -41,9 +41,6 @@
 #include <glib/gstdio.h>
 
 #include <gdk/gdk.h>
-#ifdef GDK_WINDOWING_X11
-#include <gdk/gdkx.h>
-#endif
 
 #include <gtk/gtk.h>
 
@@ -1451,33 +1448,24 @@ brasero_burn_dialog_install_missing_cb (BraseroBurn            *burn,
   BraseroBurnDialogPrivate *priv = brasero_burn_dialog_get_instance_private (user_data);
   GCancellable *cancel;
   BraseroPK *package;
-  GdkWindow *window;
   gboolean res;
-  int xid = 0;
 
   gtk_widget_set_sensitive (GTK_WIDGET (user_data), FALSE);
-
-  /* Get the xid */
-  window = gtk_widget_get_window (user_data);
-#ifdef GDK_WINDOWING_X11
-  if (window && GDK_IS_X11_WINDOW (window))
-    xid = gdk_x11_window_get_xid (window);
-#endif
 
   package = brasero_pk_new ();
   cancel = g_cancellable_new ();
   priv->cancel_plugin = cancel;
   switch (type) {
     case BRASERO_PLUGIN_ERROR_MISSING_APP:
-      res = brasero_pk_install_missing_app (package, detail, xid, cancel);
+      res = brasero_pk_install_missing_app (package, detail, cancel);
       break;
 
     case BRASERO_PLUGIN_ERROR_MISSING_LIBRARY:
-      res = brasero_pk_install_missing_library (package, detail, xid, cancel);
+      res = brasero_pk_install_missing_library (package, detail, cancel);
       break;
 
     case BRASERO_PLUGIN_ERROR_MISSING_GSTREAMER_PLUGIN:
-      res = brasero_pk_install_gstreamer_plugin (package, detail, xid, cancel);
+      res = brasero_pk_install_gstreamer_plugin (package, detail, cancel);
       break;
 
     default:
