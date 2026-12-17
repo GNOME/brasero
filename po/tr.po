@@ -15,8 +15,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: brasero master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/brasero/-/work_items\n"
-"POT-Creation-Date: 2026-12-07 05:43+0000\n"
-"PO-Revision-Date: 2026-12-07 08:00+0300\n"
+"POT-Creation-Date: 2026-12-16 00:56+0000\n"
+"PO-Revision-Date: 2026-12-17 08:00+0300\n"
 "Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -122,8 +122,8 @@ msgid ""
 "Contains the list of additional plugins Brasero will use to burn discs. If "
 "set to NULL, Brasero will load them all."
 msgstr ""
-"Brasero’nun disk yakmada kullandığı ek eklentilerin listesini içerir. "
-"NULL seçilmişse, Brasero tümünü yükleyecektir."
+"Brasero’nun disk yakmada kullandığı ek eklentilerin listesini içerir. NULL "
+"seçilmişse, Brasero tümünü yükleyecektir."
 
 #: data/org.gnome.brasero.gschema.xml:41
 msgid "Enable the \"-immed\" flag with cdrecord"
@@ -184,8 +184,7 @@ msgstr "Diske yazılacak kalıplar aranırken son göz atılan klasör"
 msgid ""
 "Contains the absolute path of the directory that was last browsed for images "
 "to burn"
-msgstr ""
-"Diske yazılacak kalıplar için son göz atılan dizinin tüm yolunu içerir"
+msgstr "Diske yazılacak kalıplar için son göz atılan dizinin tüm yolunu içerir"
 
 #: data/org.gnome.brasero.gschema.xml:68
 msgid "Enable file preview"
@@ -321,8 +320,8 @@ msgstr "Disk kullanıma hazır."
 
 #. buttons
 #: libbrasero-burn/brasero-blank-dialog.c:271
-#: libbrasero-burn/brasero-burn-dialog.c:1418
-#: libbrasero-burn/brasero-burn-dialog.c:1695
+#: libbrasero-burn/brasero-burn-dialog.c:1417
+#: libbrasero-burn/brasero-burn-dialog.c:1697
 #: libbrasero-burn/brasero-medium-properties.c:99
 #: libbrasero-burn/brasero-sum-dialog.c:141
 #: libbrasero-burn/brasero-sum-dialog.c:220
@@ -369,7 +368,7 @@ msgstr "CD/DVD yazılıyor"
 msgid "The drive is busy"
 msgstr "Sürücü meşgul"
 
-#: libbrasero-burn/brasero-burn.c:330 libbrasero-burn/brasero-burn-dialog.c:586
+#: libbrasero-burn/brasero-burn.c:330 libbrasero-burn/brasero-burn-dialog.c:588
 #: libbrasero-burn/brasero-tool-dialog.c:87
 msgid "Make sure another application is not using it"
 msgstr "Başka uygulamanın kullanmadığından emin olun"
@@ -424,7 +423,7 @@ msgid "Merging data is impossible with this disc"
 msgstr "Disk ile veri birleştirmek olanaksız"
 
 #: libbrasero-burn/brasero-burn.c:1614
-#: libbrasero-burn/brasero-burn-dialog.c:2118
+#: libbrasero-burn/brasero-burn-dialog.c:2120
 #: plugins/cdrkit/burn-genisoimage.c:203 plugins/cdrkit/burn-wodim.c:117
 #: plugins/cdrtools/burn-cdrecord.c:117 plugins/cdrtools/burn-mkisofs.c:202
 #: plugins/growisofs/burn-growisofs.c:196
@@ -434,21 +433,21 @@ msgstr "Disk üzerinde yeterli yer yok"
 
 #. Translators: %s is the name of a missing application
 #: libbrasero-burn/brasero-burn.c:1697
-#: libbrasero-burn/brasero-burn-options.c:1161 src/brasero-project.c:1362
+#: libbrasero-burn/brasero-burn-options.c:1164 src/brasero-project.c:1370
 #, c-format
 msgid "%s (application)"
 msgstr "%s (uygulama)"
 
 #. Translators: %s is the name of a missing library
 #: libbrasero-burn/brasero-burn.c:1702
-#: libbrasero-burn/brasero-burn-options.c:1166 src/brasero-project.c:1367
+#: libbrasero-burn/brasero-burn-options.c:1169 src/brasero-project.c:1375
 #, c-format
 msgid "%s (library)"
 msgstr "%s (kütüphane)"
 
 #. Translators: %s is the name of a missing GStreamer plugin
 #: libbrasero-burn/brasero-burn.c:1706
-#: libbrasero-burn/brasero-burn-options.c:1170 src/brasero-project.c:1371
+#: libbrasero-burn/brasero-burn-options.c:1173 src/brasero-project.c:1379
 #, c-format
 msgid "%s (GStreamer plugin)"
 msgstr "%s (GStreamer eklentisi)"
@@ -495,171 +494,171 @@ msgid "An internal error occurred"
 msgstr "İç hata oluştu"
 
 #. Translators: This string is used in the title bar %s is the action currently performed
-#: libbrasero-burn/brasero-burn-dialog.c:184
+#: libbrasero-burn/brasero-burn-dialog.c:186
 #, c-format
 msgid "%s (%i%% Done)"
 msgstr "%s (%%%i tamamlandı)"
 
-#: libbrasero-burn/brasero-burn-dialog.c:205
-#: libbrasero-burn/brasero-burn-dialog.c:1062
+#: libbrasero-burn/brasero-burn-dialog.c:207
+#: libbrasero-burn/brasero-burn-dialog.c:1064
 msgid "Creating Image"
 msgstr "Kalıp oluşturuluyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:210
-#: libbrasero-burn/brasero-burn-dialog.c:1071
+#: libbrasero-burn/brasero-burn-dialog.c:212
+#: libbrasero-burn/brasero-burn-dialog.c:1073
 msgid "Burning DVD"
 msgstr "DVD yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:214
-#: libbrasero-burn/brasero-burn-dialog.c:1067
+#: libbrasero-burn/brasero-burn-dialog.c:216
+#: libbrasero-burn/brasero-burn-dialog.c:1069
 msgid "Copying DVD"
 msgstr "CD kopyalanıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:219
-#: libbrasero-burn/brasero-burn-dialog.c:1080
+#: libbrasero-burn/brasero-burn-dialog.c:221
+#: libbrasero-burn/brasero-burn-dialog.c:1082
 msgid "Burning CD"
 msgstr "CD yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:223
-#: libbrasero-burn/brasero-burn-dialog.c:335
-#: libbrasero-burn/brasero-burn-dialog.c:1076
+#: libbrasero-burn/brasero-burn-dialog.c:225
+#: libbrasero-burn/brasero-burn-dialog.c:337
+#: libbrasero-burn/brasero-burn-dialog.c:1078
 msgid "Copying CD"
 msgstr "CD kopyalanıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:228
-#: libbrasero-burn/brasero-burn-dialog.c:1089
+#: libbrasero-burn/brasero-burn-dialog.c:230
+#: libbrasero-burn/brasero-burn-dialog.c:1091
 msgid "Burning Disc"
 msgstr "Disk yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:232
-#: libbrasero-burn/brasero-burn-dialog.c:1085
+#: libbrasero-burn/brasero-burn-dialog.c:234
+#: libbrasero-burn/brasero-burn-dialog.c:1087
 msgid "Copying Disc"
 msgstr "Disk kopyalanıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:262 libbrasero-burn/burn-basics.c:81
+#: libbrasero-burn/brasero-burn-dialog.c:264 libbrasero-burn/burn-basics.c:81
 msgid "Creating image"
 msgstr "Kalıp oluşturuluyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:267
+#: libbrasero-burn/brasero-burn-dialog.c:269
 msgid "Simulation of video DVD burning"
 msgstr "DVD video yazma simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:269
+#: libbrasero-burn/brasero-burn-dialog.c:271
 msgid "Burning video DVD"
 msgstr "Video DVD’si yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:276
+#: libbrasero-burn/brasero-burn-dialog.c:278
 msgid "Simulation of data DVD burning"
 msgstr "Veri DVD’si yazım işlemi simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:278
+#: libbrasero-burn/brasero-burn-dialog.c:280
 msgid "Burning data DVD"
 msgstr "Veri DVD’si yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:285
+#: libbrasero-burn/brasero-burn-dialog.c:287
 msgid "Simulation of image to DVD burning"
 msgstr "Kalıptan DVD’ye yazma simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:287
+#: libbrasero-burn/brasero-burn-dialog.c:289
 msgid "Burning image to DVD"
 msgstr "Kalıp DVD’ye yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:294
+#: libbrasero-burn/brasero-burn-dialog.c:296
 msgid "Simulation of data DVD copying"
 msgstr "Veri DVD’si kopyalama simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:296
+#: libbrasero-burn/brasero-burn-dialog.c:298
 msgid "Copying data DVD"
 msgstr "Veri DVD’si kopyalanıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:306
+#: libbrasero-burn/brasero-burn-dialog.c:308
 msgid "Simulation of (S)VCD burning"
 msgstr "(S)VCD yazma simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:308
+#: libbrasero-burn/brasero-burn-dialog.c:310
 msgid "Burning (S)VCD"
 msgstr "(S)VCD yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:315
-#: libbrasero-burn/brasero-burn-dialog.c:363
+#: libbrasero-burn/brasero-burn-dialog.c:317
+#: libbrasero-burn/brasero-burn-dialog.c:365
 msgid "Simulation of audio CD burning"
 msgstr "Ses CD’si yazma simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:317
-#: libbrasero-burn/brasero-burn-dialog.c:365
+#: libbrasero-burn/brasero-burn-dialog.c:319
+#: libbrasero-burn/brasero-burn-dialog.c:367
 msgid "Burning audio CD"
 msgstr "Ses CD’si yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:324
+#: libbrasero-burn/brasero-burn-dialog.c:326
 msgid "Simulation of data CD burning"
 msgstr "Veri CD’si yazma simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:326
+#: libbrasero-burn/brasero-burn-dialog.c:328
 msgid "Burning data CD"
 msgstr "Veri CD’si yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:333
+#: libbrasero-burn/brasero-burn-dialog.c:335
 msgid "Simulation of CD copying"
 msgstr "CD kopyalama simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:342
+#: libbrasero-burn/brasero-burn-dialog.c:344
 msgid "Simulation of image to CD burning"
 msgstr "Kalıptan CD’ye yazma simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:344
+#: libbrasero-burn/brasero-burn-dialog.c:346
 msgid "Burning image to CD"
 msgstr "Kalıp CD’ye yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:354
+#: libbrasero-burn/brasero-burn-dialog.c:356
 msgid "Simulation of video disc burning"
 msgstr "Video diski yazma simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:356
+#: libbrasero-burn/brasero-burn-dialog.c:358
 msgid "Burning video disc"
 msgstr "Video diski yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:372
+#: libbrasero-burn/brasero-burn-dialog.c:374
 msgid "Simulation of data disc burning"
 msgstr "Veri diski yazdırma simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:374
+#: libbrasero-burn/brasero-burn-dialog.c:376
 msgid "Burning data disc"
 msgstr "Veri diski yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:381
+#: libbrasero-burn/brasero-burn-dialog.c:383
 msgid "Simulation of disc copying"
 msgstr "Disk kopyalama simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:383 libbrasero-burn/burn-basics.c:85
+#: libbrasero-burn/brasero-burn-dialog.c:385 libbrasero-burn/burn-basics.c:85
 msgid "Copying disc"
 msgstr "Disk kopyalanıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:390
+#: libbrasero-burn/brasero-burn-dialog.c:392
 msgid "Simulation of image to disc burning"
 msgstr "Kalıptan diske yazdırma simülasyonu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:392
+#: libbrasero-burn/brasero-burn-dialog.c:394
 msgid "Burning image to disc"
 msgstr "Kalıptan diske yazılıyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:493
+#: libbrasero-burn/brasero-burn-dialog.c:495
 msgid "Please replace the disc with a rewritable disc holding data."
 msgstr "Lütfen diski veri içeren yeniden yazılabilir bir disk ile değiştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:495
+#: libbrasero-burn/brasero-burn-dialog.c:497
 msgid "Please replace the disc with a disc holding data."
 msgstr "Lütfen diski veri içeren başka bir disk ile değiştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:498
+#: libbrasero-burn/brasero-burn-dialog.c:500
 msgid "Please insert a rewritable disc holding data."
 msgstr "Lütfen veri içeren bir yeniden yazılabilir disk yerleştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:500
-#: libbrasero-burn/brasero-burn-options.c:491
+#: libbrasero-burn/brasero-burn-dialog.c:502
+#: libbrasero-burn/brasero-burn-options.c:488
 msgid "Please insert a disc holding data."
 msgstr "Lütfen veri içeren bir disk yerleştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:514
+#: libbrasero-burn/brasero-burn-dialog.c:516
 #, c-format
 msgid ""
 "Please replace the disc with a writable CD with at least %i MiB of free "
@@ -668,20 +667,20 @@ msgstr ""
 "Lütfen diski kaydedilebilir ve en az %i MB boş yer olan bir CD ile "
 "değiştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:517
+#: libbrasero-burn/brasero-burn-dialog.c:519
 msgid "Please replace the disc with a writable CD."
 msgstr "Lütfen diski kaydedilebilir bir CD ile değiştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:520
+#: libbrasero-burn/brasero-burn-dialog.c:522
 #, c-format
 msgid "Please insert a writable CD with at least %i MiB of free space."
 msgstr "Lütfen kaydedilebilir ve en az %i MB boş yer olan bir CD yerleştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:523
+#: libbrasero-burn/brasero-burn-dialog.c:525
 msgid "Please insert a writable CD."
 msgstr "Lütfen kaydedilebilir bir CD yerleştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:528
+#: libbrasero-burn/brasero-burn-dialog.c:530
 #, c-format
 msgid ""
 "Please replace the disc with a writable DVD with at least %i MiB of free "
@@ -690,20 +689,20 @@ msgstr ""
 "Lütfen diski kaydedilebilir ve en az %i MB boş yer olan bir DVD ile "
 "değiştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:531
+#: libbrasero-burn/brasero-burn-dialog.c:533
 msgid "Please replace the disc with a writable DVD."
 msgstr "Lütfen diski kaydedilebilir bir DVD ile değiştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:534
+#: libbrasero-burn/brasero-burn-dialog.c:536
 #, c-format
 msgid "Please insert a writable DVD with at least %i MiB of free space."
 msgstr "Lütfen kaydedilebilir ve en az %i MB boş yer olan bir DVD yerleştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:537
+#: libbrasero-burn/brasero-burn-dialog.c:539
 msgid "Please insert a writable DVD."
 msgstr "Lütfen kaydedilebilir bir DVD yerleştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:541
+#: libbrasero-burn/brasero-burn-dialog.c:543
 #, c-format
 msgid ""
 "Please replace the disc with a writable CD or DVD with at least %i MiB of "
@@ -712,25 +711,25 @@ msgstr ""
 "Lütfen diski kaydedilebilir ve en az %i MB boş yer olan bir CD veya DVD ile "
 "değiştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:544
+#: libbrasero-burn/brasero-burn-dialog.c:546
 msgid "Please replace the disc with a writable CD or DVD."
 msgstr "Lütfen diski kaydedilebilir bir CD veya DVD ile değiştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:547
+#: libbrasero-burn/brasero-burn-dialog.c:549
 #, c-format
 msgid "Please insert a writable CD or DVD with at least %i MiB of free space."
 msgstr ""
 "Lütfen kaydedilebilir ve en az %i MB boş yer olan bir CD veya DVD "
 "yerleştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:550
-#: libbrasero-burn/brasero-burn-dialog.c:2103
-#: libbrasero-burn/brasero-burn-dialog.c:2117
-#: libbrasero-burn/brasero-burn-options.c:450 src/brasero-project.c:988
+#: libbrasero-burn/brasero-burn-dialog.c:552
+#: libbrasero-burn/brasero-burn-dialog.c:2105
+#: libbrasero-burn/brasero-burn-dialog.c:2119
+#: libbrasero-burn/brasero-burn-options.c:447 src/brasero-project.c:990
 msgid "Please insert a writable CD or DVD."
 msgstr "Lütfen kaydedilebilir bir CD veya DVD yerleştirin."
 
-#: libbrasero-burn/brasero-burn-dialog.c:577
+#: libbrasero-burn/brasero-burn-dialog.c:579
 msgid ""
 "An image of the disc has been created on your hard drive.\n"
 "Burning will begin as soon as a writable disc is inserted."
@@ -738,70 +737,70 @@ msgstr ""
 "Sabit diskinizde diskin bir kalıbı oluşturuldu.\n"
 "Kaydedilebilir disk yerleştirildiğinde yazma işlemi başlayacak."
 
-#: libbrasero-burn/brasero-burn-dialog.c:581
+#: libbrasero-burn/brasero-burn-dialog.c:583
 msgid "A data integrity test will begin as soon as the disc is inserted."
 msgstr "Disk yerleştirildiğinde veri tümlüğü denetimi yapılacak."
 
-#: libbrasero-burn/brasero-burn-dialog.c:582
+#: libbrasero-burn/brasero-burn-dialog.c:584
 msgid "Please re-insert the disc in the CD/DVD burner."
 msgstr "Lütfen CD/DVD’yi yeniden yazıcı aygıta takın."
 
 #. Translators: %s is the name of a drive
-#: libbrasero-burn/brasero-burn-dialog.c:585
+#: libbrasero-burn/brasero-burn-dialog.c:587
 #, c-format
 msgid "\"%s\" is busy."
 msgstr "\"%s\" meşgul."
 
-#: libbrasero-burn/brasero-burn-dialog.c:588
+#: libbrasero-burn/brasero-burn-dialog.c:590
 #, c-format
 msgid "There is no disc in \"%s\"."
 msgstr "\"%s\" aygıtında disk yok."
 
-#: libbrasero-burn/brasero-burn-dialog.c:591
+#: libbrasero-burn/brasero-burn-dialog.c:593
 #, c-format
 msgid "The disc in \"%s\" is not supported."
 msgstr "\"%s\" aygıtındaki disk desteklenmiyor."
 
-#: libbrasero-burn/brasero-burn-dialog.c:594
+#: libbrasero-burn/brasero-burn-dialog.c:596
 #, c-format
 msgid "The disc in \"%s\" is not rewritable."
 msgstr "\"%s\" aygıtındaki disk yeniden yazılabilir değil."
 
-#: libbrasero-burn/brasero-burn-dialog.c:597
+#: libbrasero-burn/brasero-burn-dialog.c:599
 #, c-format
 msgid "The disc in \"%s\" is empty."
 msgstr "\"%s\" aygıtındaki disk boş."
 
-#: libbrasero-burn/brasero-burn-dialog.c:600
+#: libbrasero-burn/brasero-burn-dialog.c:602
 #, c-format
 msgid "The disc in \"%s\" is not writable."
 msgstr "\"%s\" aygıtındaki disk yazılabilir değil."
 
-#: libbrasero-burn/brasero-burn-dialog.c:603
+#: libbrasero-burn/brasero-burn-dialog.c:605
 #, c-format
 msgid "Not enough space available on the disc in \"%s\"."
 msgstr "\"%s\" aygıtındaki diskte yeterli boş alan yok."
 
-#: libbrasero-burn/brasero-burn-dialog.c:609
+#: libbrasero-burn/brasero-burn-dialog.c:611
 #, c-format
 msgid "The disc in \"%s\" needs to be reloaded."
 msgstr "\"%s\" aygıtındaki diskin yeniden yüklenmesi gerekli."
 
-#: libbrasero-burn/brasero-burn-dialog.c:610
+#: libbrasero-burn/brasero-burn-dialog.c:612
 msgid "Please eject the disc and reload it."
 msgstr "Lütfen diski çıkartın ve yeniden takın."
 
-#: libbrasero-burn/brasero-burn-dialog.c:655
+#: libbrasero-burn/brasero-burn-dialog.c:657
 #: libbrasero-burn/brasero-sum-dialog.c:328
 msgid ""
 "A file could not be created at the location specified for temporary files"
 msgstr "Geçici dosyalar için kullanılacak konumda dosya oluşturulamadı"
 
-#: libbrasero-burn/brasero-burn-dialog.c:656
+#: libbrasero-burn/brasero-burn-dialog.c:658
 msgid "The image could not be created at the specified location"
 msgstr "Belirtilen konumda kalıp oluşturulamadı"
 
-#: libbrasero-burn/brasero-burn-dialog.c:657
+#: libbrasero-burn/brasero-burn-dialog.c:659
 msgid ""
 "Do you want to specify another location for this session or retry with the "
 "current location?"
@@ -809,90 +808,90 @@ msgstr ""
 "Bu oturum için başka bir konum belirlemek ya da geçerli konumu yeniden "
 "denemek ister misiniz?"
 
-#: libbrasero-burn/brasero-burn-dialog.c:669
+#: libbrasero-burn/brasero-burn-dialog.c:671
 msgid "You may want to free some space on the disc and retry"
 msgstr "Diskte biraz yer boşaltıp yeniden denemek isteyebilirsiniz"
 
-#: libbrasero-burn/brasero-burn-dialog.c:676
+#: libbrasero-burn/brasero-burn-dialog.c:678
 #: libbrasero-burn/brasero-drive-properties.c:242
 #: libbrasero-burn/brasero-drive-properties.c:280
 #: libbrasero-burn/brasero-drive-properties.c:332
 msgid "_Keep Current Location"
 msgstr "Geçerli _Konumu Koru"
 
-#: libbrasero-burn/brasero-burn-dialog.c:677
-#: libbrasero-burn/brasero-burn-dialog.c:703
-#: libbrasero-burn/brasero-burn-dialog.c:710
-#: libbrasero-burn/brasero-burn-dialog.c:810
-#: libbrasero-burn/brasero-burn-dialog.c:954
-#: libbrasero-burn/brasero-burn-dialog.c:1008
-#: libbrasero-burn/brasero-burn-dialog.c:1380
-#: libbrasero-burn/brasero-burn-dialog.c:1603
-#: libbrasero-burn/brasero-burn-dialog.c:2499
-#: libbrasero-burn/brasero-burn-options.c:600
+#: libbrasero-burn/brasero-burn-dialog.c:679
+#: libbrasero-burn/brasero-burn-dialog.c:705
+#: libbrasero-burn/brasero-burn-dialog.c:712
+#: libbrasero-burn/brasero-burn-dialog.c:812
+#: libbrasero-burn/brasero-burn-dialog.c:956
+#: libbrasero-burn/brasero-burn-dialog.c:1010
+#: libbrasero-burn/brasero-burn-dialog.c:1379
+#: libbrasero-burn/brasero-burn-dialog.c:1605
+#: libbrasero-burn/brasero-burn-dialog.c:2501
+#: libbrasero-burn/brasero-burn-options.c:597
 #: libbrasero-burn/brasero-drive-properties.c:366
 #: libbrasero-burn/brasero-medium-properties.c:168
 #: libbrasero-burn/brasero-src-image.c:422
 #: libbrasero-burn/brasero-status-dialog.c:423
 #: libbrasero-burn/brasero-tool-dialog.c:216
 #: libbrasero-burn/brasero-tool-dialog.c:410 src/brasero-audio-disc.c:779
-#: src/brasero-data-disc.c:1912 src/brasero-eject-dialog.c:184
+#: src/brasero-data-disc.c:1912 src/brasero-eject-dialog.c:185
 #: src/brasero-multi-song-props.c:339 src/brasero-playlist.c:611
-#: src/brasero-project.c:1487 src/brasero-project.c:1567
-#: src/brasero-project.c:2184 src/brasero-project.c:2654
-#: src/brasero-project.c:2743 src/brasero-project.c:2943
+#: src/brasero-project.c:1495 src/brasero-project.c:1575
+#: src/brasero-project.c:2191 src/brasero-project.c:2665
+#: src/brasero-project.c:2754 src/brasero-project.c:2954
 #: src/brasero-project-manager.c:751 src/brasero-project-name.c:155
-#: src/brasero-song-properties.c:293 src/brasero-split-dialog.c:175
+#: src/brasero-song-properties.c:294 src/brasero-split-dialog.c:175
 #: src/brasero-split-dialog.c:957 src/brasero-split-dialog.c:1045
 #: src/brasero-video-disc.c:376
 msgid "_Cancel"
 msgstr "_İptal Et"
 
-#: libbrasero-burn/brasero-burn-dialog.c:678
+#: libbrasero-burn/brasero-burn-dialog.c:680
 #: libbrasero-burn/brasero-drive-properties.c:243
 #: libbrasero-burn/brasero-drive-properties.c:281
 #: libbrasero-burn/brasero-drive-properties.c:333
 msgid "_Change Location"
 msgstr "Konum _Değiştir"
 
-#: libbrasero-burn/brasero-burn-dialog.c:700
+#: libbrasero-burn/brasero-burn-dialog.c:702
 #: libbrasero-burn/brasero-image-properties.c:453
 msgid "Location for Image File"
 msgstr "Kalıp Dosyası İçin Konum"
 
-#: libbrasero-burn/brasero-burn-dialog.c:704
-#: libbrasero-burn/brasero-burn-dialog.c:711
-#: libbrasero-burn/brasero-burn-dialog.c:1604
-#: libbrasero-burn/brasero-medium-properties.c:169 src/brasero-project.c:2369
-#: src/brasero-project.c:2655 src/brasero-project.c:2660
-#: src/brasero-project.c:2744
+#: libbrasero-burn/brasero-burn-dialog.c:706
+#: libbrasero-burn/brasero-burn-dialog.c:713
+#: libbrasero-burn/brasero-burn-dialog.c:1606
+#: libbrasero-burn/brasero-medium-properties.c:169 src/brasero-project.c:207
+#: src/brasero-project.c:2380 src/brasero-project.c:2666
+#: src/brasero-project.c:2671 src/brasero-project.c:2755
 msgid "_Save"
 msgstr "Kay_det"
 
-#: libbrasero-burn/brasero-burn-dialog.c:707
+#: libbrasero-burn/brasero-burn-dialog.c:709
 #: libbrasero-burn/brasero-drive-properties.c:363
 msgid "Location for Temporary Files"
 msgstr "Geçici Dosyalar İçin Konum"
 
-#: libbrasero-burn/brasero-burn-dialog.c:806
-#: libbrasero-burn/brasero-burn-dialog.c:1036
+#: libbrasero-burn/brasero-burn-dialog.c:808
+#: libbrasero-burn/brasero-burn-dialog.c:1038
 msgid "_Replace Disc"
 msgstr "Diski Değişti_r"
 
-#: libbrasero-burn/brasero-burn-dialog.c:841
+#: libbrasero-burn/brasero-burn-dialog.c:843
 msgid "Do you really want to blank the current disc?"
 msgstr "Gerçekten geçerli diski silmek istiyor musunuz?"
 
-#: libbrasero-burn/brasero-burn-dialog.c:842
+#: libbrasero-burn/brasero-burn-dialog.c:844
 msgid "The disc in the drive holds data."
 msgstr "Sürücüdeki disk veri içeriyor."
 
 #. Translators: Blank is a verb here
-#: libbrasero-burn/brasero-burn-dialog.c:844
+#: libbrasero-burn/brasero-burn-dialog.c:846
 msgid "_Blank Disc"
 msgstr "Di_ski Sil"
 
-#: libbrasero-burn/brasero-burn-dialog.c:856
+#: libbrasero-burn/brasero-burn-dialog.c:858
 msgid ""
 "If you import them you will be able to see and use them once the current "
 "selection of files is burned."
@@ -900,27 +899,27 @@ msgstr ""
 "Eğer içe aktarırsanız, geçerli dosya seçimi yazıldıktan sonra bunları "
 "görebilir ve kullanabilirsiniz."
 
-#: libbrasero-burn/brasero-burn-dialog.c:857
+#: libbrasero-burn/brasero-burn-dialog.c:859
 msgid "If you don't, they will be invisible (though still readable)."
 msgstr "Yapmazsanız, görünmez olacaklar (ancak halen okunabilirler)."
 
-#: libbrasero-burn/brasero-burn-dialog.c:860
+#: libbrasero-burn/brasero-burn-dialog.c:862
 msgid ""
 "There are files already burned on this disc. Would you like to import them?"
 msgstr ""
 "Zaten bu diske yazılmış dosyalar var. Bu dosyaları içe aktarmak ister "
 "misiniz?"
 
-#: libbrasero-burn/brasero-burn-dialog.c:862
+#: libbrasero-burn/brasero-burn-dialog.c:864
 msgid "Only _Append"
 msgstr "Yalnızca _Ekle"
 
-#: libbrasero-burn/brasero-burn-dialog.c:863
+#: libbrasero-burn/brasero-burn-dialog.c:865
 msgid "_Import"
 msgstr "_İçe aktar"
 
 # CHECK: CD-TEXT?
-#: libbrasero-burn/brasero-burn-dialog.c:876
+#: libbrasero-burn/brasero-burn-dialog.c:878
 msgid ""
 "CD-RW audio discs may not play correctly in older CD players and CD-Text "
 "won't be written."
@@ -928,36 +927,36 @@ msgstr ""
 "CD-RW ses diskleri eski CD oynatıcılarda düzgün çalmayabilir ve CD-Text "
 "bilgisi yazılmayacaktır."
 
-#: libbrasero-burn/brasero-burn-dialog.c:877
-#: libbrasero-burn/brasero-burn-dialog.c:897
+#: libbrasero-burn/brasero-burn-dialog.c:879
+#: libbrasero-burn/brasero-burn-dialog.c:899
 msgid "Do you want to continue anyway?"
 msgstr "Yine de sürdürmek istiyor musunuz?"
 
-#: libbrasero-burn/brasero-burn-dialog.c:880
+#: libbrasero-burn/brasero-burn-dialog.c:882
 msgid "Appending audio tracks to a CD is not advised."
 msgstr "Bir CD’ye ses parçaları eklemek önerilmez."
 
-#: libbrasero-burn/brasero-burn-dialog.c:882
-#: libbrasero-burn/brasero-burn-dialog.c:902
+#: libbrasero-burn/brasero-burn-dialog.c:884
+#: libbrasero-burn/brasero-burn-dialog.c:904
 #: libbrasero-burn/brasero-tool-dialog.c:413 src/brasero-data-disc.c:580
 msgid "_Continue"
 msgstr "_Sürdür"
 
-#: libbrasero-burn/brasero-burn-dialog.c:896
+#: libbrasero-burn/brasero-burn-dialog.c:898
 msgid "CD-RW audio discs may not play correctly in older CD players."
 msgstr "CD-RW ses diskleri eski CD oynatıcılarda düzgün çalmayabilir."
 
-#: libbrasero-burn/brasero-burn-dialog.c:900
+#: libbrasero-burn/brasero-burn-dialog.c:902
 msgid "Recording audio tracks on a rewritable disc is not advised."
 msgstr "Yeniden yazılabilir bir diske ses parçaları kaydetmek önerilmez."
 
 #. Translators: %s is the name of a drive
-#: libbrasero-burn/brasero-burn-dialog.c:942
+#: libbrasero-burn/brasero-burn-dialog.c:944
 #, c-format
 msgid "Please eject the disc from \"%s\" manually."
 msgstr "Lütfen diski \"%s\" kaynağından elle çıkartın."
 
-#: libbrasero-burn/brasero-burn-dialog.c:951
+#: libbrasero-burn/brasero-burn-dialog.c:953
 msgid ""
 "The disc could not be ejected though it needs to be removed for the current "
 "operation to continue."
@@ -965,127 +964,127 @@ msgstr ""
 "Disk, geçerli işlemin sürmesi için çıkarılması gerekmesine rağmen "
 "çıkarılamadı."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1034
+#: libbrasero-burn/brasero-burn-dialog.c:1036
 msgid "Do you want to replace the disc and continue?"
 msgstr "Diski değiştirip sürdürmek ister misiniz?"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1035
+#: libbrasero-burn/brasero-burn-dialog.c:1037
 msgid "The currently inserted disc could not be blanked."
 msgstr "Sürücüye şu anda takılı olan disk silinemedi."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1044
+#: libbrasero-burn/brasero-burn-dialog.c:1046
 msgid "Do you want to continue with full Windows compatibility disabled?"
 msgstr ""
 "Tam Windows uyumluluğu etkisizleştirilmiş olarak sürdürmek istiyor musunuz?"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1045
+#: libbrasero-burn/brasero-burn-dialog.c:1047
 #: libbrasero-burn/brasero-status-dialog.c:336 src/brasero-data-disc.c:739
 msgid ""
 "Some files don't have a suitable name for a fully Windows-compatible CD."
 msgstr "CD’deki kimi dosyalar tam Windows uyumlu adlar içermiyor."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1046
+#: libbrasero-burn/brasero-burn-dialog.c:1048
 msgid "C_ontinue"
 msgstr "Sü_rdür"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1120
-#: libbrasero-burn/brasero-burn-dialog.c:1265
+#: libbrasero-burn/brasero-burn-dialog.c:1122
+#: libbrasero-burn/brasero-burn-dialog.c:1267
 #: plugins/checksum/burn-checksum-files.c:882
 #: plugins/checksum/burn-checksum-image.c:363
 msgid "Checking file integrity"
 msgstr "Dosya tümlüğü denetleniyor"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1310
-#: libbrasero-burn/brasero-burn-dialog.c:1329
+#: libbrasero-burn/brasero-burn-dialog.c:1312
+#: libbrasero-burn/brasero-burn-dialog.c:1328
 msgid "The simulation was successful."
 msgstr "Simülasyon başarılı."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1313
+#: libbrasero-burn/brasero-burn-dialog.c:1315
 msgid "Real disc burning will take place in 10 seconds."
 msgstr "Diske gerçek kayıt 10 saniye içinde başlayacak."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1316
+#: libbrasero-burn/brasero-burn-dialog.c:1318
 msgid "Burn _Now"
 msgstr "Şimdi Ya_z"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1600
+#: libbrasero-burn/brasero-burn-dialog.c:1602
 msgid "Save Current Session"
 msgstr "Geçerli Oturumu Kaydet"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1673
+#: libbrasero-burn/brasero-burn-dialog.c:1675
 msgid "An unknown error occurred."
 msgstr "Bilinmeyen bir hata oluştu."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1682
+#: libbrasero-burn/brasero-burn-dialog.c:1684
 #: libbrasero-burn/brasero-sum-dialog.c:162
 #: libbrasero-burn/brasero-sum-dialog.c:508
 msgid "The file integrity check could not be performed."
 msgstr "Dosya tümlük denetimi gerçekleştirilemedi."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1683
-#: libbrasero-burn/brasero-burn-dialog.c:1698 src/brasero-app.c:705
+#: libbrasero-burn/brasero-burn-dialog.c:1685
+#: libbrasero-burn/brasero-burn-dialog.c:1700 src/brasero-app.c:705
 msgid "Error while burning."
 msgstr "Yazım işlemi sırasında hata."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1691
+#: libbrasero-burn/brasero-burn-dialog.c:1693
 msgid "_Save Log"
 msgstr "_Günlüğü Kaydet"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1723
+#: libbrasero-burn/brasero-burn-dialog.c:1725
 msgid "Video DVD successfully burned"
 msgstr "Video DVD’si başarıyla yazıldı"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1725
+#: libbrasero-burn/brasero-burn-dialog.c:1727
 msgid "(S)VCD successfully burned"
 msgstr "(S)VCD başarıyla yazıldı"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1727
+#: libbrasero-burn/brasero-burn-dialog.c:1729
 msgid "Audio CD successfully burned"
 msgstr "Ses CD’si başarıyla yazıldı"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1729
-#: libbrasero-burn/brasero-burn-dialog.c:1756
+#: libbrasero-burn/brasero-burn-dialog.c:1731
+#: libbrasero-burn/brasero-burn-dialog.c:1758
 msgid "Image successfully created"
 msgstr "Kalıp başarıyla oluşturuldu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1733
+#: libbrasero-burn/brasero-burn-dialog.c:1735
 msgid "DVD successfully copied"
 msgstr "DVD başarıyla kopyalandı"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1735
+#: libbrasero-burn/brasero-burn-dialog.c:1737
 msgid "CD successfully copied"
 msgstr "CD başarıyla kopyalandı"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1738
+#: libbrasero-burn/brasero-burn-dialog.c:1740
 msgid "Image of DVD successfully created"
 msgstr "DVD kalıbı başarıyla oluşturuldu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1740
+#: libbrasero-burn/brasero-burn-dialog.c:1742
 msgid "Image of CD successfully created"
 msgstr "CD kalıbı başarıyla oluşturuldu"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1745
+#: libbrasero-burn/brasero-burn-dialog.c:1747
 msgid "Image successfully burned to DVD"
 msgstr "Kalıp DVD’ye başarıyla yazıldı"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1747
+#: libbrasero-burn/brasero-burn-dialog.c:1749
 msgid "Image successfully burned to CD"
 msgstr "Kalıp CD’ye başarıyla yazıldı"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1752
+#: libbrasero-burn/brasero-burn-dialog.c:1754
 msgid "Data DVD successfully burned"
 msgstr "Veri DVD’si başarıyla yazıldı"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1754
+#: libbrasero-burn/brasero-burn-dialog.c:1756
 msgid "Data CD successfully burned"
 msgstr "Veri CD’si başarıyla yazıldı"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1813
+#: libbrasero-burn/brasero-burn-dialog.c:1815
 #, c-format
 msgid "Copy #%i has been burned successfully."
 msgstr "%i numaralı kopya başarıyla yazıldı."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1821
+#: libbrasero-burn/brasero-burn-dialog.c:1823
 msgid ""
 "Another copy will start as soon as you insert a new writable disc. If you do "
 "not want to burn another copy, press \"Cancel\"."
@@ -1094,45 +1093,45 @@ msgstr ""
 "başlayacak. Eğer başka bir kopya daha yazmak istemiyorsanız, \"İptal\"e "
 "basın."
 
-#: libbrasero-burn/brasero-burn-dialog.c:1892
+#: libbrasero-burn/brasero-burn-dialog.c:1894
 msgid "Make _More Copies"
 msgstr "Ba_şka Kopya Oluştur"
 
-#: libbrasero-burn/brasero-burn-dialog.c:1901
+#: libbrasero-burn/brasero-burn-dialog.c:1903
 msgid "Create Co_ver"
 msgstr "Kapak Olu_ştur"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2068
+#: libbrasero-burn/brasero-burn-dialog.c:2070
 msgid "There are some files left to burn"
 msgstr "Yazılmak için bekleyen kimi dosyalar var"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2074
+#: libbrasero-burn/brasero-burn-dialog.c:2076
 msgid "There are some more videos left to burn"
 msgstr "Yazılmak için bekleyen kimi videolar var"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2078
+#: libbrasero-burn/brasero-burn-dialog.c:2080
 msgid "There are some more songs left to burn"
 msgstr "Yazılmak için bekleyen kimi parçalar var"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2385
+#: libbrasero-burn/brasero-burn-dialog.c:2387
 #: libbrasero-burn/brasero-tool-dialog.c:402
 msgid "Do you really want to quit?"
 msgstr "Gerçekten çıkmak istiyor musunuz?"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2389
+#: libbrasero-burn/brasero-burn-dialog.c:2391
 #: libbrasero-burn/brasero-tool-dialog.c:408
 msgid "Interrupting the process may make disc unusable."
 msgstr "Süreci yarıda kesmek diski kullanılmaz hale getirebilir."
 
-#: libbrasero-burn/brasero-burn-dialog.c:2392
+#: libbrasero-burn/brasero-burn-dialog.c:2394
 msgid "C_ontinue Burning"
 msgstr "Ya_zmayı Sürdür"
 
-#: libbrasero-burn/brasero-burn-dialog.c:2396
+#: libbrasero-burn/brasero-burn-dialog.c:2398
 msgid "_Cancel Burning"
 msgstr "Kaydı _İptal Et"
 
-#: libbrasero-burn/brasero-burn-options.c:226 src/brasero-project.c:1010
+#: libbrasero-burn/brasero-burn-options.c:229 src/brasero-project.c:1012
 msgid ""
 "Please insert a writable CD or DVD if you don't want to write to an image "
 "file."
@@ -1140,12 +1139,12 @@ msgstr ""
 "Bir kalıp dosyasına kaydetmek istemiyorsanız kaydedilebilir bir CD veya DVD "
 "yerleştirin."
 
-#: libbrasero-burn/brasero-burn-options.c:300 src/brasero-project.c:1571
+#: libbrasero-burn/brasero-burn-options.c:302 src/brasero-project.c:1579
 msgid "Create _Image"
 msgstr "Kal_ıp Oluştur"
 
 #. Translators: This is a verb, an action
-#: libbrasero-burn/brasero-burn-options.c:304
+#: libbrasero-burn/brasero-burn-options.c:305
 msgid "_Copy"
 msgstr "_Kopyala"
 
@@ -1154,114 +1153,114 @@ msgid "Make _Several Copies"
 msgstr "B_aşka Kopyalar Oluştur"
 
 #. Translators: This is a verb, an action
-#: libbrasero-burn/brasero-burn-options.c:310 src/brasero-project.c:1501
+#: libbrasero-burn/brasero-burn-options.c:310 src/brasero-project.c:1509
 msgid "_Burn"
 msgstr "_Yazdır"
 
-#: libbrasero-burn/brasero-burn-options.c:313 src/brasero-project.c:1498
+#: libbrasero-burn/brasero-burn-options.c:312 src/brasero-project.c:1506
 msgid "Burn _Several Copies"
 msgstr "Bi_rden Çok Kopya Yaz"
 
-#: libbrasero-burn/brasero-burn-options.c:428 src/brasero-project.c:945
+#: libbrasero-burn/brasero-burn-options.c:425 src/brasero-project.c:947
 msgid "Would you like to burn the selection of files across several media?"
 msgstr "Seçili dosyaları birden çok ortama yazmak istiyor musunuz?"
 
-#: libbrasero-burn/brasero-burn-options.c:429
-#: libbrasero-burn/brasero-burn-options.c:445
+#: libbrasero-burn/brasero-burn-options.c:426
+#: libbrasero-burn/brasero-burn-options.c:442
 msgid "The data size is too large for the disc even with the overburn option."
 msgstr ""
 "Projenin boyutu aşırı yakma seçeneği kullanılsa dahi disk için çok büyük."
 
-#: libbrasero-burn/brasero-burn-options.c:434 src/brasero-project.c:950
+#: libbrasero-burn/brasero-burn-options.c:431 src/brasero-project.c:952
 msgid "_Burn Several Discs"
 msgstr "Bi_rden Çok Disk Yaz"
 
-#: libbrasero-burn/brasero-burn-options.c:436 src/brasero-project.c:952
+#: libbrasero-burn/brasero-burn-options.c:433 src/brasero-project.c:954
 msgid "Burn the selection of files across several media"
 msgstr "Seçilen dosyaları birden çok ortama yaz"
 
-#: libbrasero-burn/brasero-burn-options.c:444 src/brasero-project.c:960
+#: libbrasero-burn/brasero-burn-options.c:441 src/brasero-project.c:962
 msgid "Please choose another CD or DVD or insert a new one."
 msgstr "Lütfen başka bir CD ya da DVD seçin veya yeni bir tane yerleştirin."
 
-#: libbrasero-burn/brasero-burn-options.c:456 src/brasero-project.c:1001
+#: libbrasero-burn/brasero-burn-options.c:453 src/brasero-project.c:1003
 msgid "No track information (artist, title, ...) will be written to the disc."
 msgstr "Diske hiçbir parça bilgisi (sanatçı, besteci, ...) yazılmayacak."
 
-#: libbrasero-burn/brasero-burn-options.c:457 src/brasero-project.c:1002
+#: libbrasero-burn/brasero-burn-options.c:454 src/brasero-project.c:1004
 msgid "This is not supported by the current active burning backend."
 msgstr "Bu, geçerli yakma alt yapısınca desteklenmiyor."
 
-#: libbrasero-burn/brasero-burn-options.c:468
+#: libbrasero-burn/brasero-burn-options.c:465
 msgid "Please add files."
 msgstr "Lütfen dosya ekleyin."
 
-#: libbrasero-burn/brasero-burn-options.c:469
+#: libbrasero-burn/brasero-burn-options.c:466
 #: libbrasero-burn/brasero-track-data.c:673
 #: libbrasero-burn/brasero-track-data-cfg.c:2399
-#: libbrasero-burn/brasero-track-stream.c:400 src/brasero-project.c:1252
+#: libbrasero-burn/brasero-track-stream.c:400 src/brasero-project.c:1254
 #, c-format
 msgid "There are no files to write to disc"
 msgstr "Yazılmak için bekleyen dosya yok"
 
-#: libbrasero-burn/brasero-burn-options.c:474
+#: libbrasero-burn/brasero-burn-options.c:471
 msgid "Please add songs."
 msgstr "Lütfen parça ekleyin."
 
-#: libbrasero-burn/brasero-burn-options.c:475 src/brasero-project.c:1243
+#: libbrasero-burn/brasero-burn-options.c:472 src/brasero-project.c:1245
 msgid "There are no songs to write to disc"
 msgstr "Diske yazılacak parça yok"
 
-#: libbrasero-burn/brasero-burn-options.c:480
+#: libbrasero-burn/brasero-burn-options.c:477
 msgid "Please add videos."
 msgstr "Lütfen video ekleyin."
 
-#: libbrasero-burn/brasero-burn-options.c:481
+#: libbrasero-burn/brasero-burn-options.c:478
 msgid "There are no videos to write to disc"
 msgstr "Diske yazılacak video yok"
 
-#: libbrasero-burn/brasero-burn-options.c:492
+#: libbrasero-burn/brasero-burn-options.c:489
 msgid "There is no inserted disc to copy."
 msgstr "Kopyalamak için disk yerleştirilmedi."
 
-#: libbrasero-burn/brasero-burn-options.c:500
+#: libbrasero-burn/brasero-burn-options.c:497
 msgid "Please select a disc image."
 msgstr "Lütfen disk kalıbı seçin."
 
-#: libbrasero-burn/brasero-burn-options.c:501
+#: libbrasero-burn/brasero-burn-options.c:498
 msgid "There is no selected disc image."
 msgstr "Seçili disk kalıbı yok."
 
 #. Translators: this is a disc image not a picture
 #. Translators: this is a disc image, not a picture
-#: libbrasero-burn/brasero-burn-options.c:510
+#: libbrasero-burn/brasero-burn-options.c:507
 #: libbrasero-burn/brasero-src-image.c:171
 msgctxt "disc"
 msgid "Please select another image."
 msgstr "Lütfen başka kalıp seçin."
 
-#: libbrasero-burn/brasero-burn-options.c:511
+#: libbrasero-burn/brasero-burn-options.c:508
 msgid "It doesn't appear to be a valid disc image or a valid cue file."
 msgstr "Geçerli cue dosyası veya disk kalıbı gibi görünmüyor."
 
-#: libbrasero-burn/brasero-burn-options.c:519
+#: libbrasero-burn/brasero-burn-options.c:516
 msgid "Please insert a disc that is not copy protected."
 msgstr "Lütfen kopyalama koruması olmayan disk yerleştirin."
 
-#: libbrasero-burn/brasero-burn-options.c:520
-#: libbrasero-burn/brasero-burn-options.c:1208 src/brasero-project.c:1420
+#: libbrasero-burn/brasero-burn-options.c:517
+#: libbrasero-burn/brasero-burn-options.c:1211 src/brasero-project.c:1428
 msgid "All required applications and libraries are not installed."
 msgstr "Gereken tüm uygulamalar ve kütüphaneler kurulu değil."
 
-#: libbrasero-burn/brasero-burn-options.c:526 src/brasero-project.c:995
+#: libbrasero-burn/brasero-burn-options.c:523 src/brasero-project.c:997
 msgid "Please replace the disc with a supported CD or DVD."
 msgstr "Lütfen diski desteklenen bir CD veya DVD ile değiştirin."
 
-#: libbrasero-burn/brasero-burn-options.c:534 src/brasero-project.c:970
+#: libbrasero-burn/brasero-burn-options.c:531 src/brasero-project.c:972
 msgid "Would you like to burn beyond the disc's reported capacity?"
 msgstr "Bildirilmiş disk kapasitesinin ötesinde yakmak ister misiniz?"
 
-#: libbrasero-burn/brasero-burn-options.c:535
+#: libbrasero-burn/brasero-burn-options.c:532
 msgid ""
 "The data size is too large for the disc and you must remove files from the "
 "selection otherwise.\n"
@@ -1275,40 +1274,40 @@ msgstr ""
 "isteyebilirsiniz.\n"
 "NOT: Bu seçenek hataya yol açabilir."
 
-#: libbrasero-burn/brasero-burn-options.c:542 src/brasero-project.c:977
+#: libbrasero-burn/brasero-burn-options.c:539 src/brasero-project.c:979
 msgid "_Overburn"
 msgstr "Aşırı _Yak"
 
-#: libbrasero-burn/brasero-burn-options.c:544 src/brasero-project.c:979
+#: libbrasero-burn/brasero-burn-options.c:541 src/brasero-project.c:981
 msgid "Burn beyond the disc's reported capacity"
 msgstr "Bildirilmiş disk kapasitesinin ötesinde yak"
 
-#: libbrasero-burn/brasero-burn-options.c:553
+#: libbrasero-burn/brasero-burn-options.c:550
 msgid ""
 "The drive that holds the source disc will also be the one used to record."
 msgstr "Kaynak diski tutan sürücü yazmak için de kullanılacak."
 
-#: libbrasero-burn/brasero-burn-options.c:554
+#: libbrasero-burn/brasero-burn-options.c:551
 msgid ""
 "A new writable disc will be required once the currently loaded one has been "
 "copied."
 msgstr "Şimdi yüklü olan kopyalandıktan sonra yeni yazılabilir disk gerekecek."
 
-#: libbrasero-burn/brasero-burn-options.c:641
+#: libbrasero-burn/brasero-burn-options.c:638
 msgid "Select a disc to write to"
 msgstr "Yazılacak diski seç"
 
-#: libbrasero-burn/brasero-burn-options.c:721
-#: libbrasero-burn/brasero-burn-options.c:739
-#: libbrasero-burn/brasero-burn-options.c:856
+#: libbrasero-burn/brasero-burn-options.c:718
+#: libbrasero-burn/brasero-burn-options.c:736
+#: libbrasero-burn/brasero-burn-options.c:853
 msgid "Disc Burning Setup"
 msgstr "Disk Yazdırma Ayarları"
 
-#: libbrasero-burn/brasero-burn-options.c:748 src/brasero-project.c:1519
+#: libbrasero-burn/brasero-burn-options.c:745 src/brasero-project.c:1527
 msgid "Video Options"
 msgstr "Video Seçenekleri"
 
-#: libbrasero-burn/brasero-burn-options.c:779 src/brasero-data-disc.c:620
+#: libbrasero-burn/brasero-burn-options.c:776 src/brasero-data-disc.c:620
 msgid ""
 "Do you want to create a disc from the contents of the image or with the "
 "image file inside?"
@@ -1317,7 +1316,7 @@ msgstr ""
 "bir disk mi oluşturmak istiyorsunuz?"
 
 #. Translators: %s is the name of the image
-#: libbrasero-burn/brasero-burn-options.c:788
+#: libbrasero-burn/brasero-burn-options.c:785
 #, c-format
 msgid ""
 "There is only one selected file (\"%s\"). It is the image of a disc and its "
@@ -1326,32 +1325,32 @@ msgstr ""
 "Yalnızca bir dosya seçildi (\"%s\"). Bu dosya bir disk kalıbı ve içindeki "
 "bilgiler diske yazılabilir."
 
-#: libbrasero-burn/brasero-burn-options.c:793
+#: libbrasero-burn/brasero-burn-options.c:790
 msgid "Burn as _File"
 msgstr "Dos_yaya Yazdır"
 
-#: libbrasero-burn/brasero-burn-options.c:795
+#: libbrasero-burn/brasero-burn-options.c:792
 msgid "Burn _Contents…"
 msgstr "İ_çeriği Yazdır…"
 
-#: libbrasero-burn/brasero-burn-options.c:874
+#: libbrasero-burn/brasero-burn-options.c:871
 msgid "Image Burning Setup"
 msgstr "Kalıp Yazdırma Ayarları"
 
 #. pack everything
-#: libbrasero-burn/brasero-burn-options.c:882
+#: libbrasero-burn/brasero-burn-options.c:879
 msgid "Select a disc image to write"
 msgstr "Yazmak için bir disk kalıbı seçin"
 
-#: libbrasero-burn/brasero-burn-options.c:902
+#: libbrasero-burn/brasero-burn-options.c:899
 msgid "Copy CD/DVD"
 msgstr "CD/DVD kopyala"
 
-#: libbrasero-burn/brasero-burn-options.c:908
+#: libbrasero-burn/brasero-burn-options.c:905
 msgid "Select disc to copy"
 msgstr "Kopyalanacak diski seçin"
 
-#: libbrasero-burn/brasero-burn-options.c:1202 src/brasero-project.c:1414
+#: libbrasero-burn/brasero-burn-options.c:1205 src/brasero-project.c:1422
 msgid "Please install the following manually and try again:"
 msgstr "Lütfen aşağıdakileri elle kurun ve yeniden deneyin:"
 
@@ -1529,7 +1528,7 @@ msgstr "Diske sonradan daha çok veri eklenebilmesini sağla"
 
 #: libbrasero-burn/brasero-drive-properties.c:747
 #: libbrasero-burn/brasero-tool-dialog.c:279 src/brasero-multi-song-props.c:306
-#: src/brasero-song-properties.c:236
+#: src/brasero-song-properties.c:237
 msgid "Options"
 msgstr "Seçenekler"
 
@@ -1557,8 +1556,8 @@ msgstr "Okunamayan dosya"
 msgid "Broken symbolic link"
 msgstr "Kırık sembolik bağ"
 
-#: libbrasero-burn/brasero-filtered-uri.c:59 libbrasero-utils/brasero-io.c:1187
-#: libbrasero-utils/brasero-io.c:2054
+#: libbrasero-burn/brasero-filtered-uri.c:59 libbrasero-utils/brasero-io.c:1190
+#: libbrasero-utils/brasero-io.c:2057
 #, c-format
 msgid "Recursive symbolic link"
 msgstr "Özyinelemeli sembolik bağ"
@@ -1587,7 +1586,7 @@ msgstr "Cue kalıbı"
 msgid "Cdrdao image"
 msgstr "Cdrdao kalıbı"
 
-#: libbrasero-burn/brasero-medium-properties.c:91 src/brasero-project.c:1480
+#: libbrasero-burn/brasero-medium-properties.c:91 src/brasero-project.c:1488
 #, c-format
 msgid "Properties of %s"
 msgstr "%s özellikleri"
@@ -1680,13 +1679,14 @@ msgstr "B_ir kalıp seçmek için buraya tıklayın"
 msgid "Select Disc Image"
 msgstr "Disk Kalıbı Seç"
 
-#: libbrasero-burn/brasero-src-image.c:423 src/brasero-project-manager.c:752
-#: src/brasero-project-manager.c:855
+#: libbrasero-burn/brasero-src-image.c:423 src/brasero-audio-disc.c:161
+#: src/brasero-data-disc.c:121 src/brasero-project-manager.c:752
+#: src/brasero-project-manager.c:855 src/brasero-video-disc.c:101
 msgid "_Open"
 msgstr "_Aç"
 
-#: libbrasero-burn/brasero-src-image.c:446 src/brasero-file-chooser.c:257
-#: src/brasero-project.c:2218 src/brasero-project-name.c:160
+#: libbrasero-burn/brasero-src-image.c:446 src/brasero-file-chooser.c:228
+#: src/brasero-project.c:2225 src/brasero-project-name.c:160
 msgid "All files"
 msgstr "Tüm dosyalar"
 
@@ -1795,8 +1795,8 @@ msgid "Check _Again"
 msgstr "_Yeniden Denetle"
 
 #: libbrasero-burn/brasero-sum-dialog.c:163 src/brasero-data-disc.c:222
-#: src/brasero-eject-dialog.c:102 src/brasero-playlist.c:412
-#: src/brasero-project.c:2631
+#: src/brasero-eject-dialog.c:103 src/brasero-playlist.c:412
+#: src/brasero-project.c:2642
 msgid "An unknown error occurred"
 msgstr "Bilinmeyen hata oluştu"
 
@@ -1868,7 +1868,7 @@ msgstr "Disk desteklenmiyor"
 msgid "The drive is empty"
 msgstr "Sürücü boş"
 
-#: libbrasero-burn/brasero-tool-dialog.c:543 src/brasero-eject-dialog.c:165
+#: libbrasero-burn/brasero-tool-dialog.c:543 src/brasero-eject-dialog.c:166
 msgid "Select a disc"
 msgstr "Disk seç"
 
@@ -2492,7 +2492,7 @@ msgstr "Değişiklikleri _gizle"
 msgid "_Show changes"
 msgstr "_Değişiklikleri göster"
 
-#: libbrasero-utils/brasero-io.c:1413
+#: libbrasero-utils/brasero-io.c:1416
 #, c-format
 msgid "The file does not appear to be a playlist"
 msgstr "Dosya çalma listesi gibi görünmüyor"
@@ -2659,7 +2659,7 @@ msgstr "ÖN KAPAK"
 msgid "The image could not be loaded."
 msgstr "Resim yüklenemedi."
 
-#: libbrasero-utils/brasero-metadata.c:1115 src/brasero-audio-disc.c:662
+#: libbrasero-utils/brasero-metadata.c:1123 src/brasero-audio-disc.c:662
 #, c-format
 msgid "\"%s\" could not be handled by GStreamer."
 msgstr "\"%s\" Gstreamer tarafından kullanılamıyor."
@@ -2667,13 +2667,13 @@ msgstr "\"%s\" Gstreamer tarafından kullanılamıyor."
 #. Translators: %s is the name of the object (as in
 #. * GObject) from the Gstreamer library that could
 #. * not be created
-#: libbrasero-utils/brasero-metadata.c:1187
-#: libbrasero-utils/brasero-metadata.c:1200
-#: libbrasero-utils/brasero-metadata.c:1213
-#: libbrasero-utils/brasero-metadata.c:1355
-#: libbrasero-utils/brasero-metadata.c:1719
-#: libbrasero-utils/brasero-metadata.c:1734
-#: libbrasero-utils/brasero-metadata.c:1743
+#: libbrasero-utils/brasero-metadata.c:1195
+#: libbrasero-utils/brasero-metadata.c:1208
+#: libbrasero-utils/brasero-metadata.c:1221
+#: libbrasero-utils/brasero-metadata.c:1366
+#: libbrasero-utils/brasero-metadata.c:1730
+#: libbrasero-utils/brasero-metadata.c:1745
+#: libbrasero-utils/brasero-metadata.c:1754
 #: plugins/transcode/burn-normalize.c:170
 #: plugins/transcode/burn-normalize.c:185
 #: plugins/transcode/burn-normalize.c:207
@@ -3443,6 +3443,10 @@ msgstr "_Son Açılan Projeleri Temizle"
 msgid "Clear the list of recently opened projects"
 msgstr "Son açılan projelerin listesini temizle"
 
+#: src/brasero-app.c:158
+msgid "_Quit"
+msgstr "_Çık"
+
 #: src/brasero-app.c:159
 msgid "Quit Brasero"
 msgstr "Brasero’dan Çık"
@@ -3454,6 +3458,11 @@ msgstr "İçindekile_r"
 #: src/brasero-app.c:163
 msgid "Display help"
 msgstr "Yardımı göster"
+
+#: src/brasero-app.c:168 src/brasero-plugin-manager-ui.c:566
+#: src/brasero-plugin-manager-ui.c:945
+msgid "_About"
+msgstr "H_akkında"
 
 #: src/brasero-app.c:168
 msgid "About"
@@ -3472,7 +3481,7 @@ msgid "Error while loading the project"
 msgstr "Proje yüklenirken hata oluştu"
 
 #: src/brasero-app.c:920 src/brasero-app.c:949 src/brasero-app.c:1009
-#: src/brasero-project.c:1251
+#: src/brasero-project.c:1253
 msgid "Please add files to the project."
 msgstr "Lütfen dosyaları projeye ekle."
 
@@ -3710,7 +3719,13 @@ msgid "Edit the track information (start, end, author, etc.)"
 msgstr "Parça bilgilerini düzenle (başlangıç, bitiş, yapımcı, vb.)"
 
 #: src/brasero-audio-disc.c:169 src/brasero-data-disc.c:129
-#: src/brasero-project.c:218
+#: src/brasero-playlist.c:741 src/brasero-project.c:2396
+#: src/brasero-split-dialog.c:1240 src/brasero-video-disc.c:109
+msgid "_Remove"
+msgstr "Kaldı_r"
+
+#: src/brasero-audio-disc.c:169 src/brasero-data-disc.c:129
+#: src/brasero-project.c:220
 msgid "Remove the selected files from the project"
 msgstr "Seçilen dosyaları projeden çıkar"
 
@@ -4052,29 +4067,29 @@ msgstr "Tanım"
 msgid "Space"
 msgstr "Boşluk"
 
-#: src/brasero-eject-dialog.c:97
+#: src/brasero-eject-dialog.c:98
 #, c-format
 msgid "The disc in \"%s\" cannot be ejected"
 msgstr "\"%s\" içindeki disk çıkartılamıyor"
 
-#: src/brasero-eject-dialog.c:191
+#: src/brasero-eject-dialog.c:192
 msgid "_Eject"
 msgstr "_Çıkart"
 
-#: src/brasero-eject-dialog.c:204
+#: src/brasero-eject-dialog.c:205
 msgid "Eject Disc"
 msgstr "Diski Çıkart"
 
-#: src/brasero-file-chooser.c:264 src/brasero-project.c:2223
+#: src/brasero-file-chooser.c:235 src/brasero-project.c:2230
 msgid "Audio files"
 msgstr "Ses dosyaları"
 
-#: src/brasero-file-chooser.c:272 src/brasero-project.c:2232
+#: src/brasero-file-chooser.c:243 src/brasero-project.c:2239
 msgid "Movies"
 msgstr "Filmler"
 
 #. Translators: this is an image, a picture, not a "Disc Image"
-#: src/brasero-file-chooser.c:282 src/brasero-project.c:2243
+#: src/brasero-file-chooser.c:253 src/brasero-project.c:2250
 #: src/brasero-project-name.c:166
 msgctxt "picture"
 msgid "Image files"
@@ -4154,31 +4169,31 @@ msgstr "Ön İ_zleme"
 msgid "Display video, audio and image preview"
 msgstr "Video, ses ve resim ön izlemesi göster"
 
-#: src/brasero-layout.c:110
+#: src/brasero-layout.c:109
 msgid "_Show Side Panel"
 msgstr "Yan Paneli Gö_ster"
 
-#: src/brasero-layout.c:111
+#: src/brasero-layout.c:110
 msgid "Show a side pane along the project"
 msgstr "Proje boyunca bir yan panel göster"
 
-#: src/brasero-layout.c:128
+#: src/brasero-layout.c:126
 msgid "_Horizontal Layout"
 msgstr "_Yatay Yerleşim"
 
-#: src/brasero-layout.c:129
+#: src/brasero-layout.c:127
 msgid "Set a horizontal layout"
 msgstr "Yatay yerleşim belirt"
 
-#: src/brasero-layout.c:133
+#: src/brasero-layout.c:131
 msgid "_Vertical Layout"
 msgstr "_Düşey Yerleşim"
 
-#: src/brasero-layout.c:134
+#: src/brasero-layout.c:132
 msgid "Set a vertical layout"
 msgstr "Düşey yerleşim belirt"
 
-#: src/brasero-layout.c:1199
+#: src/brasero-layout.c:1197
 msgid "Click to close the side pane"
 msgstr "Yan paneli kapatmak için tıkla"
 
@@ -4197,8 +4212,8 @@ msgid "Remove silences"
 msgstr "Sessiz bölgeleri kaldır"
 
 #: src/brasero-multi-song-props.c:208 src/brasero-multi-song-props.c:250
-#: src/brasero-multi-song-props.c:271 src/brasero-song-properties.c:197
-#: src/brasero-song-properties.c:209 src/brasero-song-properties.c:221
+#: src/brasero-multi-song-props.c:271 src/brasero-song-properties.c:198
+#: src/brasero-song-properties.c:210 src/brasero-song-properties.c:222
 msgid ""
 "This information will be written to the disc using CD-Text technology. It "
 "can be read and displayed by some audio CD players."
@@ -4214,27 +4229,27 @@ msgstr "Şarkı başlıkları"
 msgid "Additional song information"
 msgstr "Ek şarkı bilgisi"
 
-#: src/brasero-multi-song-props.c:239 src/brasero-song-properties.c:199
+#: src/brasero-multi-song-props.c:239 src/brasero-song-properties.c:200
 msgid "Artist:"
 msgstr "Sanatçı:"
 
-#: src/brasero-multi-song-props.c:261 src/brasero-song-properties.c:211
+#: src/brasero-multi-song-props.c:261 src/brasero-song-properties.c:212
 msgid "Composer:"
 msgstr "Besteci:"
 
-#: src/brasero-multi-song-props.c:315 src/brasero-song-properties.c:257
+#: src/brasero-multi-song-props.c:315 src/brasero-song-properties.c:258
 msgid "Pause length:"
 msgstr "Duraklama uzunluğu:"
 
-#: src/brasero-multi-song-props.c:326 src/brasero-song-properties.c:266
+#: src/brasero-multi-song-props.c:326 src/brasero-song-properties.c:267
 msgid "Gives the length of the pause that should follow the track"
 msgstr "Parçanın ardından verilecek duraklamanın uzunluğunu verir"
 
-#: src/brasero-multi-song-props.c:340 src/brasero-song-properties.c:294
+#: src/brasero-multi-song-props.c:340 src/brasero-song-properties.c:295
 msgid "_Apply"
 msgstr "_Uygula"
 
-#: src/brasero-multi-song-props.c:343 src/brasero-song-properties.c:297
+#: src/brasero-multi-song-props.c:343 src/brasero-song-properties.c:298
 msgid "Song Information"
 msgstr "Şarkı Bilgisi"
 
@@ -4264,15 +4279,10 @@ msgstr[0] "%d şarkı"
 msgid "Select Playlist"
 msgstr "Çalma Listesi Seç"
 
-#: src/brasero-playlist.c:729 src/brasero-project.c:2199
-#: src/brasero-project.c:2380
+#: src/brasero-playlist.c:729 src/brasero-project.c:2206
+#: src/brasero-project.c:2391
 msgid "_Add"
 msgstr "_Ekle"
-
-#: src/brasero-playlist.c:741 src/brasero-project.c:2385
-#: src/brasero-split-dialog.c:1240
-msgid "_Remove"
-msgstr "Kaldı_r"
 
 #: src/brasero-playlist.c:775
 msgid "Playlists"
@@ -4286,36 +4296,32 @@ msgstr "Şarkı Sayısı"
 msgid "Genre"
 msgstr "Tarz"
 
-#: src/brasero-plugin-manager-ui.c:61
+#: src/brasero-plugin-manager-ui.c:62
 msgid "Plugin"
 msgstr "Eklenti"
 
-#: src/brasero-plugin-manager-ui.c:62
+#: src/brasero-plugin-manager-ui.c:63
 msgid "Enabled"
 msgstr "Etkinleştirildi"
 
-#: src/brasero-plugin-manager-ui.c:140
+#: src/brasero-plugin-manager-ui.c:141
 #, c-format
 msgid "Copyright %s"
 msgstr "Telif Hakkı %s"
 
-#: src/brasero-plugin-manager-ui.c:565 src/brasero-plugin-manager-ui.c:944
-msgid "_About"
-msgstr "H_akkında"
-
-#: src/brasero-plugin-manager-ui.c:570 src/brasero-plugin-manager-ui.c:948
+#: src/brasero-plugin-manager-ui.c:571 src/brasero-plugin-manager-ui.c:949
 msgid "C_onfigure"
 msgstr "Ya_pılandır"
 
-#: src/brasero-plugin-manager-ui.c:577
+#: src/brasero-plugin-manager-ui.c:578
 msgid "A_ctivate"
 msgstr "_Etkinleştir"
 
-#: src/brasero-plugin-manager-ui.c:589
+#: src/brasero-plugin-manager-ui.c:590
 msgid "Ac_tivate All"
 msgstr "Tümünü E_tkinleştir"
 
-#: src/brasero-plugin-manager-ui.c:594
+#: src/brasero-plugin-manager-ui.c:595
 msgid "_Deactivate All"
 msgstr "Tümünü Et_kisizleştir"
 
@@ -4329,48 +4335,48 @@ msgstr "%s eklentisi için seçenekler"
 msgid "Brasero Plugins"
 msgstr "Brasero Eklentileri"
 
-#: src/brasero-project.c:206
+#: src/brasero-project.c:208
 msgid "Save current project"
 msgstr "Geçerli projeyi kaydet"
 
-#: src/brasero-project.c:209
+#: src/brasero-project.c:211
 msgid "Save _As…"
 msgstr "_Farklı Kaydet…"
 
-#: src/brasero-project.c:210
+#: src/brasero-project.c:212
 msgid "Save current project to a different location"
 msgstr "Geçerli projeyi başka konuma kaydet"
 
-#: src/brasero-project.c:213
+#: src/brasero-project.c:215
 msgid "_Add Files"
 msgstr "Dosy_a Ekle"
 
-#: src/brasero-project.c:214
+#: src/brasero-project.c:216
 msgid "Add files to the project"
 msgstr "Dosyaları projeye ekle"
 
-#: src/brasero-project.c:217
+#: src/brasero-project.c:219
 msgid "_Remove Files"
 msgstr "Dosyala_rı Kaldır"
 
 #. Translators: "empty" is a verb here
-#: src/brasero-project.c:222 src/brasero-project.c:2309
+#: src/brasero-project.c:224 src/brasero-project.c:2316
 msgid "E_mpty Project"
 msgstr "Projeyi Te_mizle"
 
-#: src/brasero-project.c:223
+#: src/brasero-project.c:225
 msgid "Remove all files from the project"
 msgstr "Projedeki tüm dosyaları kaldır"
 
-#: src/brasero-project.c:226 src/brasero-project.c:1072
+#: src/brasero-project.c:228 src/brasero-project.c:1074
 msgid "_Burn…"
 msgstr "_Yazdır…"
 
-#: src/brasero-project.c:227
+#: src/brasero-project.c:229
 msgid "Burn the disc"
 msgstr "Diski yazdır"
 
-#: src/brasero-project.c:686
+#: src/brasero-project.c:688
 msgid ""
 "To add files to this project click the \"Add\" button or drag files to this "
 "area"
@@ -4378,7 +4384,7 @@ msgstr ""
 "Bu projeye dosya eklemek için \"Ekle\" düğmesine tıklayın ya da dosyaları bu "
 "alana sürükleyin"
 
-#: src/brasero-project.c:688
+#: src/brasero-project.c:690
 msgid ""
 "To remove files select them then click on the \"Remove\" button or press "
 "\"Delete\" key"
@@ -4386,17 +4392,17 @@ msgstr ""
 "Dosyaları kaldırmak için seçin ve \"Kaldır\" düğmesine tıklayın ya da "
 "\"Delete\" tuşuna basın"
 
-#: src/brasero-project.c:795
+#: src/brasero-project.c:797
 #, c-format
 msgid "Estimated project size: %s"
 msgstr "Öngörülen proje boyutu: %s"
 
-#: src/brasero-project.c:946 src/brasero-project.c:961
+#: src/brasero-project.c:948 src/brasero-project.c:963
 msgid "The project is too large for the disc even with the overburn option."
 msgstr ""
 "Projenin boyutu aşırı yakma seçeneği kullanılsa bile disk için çok büyük."
 
-#: src/brasero-project.c:971
+#: src/brasero-project.c:973
 msgid ""
 "The project is too large for the disc and you must remove files from it.\n"
 "You may want to use this option if you're using 90 or 100 min CD-R(W) which "
@@ -4410,60 +4416,60 @@ msgstr ""
 "NOT: Bu seçenek hataya yol açabilir."
 
 # CHECK
-#: src/brasero-project.c:1082
+#: src/brasero-project.c:1084
 msgid "Start to burn the contents of the selection"
 msgstr "Seçilen içerikle yazma işlemine başla"
 
-#: src/brasero-project.c:1242
+#: src/brasero-project.c:1244
 msgid "Please add songs to the project."
 msgstr "Lüften projeye ses dosyaları ekleyin."
 
-#: src/brasero-project.c:1890 src/brasero-project.c:1923
+#: src/brasero-project.c:1897 src/brasero-project.c:1930
 msgid "Do you really want to create a new project and discard the current one?"
 msgstr "Yeni proje başlatıp geçerli olanı gözden çıkarmak istiyor musunuz?"
 
-#: src/brasero-project.c:1895
+#: src/brasero-project.c:1902
 msgid "If you choose to create a new empty project, all changes will be lost."
 msgstr "Eğer yeni proje başlatırsanız yaptığınız tüm değişiklikler yitecek."
 
-#: src/brasero-project.c:1898
+#: src/brasero-project.c:1905
 msgid "_Discard Changes"
 msgstr "Değişiklikleri _Gözden Çıkar"
 
-#: src/brasero-project.c:1905
+#: src/brasero-project.c:1912
 msgid "Do you want to discard the file selection or add it to the new project?"
 msgstr ""
 "Dosya seçimini gözden çıkarmak mı, yoksa seçimi yeni projeye eklemek mi "
 "istiyorsunuz?"
 
-#: src/brasero-project.c:1910 src/brasero-project.c:1928
+#: src/brasero-project.c:1917 src/brasero-project.c:1935
 msgid ""
 "If you choose to create a new empty project, the file selection will be "
 "discarded."
 msgstr ""
 "Eğer yeni boş proje oluşturmayı seçerseniz, dosya seçimi gözden çıkarılacak."
 
-#: src/brasero-project.c:1912
+#: src/brasero-project.c:1919
 msgid "_Discard File Selection"
 msgstr "_Dosya Seçiminini Gözden Çıkar"
 
-#: src/brasero-project.c:1916
+#: src/brasero-project.c:1923
 msgid "_Keep File Selection"
 msgstr "Dosya Seçimini _Koru"
 
-#: src/brasero-project.c:1930
+#: src/brasero-project.c:1937
 msgid "_Discard Project"
 msgstr "_Projeyi Gözden Çıkar"
 
-#: src/brasero-project.c:2181
+#: src/brasero-project.c:2188
 msgid "Select Files"
 msgstr "Dosyaları Seçin"
 
-#: src/brasero-project.c:2298
+#: src/brasero-project.c:2305
 msgid "Do you really want to empty the current project?"
 msgstr "Geçerli projeyi boşaltmak istediğinize emin misiniz?"
 
-#: src/brasero-project.c:2303
+#: src/brasero-project.c:2310
 msgid ""
 "Emptying a project will remove all files already added. All the work will be "
 "lost. Note that files will not be deleted from their own location, just no "
@@ -4474,65 +4480,65 @@ msgstr ""
 "listelenmezler."
 
 #. Translators: %s is the name of the project
-#: src/brasero-project.c:2452
+#: src/brasero-project.c:2463
 #, c-format
 msgid "Brasero — %s (Data Disc)"
 msgstr "Brasero — %s (Veri Diski)"
 
 #. Translators: %s is the name of the project
-#: src/brasero-project.c:2455
+#: src/brasero-project.c:2466
 #, c-format
 msgid "Brasero — %s (Audio Disc)"
 msgstr "Brasero — %s (Ses Diski)"
 
 #. Translators: %s is the name of the project
-#: src/brasero-project.c:2458
+#: src/brasero-project.c:2469
 #, c-format
 msgid "Brasero — %s (Video Disc)"
 msgstr "Brasero — %s (Video Diski)"
 
-#: src/brasero-project.c:2630 src/brasero-project.c:2934
+#: src/brasero-project.c:2641 src/brasero-project.c:2945
 msgid "Your project has not been saved."
 msgstr "Projeniz kaydedilmedi."
 
-#: src/brasero-project.c:2644
+#: src/brasero-project.c:2655
 msgid "Save the changes of current project before closing?"
 msgstr "Kapatmadan önce geçerli projede yapılan değişikler kaydedilsin mi?"
 
-#: src/brasero-project.c:2649 src/brasero-project.c:2939
+#: src/brasero-project.c:2660 src/brasero-project.c:2950
 msgid "If you don't save, changes will be permanently lost."
 msgstr "Eğer kaydetmezseniz, değişiklikler kalıcı olarak yitecektir."
 
-#: src/brasero-project.c:2653 src/brasero-project.c:2659
-#: src/brasero-project.c:2942
+#: src/brasero-project.c:2664 src/brasero-project.c:2670
+#: src/brasero-project.c:2953
 msgid "Cl_ose Without Saving"
 msgstr "Ka_ydetmeden Kapat"
 
-#: src/brasero-project.c:2740
+#: src/brasero-project.c:2751
 msgid "Save Current Project"
 msgstr "Geçerli Projeyi Kaydet"
 
-#: src/brasero-project.c:2758
+#: src/brasero-project.c:2769
 msgid "Save project as a Brasero audio project"
 msgstr "Projeyi Brasero ses projesi olarak kaydet"
 
-#: src/brasero-project.c:2759
+#: src/brasero-project.c:2770
 msgid "Save project as a plain text list"
 msgstr "Projeyi düz metin listesi olarak kaydet"
 
-#: src/brasero-project.c:2762
+#: src/brasero-project.c:2773
 msgid "Save project as a PLS playlist"
 msgstr "Projeyi PLS çalma listesi olarak kaydet"
 
-#: src/brasero-project.c:2763
+#: src/brasero-project.c:2774
 msgid "Save project as an M3U playlist"
 msgstr "Projeyi M3U çalma listesi olarak kaydet"
 
-#: src/brasero-project.c:2764
+#: src/brasero-project.c:2775
 msgid "Save project as an XSPF playlist"
 msgstr "Projeyi XSPF çalma listesi olarak kaydet"
 
-#: src/brasero-project.c:2765
+#: src/brasero-project.c:2776
 msgid "Save project as an iriver playlist"
 msgstr "Projeyi iriver çalma listesi olarak kaydet"
 
@@ -4565,7 +4571,7 @@ msgstr "Yeni projenizi seçmenizi sağlar"
 msgid "New _Audio Project"
 msgstr "Yeni _Ses Projesi"
 
-#: src/brasero-project-manager.c:117 src/brasero-project-type-chooser.c:75
+#: src/brasero-project-manager.c:117 src/brasero-project-type-chooser.c:76
 msgid ""
 "Create a traditional audio CD that will be playable on computers and stereos"
 msgstr "CD oynatıcılarda ve bilgisayarlarda çalınabilecek müzik CD’si oluştur"
@@ -4574,7 +4580,7 @@ msgstr "CD oynatıcılarda ve bilgisayarlarda çalınabilecek müzik CD’si olu
 msgid "New _Data Project"
 msgstr "Yeni _Veri Projesi"
 
-#: src/brasero-project-manager.c:121 src/brasero-project-type-chooser.c:82
+#: src/brasero-project-manager.c:121 src/brasero-project-type-chooser.c:83
 msgid ""
 "Create a CD/DVD containing any type of data that can only be read on a "
 "computer"
@@ -4586,7 +4592,7 @@ msgstr ""
 msgid "New _Video Project"
 msgstr "Yeni _Video Projesi"
 
-#: src/brasero-project-manager.c:125 src/brasero-project-type-chooser.c:89
+#: src/brasero-project-manager.c:125 src/brasero-project-type-chooser.c:90
 msgid "Create a video DVD or an SVCD that is readable on TV readers"
 msgstr "TV’ye bağlı okuyucularda oynatılabilecek video DVD ya da SVCD oluştur"
 
@@ -4594,7 +4600,7 @@ msgstr "TV’ye bağlı okuyucularda oynatılabilecek video DVD ya da SVCD oluş
 msgid "Copy _Disc…"
 msgstr "_Disk Kopyala…"
 
-#: src/brasero-project-manager.c:129 src/brasero-project-type-chooser.c:96
+#: src/brasero-project-manager.c:129 src/brasero-project-type-chooser.c:97
 msgid ""
 "Create a 1:1 copy of an audio CD or a data CD/DVD on your hard disk or on "
 "another CD/DVD"
@@ -4606,8 +4612,8 @@ msgstr ""
 msgid "_Burn Image…"
 msgstr "Kalı_p Yazdır…"
 
-#: src/brasero-project-manager.c:133 src/brasero-project-type-chooser.c:102
-#: src/brasero-project-type-chooser.c:103
+#: src/brasero-project-manager.c:133 src/brasero-project-type-chooser.c:103
+#: src/brasero-project-type-chooser.c:104
 msgid "Burn an existing CD/DVD image to disc"
 msgstr "Var olan CD/DVD kalıbını diske yazdır"
 
@@ -4726,51 +4732,51 @@ msgstr "Dosya boş"
 msgid "It does not seem to be a valid Brasero project"
 msgstr "Geçerli Brasero projesi gibi görünmüyor"
 
-#: src/brasero-project-type-chooser.c:73
+#: src/brasero-project-type-chooser.c:74
 msgid "Audi_o project"
 msgstr "Ses pr_ojesi"
 
-#: src/brasero-project-type-chooser.c:74
+#: src/brasero-project-type-chooser.c:75
 msgid "Create a traditional audio CD"
 msgstr "Ses CD’si oluştur"
 
-#: src/brasero-project-type-chooser.c:80
+#: src/brasero-project-type-chooser.c:81
 msgid "D_ata project"
 msgstr "Veri pro_jesi"
 
-#: src/brasero-project-type-chooser.c:81
+#: src/brasero-project-type-chooser.c:82
 msgid "Create a data CD/DVD"
 msgstr "Veri CD/DVD’si oluştur"
 
-#: src/brasero-project-type-chooser.c:87
+#: src/brasero-project-type-chooser.c:88
 msgid "_Video project"
 msgstr "_Video projesi"
 
-#: src/brasero-project-type-chooser.c:88
+#: src/brasero-project-type-chooser.c:89
 msgid "Create a video DVD or an SVCD"
 msgstr "Video DVD’si veya SVCD oluştur"
 
-#: src/brasero-project-type-chooser.c:94
+#: src/brasero-project-type-chooser.c:95
 msgid "Disc _copy"
 msgstr "Disk _kopyala"
 
-#: src/brasero-project-type-chooser.c:95
+#: src/brasero-project-type-chooser.c:96
 msgid "Create 1:1 copy of a CD/DVD"
 msgstr "Diskin birebir kopyasını oluştur"
 
-#: src/brasero-project-type-chooser.c:101
+#: src/brasero-project-type-chooser.c:102
 msgid "Burn _image"
 msgstr "Kalı_p yazdır"
 
-#: src/brasero-project-type-chooser.c:313
+#: src/brasero-project-type-chooser.c:314
 msgid "Last _Unsaved Project"
 msgstr "Son _Kaydedilmemiş Proje"
 
-#: src/brasero-project-type-chooser.c:329
+#: src/brasero-project-type-chooser.c:330
 msgid "Load the last project that was not burned and not saved"
 msgstr "Son kaydedilmemiş ve yazılmamış projeyi yükle"
 
-#: src/brasero-project-type-chooser.c:433
+#: src/brasero-project-type-chooser.c:434
 msgid "No recently used project"
 msgstr "Son kullanılanlar listesi boş"
 
@@ -4857,23 +4863,23 @@ msgstr "Dosya yok"
 msgid "Start and stop playing"
 msgstr "Çalmayı başlat ve durdur"
 
-#: src/brasero-song-properties.c:186
+#: src/brasero-song-properties.c:187
 msgid "Title:"
 msgstr "Başlık:"
 
-#: src/brasero-song-properties.c:245
+#: src/brasero-song-properties.c:246
 msgid "Song start:"
 msgstr "Şarkı başlangıcı:"
 
-#: src/brasero-song-properties.c:251
+#: src/brasero-song-properties.c:252
 msgid "Song end:"
 msgstr "Şarkı bitişi:"
 
-#: src/brasero-song-properties.c:268
+#: src/brasero-song-properties.c:269
 msgid "Track length:"
 msgstr "Parça uzunluğu:"
 
-#: src/brasero-song-properties.c:378
+#: src/brasero-song-properties.c:379
 #, c-format
 msgid "Song information for track %02i"
 msgstr "%02i parçası için şarkı bilgisi"
