@@ -301,8 +301,8 @@ main (int   argc,
 {
   int res;
 
-  g_test_init (&argc, &argv, NULL);
   g_assert_true (gtk_init_check (&argc, &argv));
+  g_test_init (&argc, &argv, NULL);
   g_setenv ("BRASERO_PLUGIN_DIRECTORY", TEST_PLUGIN_DIR, TRUE);
   brasero_burn_library_start (&argc, &argv);
 
