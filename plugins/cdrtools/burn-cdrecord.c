@@ -1391,7 +1391,7 @@ brasero_cdrecord_export_caps (BraseroPlugin *plugin)
                                           _("Enable the \"-immed\" flag (see cdrecord manual)"),
                                           BRASERO_PLUGIN_OPTION_BOOL);
   minbuf = brasero_plugin_conf_option_new (BRASERO_KEY_MINBUF_VALUE,
-                                           _("Minimum drive buffer fill ratio (in %%) (see cdrecord manual):"),
+                                           _("Minimum drive buffer fill ratio (in %) (see cdrecord manual):"),
                                            BRASERO_PLUGIN_OPTION_INT);
   brasero_plugin_conf_option_int_set_range (minbuf, 25, 95);
 
